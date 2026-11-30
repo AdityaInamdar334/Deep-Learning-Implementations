@@ -1,0 +1,32 @@
+{
+  "detach_before_notify": {
+    "rejected": true,
+    "failures": [
+      "FAIL: test_destroy_preserves_hierarchy (test_engine.ContractTests.test_destroy_preserves_hierarchy)"
+    ]
+  },
+  "play_aliases_editor": {
+    "rejected": true,
+    "failures": [
+      "FAIL: test_play_isolation (test_engine.ContractTests.test_play_isolation)"
+    ]
+  },
+  "skip_undo_history": {
+    "rejected": true,
+    "failures": [
+      "FAIL: test_rpc_and_ui_share_undo (test_engine.ContractTests.test_rpc_and_ui_share_undo)"
+    ]
+  },
+  "unbounded_step": {
+    "rejected": true,
+    "failures": [
+      "FAIL: test_step_budget (test_engine.ContractTests.test_step_budget)"
+    ]
+  },
+  "drop_deferred_requests": {
+    "rejected": true,
+    "failures": [
+      "FAIL: test_callback_can_queue_more (test_engine.ContractTests.test_callback_can_queue_more)"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+test_callback_can_queue_more (test_engine.ContractTests.test_callback_can_queue_more) ... ok
+test_destroy_preserves_hierarchy (test_engine.ContractTests.test_destroy_preserves_hierarchy) ... ok
+test_play_isolation (test_engine.ContractTests.test_play_isolation) ... ok
+test_reentrant_destroy_is_idempotent (test_engine.ContractTests.test_reentrant_destroy_is_idempotent) ... ok
+test_repeatable_fixed_ticks (test_engine.ContractTests.test_repeatable_fixed_ticks) ... ok
+test_rpc_and_ui_share_undo (test_engine.ContractTests.test_rpc_and_ui_share_undo) ... ok
+test_rpc_rejects_unknown (test_engine.ContractTests.test_rpc_rejects_unknown) ... ok
+test_step_budget (test_engine.ContractTests.test_step_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
