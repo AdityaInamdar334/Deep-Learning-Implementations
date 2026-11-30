@@ -1,0 +1,25 @@
+/mnt/data/autoencoder-guided-lab/guided_lab.py:95: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()
+/mnt/data/autoencoder-guided-lab/guided_lab.py:114: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  ax.legend(); fig.tight_layout(); fig.savefig('guided_outputs/probe_accuracy.png',dpi=180); plt.show()
+/mnt/data/autoencoder-guided-lab/guided_lab.py:146: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig('guided_outputs/vae_samples.png',dpi=180); plt.show()
+Train/test: torch.Size([1347, 64]) torch.Size([450, 64])
+Identity clean/noisy MSE: 0.0 0.05233270302414894
+PCA explained variance: 0.6739402
+PCA clean MSE: 0.024547550827264786
+PCA noisy MSE: 0.033199891448020935
+Parameters: 9416
+Initial batch loss: 0.18796472251415253
+Clean AE clean/noisy MSE 0.020267434418201447 0.04196454957127571
+Denoising AE clean/noisy MSE 0.04621747508645058 0.04874939098954201
+Sparse AE clean/noisy MSE 0.03645486757159233 0.046824757009744644
+Masked AE clean/noisy MSE 0.03718962520360947 0.05395880341529846
+Pixels [97.78 70.22 40.22 20.89]
+PCA [89.78 90.   83.11 66.44]
+Clean AE [87.33 85.11 69.56 44.89]
+Denoising AE [65.11 62.44 57.33 41.11]
+Sparse AE [78.67 78.22 62.   44.44]
+Masked AE [76.22 66.22 46.67 33.56]
+VAE posterior-mean reconstruction MSE: 0.04125325009226799
+VAE mean KL: 3.9312639236450195
