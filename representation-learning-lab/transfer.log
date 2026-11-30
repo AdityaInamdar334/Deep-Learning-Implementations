@@ -1,0 +1,28 @@
+{
+  "raw_channels": {
+    "train_accuracy": 0.9975,
+    "reversed_test_accuracy": 0.335
+  },
+  "color_invariant": {
+    "train_accuracy": 0.9983333333333333,
+    "reversed_test_accuracy": 0.9983333333333333
+  },
+  "shape_descriptor": {
+    "train_accuracy": 0.9925,
+    "reversed_test_accuracy": 0.995
+  },
+  "zero_shot_toy": {
+    "held_out_attributes": [
+      1,
+      1
+    ],
+    "predicted_attributes": [
+      0.9999999999999999,
+      0.9999999999999994
+    ],
+    "nearest_descriptor": [
+      1,
+      1
+    ]
+  }
+}
