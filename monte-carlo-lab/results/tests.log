@@ -1,0 +1,11 @@
+test_ess (test_lab.Tests.test_ess) ... ok
+test_gaussian (test_lab.Tests.test_gaussian) ... ok
+test_importance (test_lab.Tests.test_importance) ... ok
+test_mh (test_lab.Tests.test_mh) ... ok
+test_symmetry (test_lab.Tests.test_symmetry) ... ok
+test_temper (test_lab.Tests.test_temper) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.037s
+
+OK
