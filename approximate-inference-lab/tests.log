@@ -1,0 +1,10 @@
+test_binary (test_lab.Tests.test_binary) ... ok
+test_em (test_lab.Tests.test_em) ... ok
+test_gaussian (test_lab.Tests.test_gaussian) ... ok
+test_ista (test_lab.Tests.test_ista) ... ok
+test_meanfield (test_lab.Tests.test_meanfield) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-103-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-104-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -121,6 +121,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Structured Probabilistic Models from Scratch (Ch. 16 Lab)](./structured-probability-lab) | Collider explaining-away, Markov chain filtering, 8-spin Ising Gibbs mode-trapping ($\beta=3.0$, `TV=0.50`), latent sum-product circuits, exact-MLE binary RBM (`4.16` to `2.34` NLL, `TV=0.051`), and 16 illustrated diagrams. |
 | [Monte Carlo Methods from Scratch (Ch. 17 Lab)](./monte-carlo-lab) | $1/\sqrt{N}$ $\pi$ & Sobol QMC (`1,950x` lower RMSE), rare-event importance sampling (`86x` lower RMSE), 10-seed bimodal MH vs parallel tempering (`0.50` vs `0.030` mode error), and $\rho=0.99$ Gibbs vs HMC (`52.4` vs `684.5` median ESS). |
 | [Confronting the Partition Function (Ch. 18 Lab)](./partition-function-lab) | 12-spin Ising ring exact vs CD1/PCD1/pseudolikelihood/ratio matching, 30-seed $\log Z$ estimation (AIS `0.049` vs Bridge `0.294` vs IS `1.198` RMSE), NCE, score matching, and multi-scale DSM. |
+| [Approximate Inference from Scratch (Ch. 19 Lab)](./approximate-inference-lab) | Mean-field Gaussian variance collapse (`0.0199` ratio at $\rho=0.99$), binary explaining-away mode-locking (`KL = ln 2`), monotonic 2-component EM, MAP sparse coding via ISTA, and amortization gap (`KL = 0.0483`). |
 
 ### Learning, memory, and forecasting
 
@@ -219,6 +220,7 @@ Deep-Learning-Implementations/
 ├── amd-first-run/
 ├── apple-silicon-inference-lab/
 ├── applied-deep-learning-lab/
+├── approximate-inference-lab/
 ├── attention-lab/
 ├── autoencoder-guided-lab/
 ├── benchmark_auditing_lab/
