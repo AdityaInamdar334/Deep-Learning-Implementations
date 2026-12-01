@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{font:18px/1.65 Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;color:#20252b}h1,h2,h3{font-family:system-ui;line-height:1.25}h1{font-size:38px}h2{margin-top:2em}pre{white-space:pre-wrap;background:#f2f4f6;padding:16px;border-radius:7px;font-size:14px}img{max-width:100%}button{font:14px system-ui;padding:8px 14px;cursor:pointer;border:1px solid #aaa;background:white;border-radius:5px}section{border-bottom:1px solid #ddd;padding-bottom:22px}a{color:#235b92}</style><title>Medium copy editor</title><body><p>Copy a section into Medium. Replace figure markers with the PNGs; use Medium native code blocks for code.</p><section><button onclick="copySection(0)">Copy section</button><div id="s0"><h1>How Does AI Figure Out What It Cannot See?</h1>
+<p><em>From a broken car to diffusion models and AI world models, a practical guide to the mathematics of reasoning under uncertainty.</em></p>
+<p>Imagine your car refuses to start on Monday morning. The battery might be dead. The starter might be faulty. You turn on the headlights and hear a click. Each observation changes your belief about a problem you cannot directly see.</p>
+<p>An AI system faces similar questions when it fills missing pixels, estimates a robot's hidden state, or generates a plausible image from noise. The challenge is not merely predicting an answer. It is representing how possibilities relate and deciding what follows from incomplete evidence.</p>
+<p>The difficulty is enormous: a tiny binary RGB image has 2³⁰⁷² possible configurations. Yet the world is not an arbitrary collection of independent possibilities. It has structure. This is the mathematical insight behind probabilistic graphical models.</p>
+<p>This article follows all seven sections of Chapter 16 of Goodfellow, Bengio and Courville (2016), with selected subsequent research and original CPU experiments. The companion lab is educational, not a reproduction of large-scale research benchmarks.</p>
+</div></section><section><button onclick="copySection(1)">Copy section</button><div id="s1"><h2>Contents</h2>
+<ol>
+<li>The exponential problem</li>
+<li>Bayesian networks</li>
+<li>Conditional independence and d-separation</li>
+<li>Undirected models and normalization</li>
+<li>Energy-based models</li>
+<li>Graph conversion and factor graphs</li>
+<li>Sampling and inference</li>
+<li>Structure learning and latent variables</li>
+<li>Variational inference and neural encoders</li>
+<li>Restricted Boltzmann machines</li>
+<li>Modern generative models</li>
+<li>Research through 2026</li>
+<li>Practical applications and reproducibility</li>
+<li>References</li>
+</ol>
+</div></section><section><button onclick="copySection(2)">Copy section</button><div id="s2"><h2>1. The exponential problem</h2>
+<p>An image classifier may identify a dog without understanding the background. A generative model instead needs to support density estimation p(x), denoising p(clean | corrupted), missing-value imputation p(missing | observed), and sampling x ~ p(x). These queries need different information. Likelihood is a density or mass, not necessarily a reliable measure of semantic typicality.</p>
+<p>A 32 × 32 RGB binary image contains 3,072 variables. For n variables each taking k values, a full probability table has kⁿ entries and kⁿ − 1 independent parameters. This is expensive in memory, statistical sample requirements, marginalization and naive sampling. Chapter 16.1 explains how local dependence provides a way out.</p>
+<p><strong>[Insert image: scaling.png]</strong></p>
+<p><em>Figure 1. The logarithm of parameter count for an unrestricted binary joint distribution and a chain with separate transition tables.</em></p>
+<p>A binary chain requires only 1 + 2(n − 1) free parameters. At 100 variables the comparison is about 1.27 × 10³⁰ versus 199. The chain is cheaper because it cannot express every joint distribution. This is an inductive assumption, not a compression algorithm for arbitrary probability tables.</p>
+</div></section><section><button onclick="copySection(3)">Copy section</button><div id="s3"><h2>2. Bayesian networks</h2>
+<p>Imagine Alice, Bob and Carol running a relay. Carol starts after Bob finishes. Given Bob's finishing time, Alice's finishing time supplies no additional information about Carol's under the assumed model.</p>
+<p><strong>[Insert image: relay.png]</strong></p>
+<p><em>Figure 2. Direct and indirect dependencies in a relay race.</em></p>
+<p>The joint distribution factorizes:</p>
+<p>p(A, B, C) = p(A) p(B | A) p(C | B)</p>
+<p>A Bayesian network is a directed acyclic graph (DAG) with locally normalized conditional distributions. In general:</p>
+<p>p(x) = ∏ᵢ p(xᵢ | parents(xᵢ))</p>
+<p>If each variable takes k states and node i has dᵢ parents, the total free table parameters are Σᵢ (k − 1) kᵈⁱ. For bounded parent count d the cost is O(n kᵈ⁺¹). If the three relay times take 100 values each, the full table needs 999,999 parameters while the chain needs 19,899.</p>
+<p><strong>[Insert image: bayes.png]</strong></p>
+<p><em>Figure 3. A deliberately simplified model of car faults and observations, not a real diagnostic system.</em></p>
+<p>The conditional distribution may be a table, Gaussian, neural network, or another normalized distribution. A graph over finishing times cannot encode every simplification: if each runner's personal lap duration is independent, the conditional can be parameterized by differences between finishing times, further reducing parameters. This is a property of the conditional function, not the graph.</p>
+<p>A directed arrow specifies a factorization. It is not automatically proof of causation. Graphical-model depth and neural computational depth are also different concepts: a single conditional can be implemented by a hundred-layer neural network.</p>
+</div></section><section><button onclick="copySection(4)">Copy section</button><div id="s4"><h2>3. Conditional independence and d-separation</h2>
+<p>A and C are conditionally independent given B if p(A,C | B) = p(A | B)p(C | B) wherever the conditioning event is defined. They can be dependent without B. In an undirected graph, conditioning blocks paths through observed vertices. If all paths between two sets are blocked, separation implies independence.</p>
+<p>In a DAG, noncolliders block a path when observed; colliders block a path unless the collider or a descendant is observed. A path is active when every noncollider is unobserved and every collider has itself or a descendant observed. D-separation means no active path remains. An active path permits, but does not guarantee, dependence in a particular parameterization.</p>
+<p><strong>[Insert image: dseparation.png]</strong></p>
+<p><em>Figure 4. The three elementary cases.</em></p>
+<p>In a chain A → B → C, observing B blocks information flow. In a fork A ← B → C, observing the shared cause B blocks the path. In a collider A → B ← C, observing B opens the path. For example, two unrelated faults can each activate an alarm. Once the alarm is observed, confirming one fault explains away the need for the other.</p>
+<p>Our synthetic alarm model sets each fault probability to 0.1, alarm sensitivity to 0.95 when either is present, and false alarm probability to 0.01. Exact enumeration gives P(A)=10%, P(A | alarm)=50.37%, and P(A | alarm,B)=10%. These numbers are calculated from specified probabilities, not measured hardware faults.</p>
+<p><strong>[Insert image: collider.png]</strong></p>
+<p><em>Figure 5. Exact posterior calculations.</em></p>
+<pre><code class="language-python">from lab import collider
+print(collider())
+</code></pre>
+<p>Selection on a collider can create misleading correlations in research data. Observing its descendant can also open a path. A graph may omit real independences: context-specific independence, for example, occurs only for particular values of a conditioning variable. A complete DAG can represent any joint distribution but implies no useful independences.</p>
+<p>For another example, a binary chain with probability 0.9 of retaining the previous state gives P(Xₙ=1 | X₁=1) = 0.5 + 0.5 × 0.8ⁿ⁻¹. At n=5 this equals 0.7048, and at n=100 it is essentially 0.5.</p>
+<p><strong>[Insert image: chain.png]</strong></p>
+<p><em>Figure 6. Evidence weakens with distance in this particular Markov chain.</em></p>
+</div></section><section><button onclick="copySection(5)">Copy section</button><div id="s5"><h2>4. Undirected models and normalization</h2>
+<p>Neighboring image pixels or interacting spins have relationships without a natural direction. A Markov random field (MRF) uses an undirected graph. A clique is a set of pairwise connected vertices. Nonnegative clique potentials express compatibility, rather than individual normalized probabilities:</p>
+<p>p̃(x) = ∏꜀ φ꜀(x꜀)</p>
+<p>p(x) = p̃(x) / Z</p>
+<p>Z = Σₓ p̃(x), or the corresponding integral for continuous variables.</p>
+<p>For two binary variables, give equal states weight 3 and different states weight 1. Z=8 and the four probabilities are 3/8, 1/8, 1/8 and 3/8. But for a 100-variable general model, normalization may require exponential work. A sparse graph does not necessarily have low treewidth. Representation and inference complexity are different.</p>
+<p>For real-valued variables, φ(x)=x² is not normalizable on the real line. φ(x)=exp(−βx²) is normalizable for β&gt;0, with Z=√(π/β). An arbitrary positive score is not enough to define a density.</p>
+<p>The domain also matters. If p̃(x)=exp(bᵀx) and x is a vector of independent binary coordinates, Z=∏ᵢ(1+exp(bᵢ)) and each coordinate has sigmoid probability. If x is restricted to one-hot vectors, Z=Σᵢ exp(bᵢ) and probabilities are softmax. If x ranges freely over real space the same linear score does not normalize. This explains why sigmoid and softmax express different output assumptions.</p>
+</div></section><section><button onclick="copySection(6)">Copy section</button><div id="s6"><h2>5. Energy-based models</h2>
+<p>Rather than constraining the potentials to be positive, define an energy E(x) and set p̃(x)=exp(−E(x)). Finite energies give positive weights. The normalized distribution is p(x)=exp(−E(x))/Z, assuming Z is finite. If E(x)=Σ꜀ E꜀(x꜀), the probability is proportional to a product of corresponding expert factors. Different soft constraints can jointly prefer coherent configurations.</p>
+<p>With latent h, free energy is F(v)=−log Σₕ exp(−E(v,h)). Hence p(v)=exp(−F(v))/Z. This differs from the variational free-energy functional used in other contexts.</p>
+<p>For maximum likelihood, the gradient of negative log likelihood is the observed energy gradient minus its model expectation. The model expectation can be expensive. Contrastive divergence (Hinton, 2002), noise-contrastive estimation (Gutmann and Hyvärinen, 2010), pseudolikelihood and score matching (Hyvärinen, 2005) offer different approximations or alternative objectives. They should not be treated as identical estimators. Score matching learns gradients of log density without directly computing Z. For a differentiable normalized EBM, ∇ₓ log p(x)=−∇ₓE(x).</p>
+</div></section><section><button onclick="copySection(7)">Copy section</button><div id="s7"><h2>6. Converting graphs and factor graphs</h2>
+<p>A distribution can be represented by a complete directed or undirected graph. A compact representation that captures many independences is preferable. Directed and undirected languages can lose different independences when converted.</p>
+<p>Moralization joins co-parents and then removes directions. A collider's parents must be linked to represent their conditional dependence, so their original marginal independence is no longer encoded by the undirected graph.</p>
+<p><strong>[Insert image: moral.png]</strong></p>
+<p><em>Figure 7. The triangle retains the distribution as a product of factors but no longer encodes marginal independence of A and B.</em></p>
+<p>An undirected chordless four-cycle cannot have a perfect DAG representation of its independences. Add a chord to obtain a chordal graph, then orient edges using a suitable perfect elimination ordering (reversed if directing earlier to later). Arbitrary orientations can introduce extra unshielded colliders. Triangulation adds edges and can lose graph-encoded independences, while preserving the ability to represent the original distribution.</p>
+<p><strong>[Insert image: chord.png]</strong></p>
+<p><em>Figure 8. A fill-in edge makes this four-cycle chordal.</em></p>
+<p>Factor graphs resolve ambiguity in MRFs. A triangle might represent three pairwise factors or one three-variable factor. In a bipartite factor graph, circles represent variables, squares represent factors, and edges specify factor arguments. There are no variable-variable or factor-factor edges.</p>
+<p><strong>[Insert image: factor.png]</strong></p>
+<p><em>Figure 9. Two overlapping pairwise factors.</em></p>
+</div></section><section><button onclick="copySection(8)">Copy section</button><div id="s8"><h2>7. Sampling and inference</h2>
+<p>Ancestral sampling visits a DAG in topological order and draws each variable from its local conditional given its sampled parents. This produces exact joint samples when the local samplers are exact. Conditional sampling is not always ancestral: observing a downstream node can change upstream posteriors. In a Bayesian network, inference means computing quantities such as p(hidden | evidence), marginal probabilities or MAP assignments. Prediction, learning and inference are distinct operations.</p>
+<p>Variable elimination multiplies factors involving an eliminated variable and sums that variable out. Complexity depends on the largest intermediate factor, often characterized by induced width or treewidth. On a chain, dynamic programming avoids enumerating all joint assignments:</p>
+<pre><code class="language-python">import numpy as np
+T = np.array([[.9,.1],[.1,.9]])
+m = np.array([0.,1.])
+for _ in range(4):
+    m = m @ T
+print(m)  # [0.2952, 0.7048]
+</code></pre>
+<p>Belief propagation computes messages on a factor graph. The variable-to-factor message is the product of incoming messages excluding the recipient. The factor-to-variable message sums the factor times incoming messages over all its other arguments. On a tree, these give exact marginals; on cyclic graphs, loopy BP can be approximate and need not converge. Kschischang et al. (2001) give the classic sum-product framework.</p>
+<p>Gibbs sampling instead updates one variable at a time from its conditional given the others. For an MRF, only its neighbors matter. Repeating updates leaves the target distribution invariant and, under suitable ergodicity conditions, converges to it. One sweep is not a guaranteed independent sample. Mixing can be extremely slow.</p>
+<p>Our eight-spin Ising ring uses spins sᵢ ∈ {−1,+1} and energy E(s)=−β Σᵢ sᵢsᵢ₊₁ with periodic boundaries. The conditional probability of +1 at site i is sigmoid(2β(sᵢ₋₁+sᵢ₊₁)). Exact enumeration uses 256 configurations. Start Gibbs at all +1, run 2,500 sweeps and discard the first 500.</p>
+<p><strong>[Insert image: gibbs.png]</strong></p>
+<p><em>Figure 10. Recorded magnetization traces for three coupling strengths.</em></p>
+<p>At β=0.3 the sample mean magnetization is −0.006; at β=1.5 it is −0.043875; at β=3 it remains +1. The exact mean is zero in every case by symmetry. Total variation distance at β=3 is 0.500086. At the lower couplings it is 0.12005 and 0.03988, respectively. These single-seed finite-sample errors do not establish monotonic error across all coupling strengths. The striking result is the missed mode at β=3. A sampler can produce plausible-looking states without correctly exploring the distribution.</p>
+<p>General exact marginal inference is #P-hard: encode Boolean clauses using local deterministic factors and a tree computing whether all clauses hold. Under uniformly random inputs, the marginal probability that the root is true equals the number of satisfying assignments divided by 2ⁿ. Small factors therefore do not ensure cheap exact inference. The textbook uses this argument in §16.6.</p>
+</div></section><section><button onclick="copySection(9)">Copy section</button><div id="s9"><h2>8. Learning dependencies: structures versus latent variables</h2>
+<p>Structure learning searches for a graph. Classical methods include constraint-based independence tests and score-based search, often balancing fit with a complexity penalty such as BIC. A graph learned from observational data may only be identifiable up to a Markov equivalence class. For example, a chain and a fork can encode the same conditional independences. Causal orientation requires assumptions or additional information such as interventions.</p>
+<p>NOTEARS (Zheng et al., 2018) represents the graph by a real weighted adjacency matrix W and imposes the smooth acyclicity condition tr(exp(W ⊙ W)) − d = 0. The exponential is a matrix exponential; ⊙ denotes elementwise multiplication. This turns a discrete DAG search into constrained continuous optimization, but does not eliminate nonconvexity or establish causality by itself. DAGMA (Bello et al., 2022) uses a log-determinant acyclicity characterization on an appropriate matrix domain. NOTIME (Berrevoets et al., 2025) investigates identifiability under additional conditions, and Li et al. (2026) study regularization paths in continuous DAG learning.</p>
+<p>An alternative is to keep a fixed graph with latent variables and learn parameters. Suppose a hidden state H is true with probability 0.2. Two sensors independently detect it with sensitivity 0.9 and false-positive probability 0.1.</p>
+<p><strong>[Insert image: latent.png]</strong></p>
+<p><em>Figure 11. Conditional independence does not imply marginal independence.</em></p>
+<p>Each sensor is positive with probability 0.26, but P(both)=0.17 rather than 0.26²=0.0676. Given both positive, P(H=1)=0.95294. The latent cause introduces marginal dependence without a direct sensor-sensor edge. Mixtures, latent topic models, sparse coding and neural latent-variable models exploit this principle. Posterior means E[h | v] or MAP estimates can serve as representations. Meaningful latent variables are not automatically identifiable; refer to Chapter 15 for that distinction.</p>
+</div></section><section><button onclick="copySection(10)">Copy section</button><div id="s10"><h2>9. Variational inference and amortization</h2>
+<p>When p(h | v) cannot be computed efficiently, choose an approximate posterior q(h | v). The evidence lower bound (ELBO) is:</p>
+<p>ELBO = E_q[log p(v,h) − log q(h | v)]</p>
+<p>log p(v) = ELBO + KL(q(h | v) || p(h | v))</p>
+<p>KL divergence is nonnegative, so maximizing the ELBO improves a lower bound on log likelihood. Mean-field approximations factorize q across variables, which reduces cost but can miss posterior dependencies and underestimate uncertainty. Structured approximations retain selected dependencies.</p>
+<p>A VAE defines p(z)pθ(x | z), and uses an encoder qφ(z | x). For a diagonal Gaussian posterior, sample z=μ+σ⊙ε with ε~N(0,I); this reparameterizes randomness so gradients can reach μ and σ. The ELBO becomes expected reconstruction log likelihood minus KL(qφ || p). The reconstruction term is determined by the chosen observation model, not always MSE.</p>
+<pre><code class="language-python">import torch
+mu = torch.zeros(8, 4)
+logvar = torch.zeros_like(mu)
+z = mu + torch.exp(.5 * logvar) * torch.randn_like(mu)
+kl = -.5 * (1 + logvar - mu.square() - logvar.exp()).sum(-1)
+</code></pre>
+<p>Amortized inference trains a shared inference network instead of solving a new optimization for every observation. Cremer et al. (2018) distinguish approximation error of the posterior family from amortization error of the shared network. Iterative amortized inference (Marino et al., 2018) combines learned updates with refinement. Fan et al. (2026) incorporate latent neighborhood structure into amortized VI. Sun et al. (2026) study amortized simulation-based generalized Bayesian inference. These are specific research results, not universal replacements for MCMC.</p>
+</div></section><section><button onclick="copySection(11)">Copy section</button><div id="s11"><h2>10. Restricted Boltzmann machines: the textbook's deep-learning example</h2>
+<p>The RBM has visible binary variables v and hidden binary variables h. The energy is:</p>
+<p>E(v,h) = −bᵀv − cᵀh − vᵀWh</p>
+<p>There are no within-layer edges. Hence p(h | v)=∏ⱼp(hⱼ | v), and p(v | h)=∏ᵢp(vᵢ | h). Marginally, visible variables are generally dependent, as are hidden variables.</p>
+<p><strong>[Insert image: rbm.png]</strong></p>
+<p><em>Figure 12. A six-visible, four-hidden RBM.</em></p>
+<p>P(hⱼ=1 | v)=sigmoid(cⱼ+ΣᵢvᵢWᵢⱼ). P(vᵢ=1 | h)=sigmoid(bᵢ+ΣⱼWᵢⱼhⱼ). We use c for the hidden bias, consistently with the energy equation. Block Gibbs can sample each complete layer in parallel conditioned on the other. Differentiating E with respect to Wᵢⱼ gives −vᵢhⱼ. Free energy for a visible vector is −bᵀv − Σⱼ softplus(cⱼ+(vᵀW)ⱼ).</p>
+<p>Our lab fits six visible and four hidden units on two complementary six-bit patterns with independent 8% bit corruption. There are 4,000 training and 1,000 test samples. Enumerating all 64 visible states after summing hidden units analytically makes exact likelihood possible. Adam runs for 160 full-batch steps at learning rate 0.03.</p>
+<pre><code class="language-python">from lab import rbm
+r = rbm()
+print(r['test_nll'], r['independent_nll'])
+</code></pre>
+<p>Held-out negative log likelihood falls from 4.16311 to 2.34295 nats/example. A fitted independent Bernoulli baseline obtains 4.15945. The RBM captures relationships between bits that the baseline cannot. Block Gibbs sampling with 1,024 chains and 100 sweeps has TV distance 0.05104 from the fitted model. This does not establish that the fitted model perfectly recovers the data generator.</p>
+<p><strong>[Insert image: rbm_loss.png]</strong></p>
+<p><em>Figure 13. Actual training negative log likelihood.</em></p>
+<p><strong>[Insert image: rbm_samples.png]</strong></p>
+<p><em>Figure 14. Actual generated six-bit samples.</em></p>
+<p>The textbook emphasizes dense matrix interactions, distributed learned latents and efficient approximate inference rather than individually engineered semantics. A shallow probabilistic graph can contain deep neural conditionals. RBMs have factorial posteriors but generally nonfactorial priors over hidden variables; sparse coding can exhibit the reverse trade-off. Neither architecture is universally better. Modern models also combine sparse graph structures and learned neural computation, so the 2016 contrast is historical, not a rigid division.</p>
+</div></section><section><button onclick="copySection(12)">Copy section</button><div id="s12"><h2>11. Modern generative models through a graphical-model lens</h2>
+<h3>Autoregressive language models</h3>
+<p>The chain rule gives p(x₁,…,xₜ)=∏ᵢp(xᵢ | x₁,…,xᵢ₋₁). A causal transformer parameterizes those normalized conditionals with shared weights. This is a dense dependency structure over ordered tokens, not necessarily a first-order Markov chain. Teacher-forced likelihood can be evaluated in parallel across positions, while ordinary ancestral generation follows the token order. Attention weights are not automatically edges in a probabilistic causal graph. Exact likelihood is tractable for ordinary autoregressive sequences, but arbitrary conditioning on future tokens can still be hard.</p>
+<h3>Diffusion and score-based models</h3>
+<p>A DDPM (Ho et al., 2020) defines a forward corruption chain q(xₜ | xₜ₋₁) and a learned reverse chain pθ(xₜ₋₁ | xₜ). Starting from a noise prior, ancestral reverse sampling generates data. Training commonly predicts added noise, related to denoising score matching. Song et al. (2021) describe continuous-time forward and reverse stochastic differential equations using the time-dependent score ∇ₓ log pₜ(x). A score field need not be explicitly parameterized as a scalar energy network. Diffusion does not require exact enumeration of every image; its likelihood and sampling have different computational costs.</p>
+<p><strong>[Insert image: diffusion.png]</strong></p>
+<p><em>Figure 15. A directed latent-variable chain with intermediate steps abbreviated.</em></p>
+<p>Flow matching (Lipman et al., 2023) trains a time-dependent vector field along probability paths, then integrates an ODE to transport noise toward data. It is related to diffusion but is not identical to the stochastic reverse chain. Normalizing flows (Rezende and Mohamed, 2015) use invertible transformations and change-of-variables densities; their architectural constraints enable tractable likelihoods for suitable flows.</p>
+<h3>Latent state-space models and world models</h3>
+<p>A hidden Markov model factorizes p(z₁)∏ₜp(xₜ | zₜ)∏ₜ&gt;1 p(zₜ | zₜ₋₁). A control model can condition transitions on actions. Filtering estimates current state from past observations; smoothing also uses future observations; prediction estimates future state. Dreamer (Hafner et al., 2025) learns a recurrent latent world model and improves a policy using imagined trajectories. Its neural transition and observation models are richer than the small Markov chain in our lab. Model error can accumulate during long imagined rollouts. Latent prediction methods such as JEPA do not necessarily define a normalized likelihood; distinguish learned prediction from a fully specified probabilistic model.</p>
+<h3>Probabilistic programming and neural message passing</h3>
+<p>Pyro (Bingham et al., 2019) separates a probabilistic generative program from a guide or inference algorithm, making it easier to express latent variables and fit models via stochastic variational inference. NumPyro provides related tools in JAX. Probabilistic programs can express dynamic execution and do not all correspond to one fixed finite DAG. Neural belief propagation (Kuck et al., 2020) learns message-passing operators over factor graphs; ordinary GNNs share the local aggregation idea but do not automatically implement probabilistically valid inference. The chapter's statement that loopy BP is uncommon in deep learning describes the historical preference, not a ban on its use.</p>
+</div></section><section><button onclick="copySection(13)">Copy section</button><div id="s13"><h2>12. Research through 2026: making expressive inference tractable again</h2>
+<p>Probabilistic circuits use sums to represent mixtures and products to combine factors. Smooth sums have children with the same variable scope; decomposable products have children with disjoint scopes. For normalized leaves and mixture weights, these properties make marginalization efficient in circuit size. Other queries such as MAP may require extra restrictions, including determinism. Efficient querying does not guarantee that learning the circuit or representing any distribution is cheap (Choi et al., 2020; Peharz et al., 2020).</p>
+<p><strong>[Insert image: circuit.png]</strong></p>
+<p><em>Figure 16. The two-sensor mixture is a small smooth, decomposable circuit. Replace missing normalized leaves by 1 to marginalize them.</em></p>
+<p>Recent primary research selected for this article:</p>
+<ul>
+<li>Papez et al. (2025), Probabilistic Graph Circuits, investigate tractable generative inference over graph-valued data, not merely ordinary distributions represented by graphs.</li>
+<li>Seng et al. (2025), Scaling Probabilistic Circuits via Data Partitioning, address the practical scaling bottleneck of learning circuits.</li>
+<li>Sidheekh and Natarajan (2026), Geometry-Aware Probabilistic Circuits, investigate geometry-aware mixture structure to better represent local data geometry while preserving relevant tractability properties.</li>
+<li>Fan et al. (2026), Amortized Structural Variational Inference, use local latent neighborhoods to structure neural inference.</li>
+<li>Sun et al. (2026), Amortized Simulation-Based Inference in Generalized Bayes, investigate reusable inference across data and loss-tempering settings.</li>
+<li>Rodriguez and Mihaljević (2026), BNqMark, evaluate LLMs on exact Bayesian network queries and report worsening performance as graph and query complexity increase. This supports using dedicated probability solvers rather than relying on verbal reasoning alone.</li>
+<li>Neural Probabilistic Circuits (2026) combines learned attribute recognition with a circuit-based predictor to support compositional reasoning. Interpretability depends on the quality of attribute predictions and the specified circuit.</li>
+<li>An Energy-Based Perspective on Machine Learning (November 2026 preprint) organizes energy-based methods by energy, inference and learning choices. It is a useful synthesis, not evidence that every modern neural model is literally an identical EBM.</li>
+</ul>
+<p>These are selected published abstracts and public research pages, not independently replicated results. The continuing theme is the same as in Chapter 16: how can we build expressive distributions while still answering useful questions efficiently?</p>
+</div></section><section><button onclick="copySection(14)">Copy section</button><div id="s14"><h2>13. Practical applications and reproducibility</h2>
+<p>A robot with noisy sensors needs a posterior state and a transition model conditioned on actions. An imputation system needs a conditional distribution rather than only a single guessed value. A medical decision-support model needs validated probabilities and a way to incorporate evidence; the toy alarm is not clinical advice. A recommendation system may use latent common factors to model correlated preferences. A scientific inverse problem may use a simulator with approximate posterior inference. A generative image system needs a tractable training objective and practical sampling strategy. Choose the graph and inference method jointly, not independently.</p>
+<p>To run the lab, extract the companion repository and install dependencies:</p>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python lab.py
+python diagrams.py
+python -m unittest -v
+</code></pre>
+<p>Five unit tests passed. The JSON and logs contain actual results. Try changing the fault prior, increasing chain length, initializing Gibbs in both modes, or training the RBM on data with weaker bit dependencies. Compare samples with exact probabilities whenever enumeration is possible. The lab uses synthetic data, a single seed for stochastic experiments and tiny models; it does not benchmark large-scale diffusion or world models. The graph diagrams are original conceptual illustrations. Numerical results can vary across library versions.</p>
+</div></section><section><button onclick="copySection(15)">Copy section</button><div id="s15"><h2>Conclusion</h2>
+<p>The next time your car fails to start, remember that you are solving a problem of inference. You do not observe every underlying variable. You exploit relationships, update beliefs and avoid considering every possible combination of events.</p>
+<p>Graphical models formalize that idea. Their most important contribution is not the drawing of a graph. It is the separation of what a distribution represents, how we learn its parameters and how we answer questions about it. A model can be compact but hard to query, expressive but hard to sample, or simple but wrong under a distribution shift.</p>
+<p>Modern deep learning has not eliminated this problem. Neural networks allow us to specify much richer local distributions and inference procedures. Diffusion, VAEs, probabilistic circuits and world models illustrate different compromises. The art is deciding which dependencies deserve modeling and which queries must remain affordable.</p>
+</div></section><section><button onclick="copySection(16)">Copy section</button><div id="s16"><h2>References</h2>
+<ol>
+<li>Goodfellow, Bengio and Courville (2016). <a href="https://www.deeplearningbook.org/contents/graphical_models.html">Deep Learning, Chapter 16</a>.</li>
+<li>Koller and Friedman (2009). <a href="https://mitpress.mit.edu/9780262013192/probabilistic-graphical-models/">Probabilistic Graphical Models: Principles and Techniques</a>.</li>
+<li>Kschischang, Frey and Loeliger (2001). <a href="https://doi.org/10.1109/18.910572">Factor Graphs and the Sum-Product Algorithm</a>.</li>
+<li>Hinton (2002). <a href="https://doi.org/10.1162/089976602760128018">Training Products of Experts by Minimizing Contrastive Divergence</a>.</li>
+<li>Hyvärinen (2005). <a href="https://jmlr.org/papers/v6/hyvarinen05a.html">Estimation of Non-Normalized Statistical Models by Score Matching</a>.</li>
+<li>Gutmann and Hyvärinen (2010). <a href="https://proceedings.mlr.press/v9/gutmann10a.html">Noise-Contrastive Estimation</a>.</li>
+<li>Kingma and Welling (2014). <a href="https://arxiv.org/abs/1312.6114">Auto-Encoding Variational Bayes</a>.</li>
+<li>Rezende and Mohamed (2015). <a href="https://proceedings.mlr.press/v37/rezende15.html">Variational Inference with Normalizing Flows</a>.</li>
+<li>Blei, Kucukelbir and McAuliffe (2017). <a href="https://doi.org/10.1080/01621459.2017.1285773">Variational Inference: A Review for Statisticians</a>.</li>
+<li>Vaswani et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.</li>
+<li>Zheng et al. (2018). <a href="https://arxiv.org/abs/1803.01422">DAGs with NO TEARS</a>.</li>
+<li>Cremer et al. (2018). <a href="https://proceedings.mlr.press/v80/cremer18a.html">Inference Suboptimality in Variational Autoencoders</a>.</li>
+<li>Marino et al. (2018). <a href="https://proceedings.mlr.press/v80/marino18a.html">Iterative Amortized Inference</a>.</li>
+<li>Bingham et al. (2019). <a href="https://jmlr.org/papers/v20/18-403.html">Pyro</a>.</li>
+<li>Kuck et al. (2020). <a href="https://papers.neurips.cc/paper_files/paper/2020/hash/07217414eb3fbe24d4e5b6cafb91ca18-Abstract.html">Belief Propagation Neural Networks</a>.</li>
+<li>Ho et al. (2020). <a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a>.</li>
+<li>Song et al. (2021). <a href="https://arxiv.org/abs/2011.13456">Score-Based Generative Modeling through Stochastic Differential Equations</a>.</li>
+<li>Choi, Vergari and Van den Broeck (2020). <a href="https://yoojungchoi.github.io/publications/ProbCirc20/">Probabilistic Circuits</a>.</li>
+<li>Peharz et al. (2020). <a href="https://proceedings.mlr.press/v119/peharz20a.html">Einsum Networks</a>.</li>
+<li>Bello et al. (2022). <a href="https://github.com/kevinsbello/dagma">DAGMA</a>.</li>
+<li>Lipman et al. (2023). <a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a>.</li>
+<li>Hafner et al. (2025). <a href="https://doi.org/10.1038/s41586-025-08744-2">Mastering Diverse Control Tasks through World Models</a>.</li>
+<li>Berrevoets et al. (2025). <a href="https://proceedings.mlr.press/v258/berrevoets25a.html">Differentiable Causal Structure Learning with Identifiability by NOTIME</a>.</li>
+<li>Papez et al. (2025). <a href="https://proceedings.mlr.press/v286/papez25a.html">Probabilistic Graph Circuits</a>.</li>
+<li>Seng et al. (2025). <a href="https://proceedings.mlr.press/v286/seng25a.html">Scaling Probabilistic Circuits via Data Partitioning</a>.</li>
+<li>Fan et al. (2026). <a href="https://proceedings.mlr.press/v300/fan26b.html">Amortized Structural Variational Inference</a>.</li>
+<li>Sidheekh and Natarajan (2026). <a href="https://proceedings.mlr.press/v306/sidheekh26a.html">Geometry-Aware Probabilistic Circuits via Voronoi Tessellations</a>.</li>
+<li>Sun et al. (2026). <a href="https://proceedings.mlr.press/v306/sun26ae.html">Amortized Simulation-Based Inference in Generalized Bayes via Neural Posterior Estimation</a>.</li>
+<li>Rodriguez and Mihaljević (2026). <a href="https://proceedings.mlr.press/v343/rodriguez26a.html">BNqMark</a>.</li>
+<li><a href="https://link.springer.com/article/10.1007/s10994-026-07118-7">Neural Probabilistic Circuits (2026)</a>.</li>
+<li><a href="https://www.cs.cornell.edu/~diyang01/papers/regularization-paths/">Regularization Paths for Continuous DAG Learning (2026)</a>.</li>
+<li><a href="https://arxiv.org/abs/2611.14383">An Energy-Based Perspective on Machine Learning (2026 preprint)</a>.</li>
+</ol>
+</div></section><script>async function copySection(i){const el=document.getElementById('s'+i);try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([el.innerHTML],{type:'text/html'}),'text/plain':new Blob([el.innerText],{type:'text/plain'})})]);}catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}}document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.textContent='Copy code';b.onclick=()=>navigator.clipboard.writeText(p.innerText).catch(()=>{const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')});p.before(b);});</script></body></html>

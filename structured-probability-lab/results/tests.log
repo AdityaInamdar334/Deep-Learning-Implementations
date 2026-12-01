@@ -1,0 +1,10 @@
+test_chain (test_lab.Tests.test_chain) ... ok
+test_collider (test_lab.Tests.test_collider) ... ok
+test_gibbs (test_lab.Tests.test_gibbs) ... ok
+test_mixture (test_lab.Tests.test_mixture) ... ok
+test_states (test_lab.Tests.test_states) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.074s
+
+OK

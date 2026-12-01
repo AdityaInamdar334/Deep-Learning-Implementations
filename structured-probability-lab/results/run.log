@@ -1,0 +1,43 @@
+{
+  "collider": {
+    "prior": 0.1,
+    "alarm": 0.503711558854719,
+    "alarm_other_cause": 0.10000000000000002
+  },
+  "chain_100": [
+    0.4999999998726852,
+    0.5000000001273148
+  ],
+  "chain_5": [
+    0.2952,
+    0.7048
+  ],
+  "ising": {
+    "0.3": {
+      "tv": 0.12004844278508088,
+      "exact_magnetization": 1.3877787807814457e-17,
+      "sample_magnetization": -0.006
+    },
+    "1.5": {
+      "tv": 0.03988139070207793,
+      "exact_magnetization": 0.0,
+      "sample_magnetization": -0.043875
+    },
+    "3.0": {
+      "tv": 0.5000860054978102,
+      "exact_magnetization": 5.551115123125783e-17,
+      "sample_magnetization": 1.0
+    }
+  },
+  "rbm": {
+    "initial_nll": 4.163113117218018,
+    "test_nll": 2.3429458141326904,
+    "independent_nll": 4.1594501953125,
+    "gibbs_tv": 0.05104447528719902
+  },
+  "mixture": {
+    "p_both": 0.17000000000000004,
+    "p_one": 0.26,
+    "posterior_both": 0.9529411764705882
+  }
+}

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-100-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-101-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -118,6 +118,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Autoencoders: Guided Research Lab (Ch. 14 Lab)](./autoencoder-guided-lab) | Clean, denoising, sparse, contractive, and masked autoencoders vs PCA/Pixels across $\sigma \in \{0, 0.15, 0.3, 0.5\}$, frozen linear probes (`97.8%` to `20.9%` pixels vs `66.4%` PCA / `59.0%` DAE), and a 2D VAE lesson. |
 | [Representation Learning: SSL, Collapse & Transfer (Ch. 15 Lab)](./representation-learning-lab) | 3-seed frozen probes (1–100 shot, clean & noisy) comparing Pixels, PCA, AE, plain matching collapse (`std=6.7e-5`), Contrastive (`rank=15.7`), and VICReg (`79.5%` noisy), plus color-shortcut reversal (`99.8%` to `33.5%`) and zero-shot compositionality. |
 | [Representation Learning from Scratch (Illustrated Ch. 15 Lab)](./representation-learning-from-scratch) | 3-seed Digits probes (Pixels, PCA, AE, DAE, SimCLR), 63-copy nuisance salience (`50.5%` vs `100.0%`), color-shortcut shift (`98.2%` to `9.3%` vs `81.7%` augmented), compositional MAE (`1.78e-15` vs `4.67`), and 16 illustrated diagrams. |
+| [Structured Probabilistic Models from Scratch (Ch. 16 Lab)](./structured-probability-lab) | Collider explaining-away, Markov chain filtering, 8-spin Ising Gibbs mode-trapping ($\beta=3.0$, `TV=0.50`), latent sum-product circuits, exact-MLE binary RBM (`4.16` to `2.34` NLL, `TV=0.051`), and 16 illustrated diagrams. |
 
 ### Learning, memory, and forecasting
 
@@ -299,6 +300,7 @@ Deep-Learning-Implementations/
 ├── sleep_framework_lab/
 ├── spikelab_bounded_agent_lab/
 ├── spotify_shunt_routing_lab/
+├── structured-probability-lab/
 ├── superagent_lifecycle_lab/
 ├── superfluid_helium_lab/
 ├── swiglu_from_scratch_lab/
