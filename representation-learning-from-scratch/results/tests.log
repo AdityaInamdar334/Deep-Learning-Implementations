@@ -1,0 +1,9 @@
+test_augmentation (test_lab.Tests.test_augmentation) ... ok
+test_contrastive_gradients (test_lab.Tests.test_contrastive_gradients) ... ok
+test_contrastive_positive (test_lab.Tests.test_contrastive_positive) ... ok
+test_probe (test_lab.Tests.test_probe) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.020s
+
+OK

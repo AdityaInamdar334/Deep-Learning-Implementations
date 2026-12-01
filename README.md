@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-99-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-100-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -117,6 +117,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Looped Transformers from Scratch](./looped-transformers-lab) | Recurrent-depth transformers (`dense2`/`dense6` vs `loop_fixed`/`loop_variable`/`loop_moe`) on 8-node multi-hop pointer chasing (1–3 train, 4–6 test), top-2 sparse MoE dispatch, input reinjection, and KV-cache memory modeling. |
 | [Autoencoders: Guided Research Lab (Ch. 14 Lab)](./autoencoder-guided-lab) | Clean, denoising, sparse, contractive, and masked autoencoders vs PCA/Pixels across $\sigma \in \{0, 0.15, 0.3, 0.5\}$, frozen linear probes (`97.8%` to `20.9%` pixels vs `66.4%` PCA / `59.0%` DAE), and a 2D VAE lesson. |
 | [Representation Learning: SSL, Collapse & Transfer (Ch. 15 Lab)](./representation-learning-lab) | 3-seed frozen probes (1–100 shot, clean & noisy) comparing Pixels, PCA, AE, plain matching collapse (`std=6.7e-5`), Contrastive (`rank=15.7`), and VICReg (`79.5%` noisy), plus color-shortcut reversal (`99.8%` to `33.5%`) and zero-shot compositionality. |
+| [Representation Learning from Scratch (Illustrated Ch. 15 Lab)](./representation-learning-from-scratch) | 3-seed Digits probes (Pixels, PCA, AE, DAE, SimCLR), 63-copy nuisance salience (`50.5%` vs `100.0%`), color-shortcut shift (`98.2%` to `9.3%` vs `81.7%` augmented), compositional MAE (`1.78e-15` vs `4.67`), and 16 illustrated diagrams. |
 
 ### Learning, memory, and forecasting
 
@@ -286,6 +287,7 @@ Deep-Learning-Implementations/
 ├── quantization-quality-lab/
 ├── qwenputer_educational_lab/
 ├── regularization-lab/
+├── representation-learning-from-scratch/
 ├── representation_learning_lab/
 ├── representation-learning-lab/
 ├── research-generalization-lab/
