@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-102-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-103-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -120,6 +120,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Representation Learning from Scratch (Illustrated Ch. 15 Lab)](./representation-learning-from-scratch) | 3-seed Digits probes (Pixels, PCA, AE, DAE, SimCLR), 63-copy nuisance salience (`50.5%` vs `100.0%`), color-shortcut shift (`98.2%` to `9.3%` vs `81.7%` augmented), compositional MAE (`1.78e-15` vs `4.67`), and 16 illustrated diagrams. |
 | [Structured Probabilistic Models from Scratch (Ch. 16 Lab)](./structured-probability-lab) | Collider explaining-away, Markov chain filtering, 8-spin Ising Gibbs mode-trapping ($\beta=3.0$, `TV=0.50`), latent sum-product circuits, exact-MLE binary RBM (`4.16` to `2.34` NLL, `TV=0.051`), and 16 illustrated diagrams. |
 | [Monte Carlo Methods from Scratch (Ch. 17 Lab)](./monte-carlo-lab) | $1/\sqrt{N}$ $\pi$ & Sobol QMC (`1,950x` lower RMSE), rare-event importance sampling (`86x` lower RMSE), 10-seed bimodal MH vs parallel tempering (`0.50` vs `0.030` mode error), and $\rho=0.99$ Gibbs vs HMC (`52.4` vs `684.5` median ESS). |
+| [Confronting the Partition Function (Ch. 18 Lab)](./partition-function-lab) | 12-spin Ising ring exact vs CD1/PCD1/pseudolikelihood/ratio matching, 30-seed $\log Z$ estimation (AIS `0.049` vs Bridge `0.294` vs IS `1.198` RMSE), NCE, score matching, and multi-scale DSM. |
 
 ### Learning, memory, and forecasting
 
@@ -282,6 +283,7 @@ Deep-Learning-Implementations/
 ├── one-gpu-five-users-lab/
 ├── optimization-lab/
 ├── optimizer-debug-lab/
+├── partition-function-lab/
 ├── physical_ai_deployment_lab/
 ├── pocock_lab/
 ├── primer_ez_transformer_lab/

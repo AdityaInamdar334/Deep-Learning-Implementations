@@ -1,0 +1,11 @@
+test_ais_zero (test_lab.TestLab.test_ais_zero) ... ok
+test_bridge_zero (test_lab.TestLab.test_bridge_zero) ... ok
+test_gibbs (test_lab.TestLab.test_gibbs) ... ok
+test_gradient (test_lab.TestLab.test_gradient) ... ok
+test_transfer_matrix (test_lab.TestLab.test_transfer_matrix) ... ok
+test_zero (test_lab.TestLab.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
