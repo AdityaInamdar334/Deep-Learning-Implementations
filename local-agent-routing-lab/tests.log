@@ -1,0 +1,10 @@
+test_gold (test_lab.Tests.test_gold) ... ok
+test_ids (test_lab.Tests.test_ids) ... ok
+test_policy (test_lab.Tests.test_policy) ... ok
+test_reproducible (test_lab.Tests.test_reproducible) ... ok
+test_route (test_lab.Tests.test_route) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK
