@@ -1,0 +1,31 @@
+{
+  "summary": {
+    "baseline": {
+      "structure": 1.0,
+      "reference": 1.0,
+      "oracle": 0.948,
+      "all_10": 0.62
+    },
+    "candidate": {
+      "structure": 1.0,
+      "reference": 1.0,
+      "oracle": 0.828,
+      "all_10": 0.19
+    }
+  },
+  "delta": -0.12,
+  "ci": [
+    -0.14,
+    -0.1
+  ],
+  "gate": "block",
+  "always_pass_judge": {
+    "tp": 90,
+    "tn": 0,
+    "fp": 10,
+    "fn": 0,
+    "agreement": 0.9,
+    "kappa": 0.0,
+    "failure_recall": 0.0
+  }
+}

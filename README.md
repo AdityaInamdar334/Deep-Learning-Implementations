@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-109-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-110-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -56,6 +56,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Contract-First Engine Lab](./agent-engine-lab) | Zero-dependency reference engine (`World`/`Editor`), hierarchy-preserving deferred destruction, play-session isolation, allowlisted RPC + shared undo, 8 contract tests, and 5/5 architectural mutation kills. |
 | [Beyond Chat: Structured AI Interface Lab](./structured-ai-lab) | Strict Pydantic schema validation vs free-form fault injection (`n=240`, `50%` to `100%` valid while `16.7%` valid-but-wrong remain), local grammar masking (`[0.5, 0.5]`) vs global conditioning (`[0.1, 0.9]`), retry economics, and live OpenAI-compatible eval harness. |
 | [Graph Retrieval: Evidence Paths Lab](./graph-rag-lab) | Multi-hop evidence completeness across 1,200 queries (1–4 hops): single-query TF-IDF collapse (`100%` to `0.0%` complete at 4 hops), iterative retrieval (`100%`), directed graph traversal (`100%`), and 20% edge-drop decay (`77%` to `39.3%`, ~`0.8^h`). |
+| [Four-Layer Evaluation Lab](./four-layer-eval-lab) | 4-layer eval harness (structure, Jaccard blindness `100%`, deterministic oracle `94.8%` vs `82.8%`, `all_10` `62%` to `19%`, paired bootstrap CI `[-14%, -10%]` fail-closed gate, `kappa=0` judge calibration trap, and Layer-4 authorization). |
 
 ### Model architectures and representation learning
 
@@ -245,6 +246,7 @@ Deep-Learning-Implementations/
 ├── emeans-lab/
 ├── evolver_lab/
 ├── feedforward_research_lab/
+├── four-layer-eval-lab/
 ├── fp4-attention-lab/
 ├── frontier_monitor_lab/
 ├── generative-models-lab/
