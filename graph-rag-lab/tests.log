@@ -1,0 +1,10 @@
+test_direction (test_lab.Tests.test_direction) ... ok
+test_gold (test_lab.Tests.test_gold) ... ok
+test_metrics (test_lab.Tests.test_metrics) ... ok
+test_missing (test_lab.Tests.test_missing) ... ok
+test_relation (test_lab.Tests.test_relation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
