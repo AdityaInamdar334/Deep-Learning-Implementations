@@ -55,6 +55,23 @@ Clipped linear regression fit to exact nonlinear posterior $\sigma(4x)$ evaluate
 
 ---
 
+## Illustrated Conceptual Diagrams (`diagrams.py`)
+
+In addition to the 5 measured plots above, [`diagrams.py`](./diagrams.py) generates 16 conceptual diagrams (including the cover illustration) mapped to [`article.md`](./article.md) (see [`FIGURE-GUIDE.md`](./FIGURE-GUIDE.md)):
+
+![Cover: exact posterior vs optimal independent approximation](figures/cover.png)
+
+| Concept | Diagram |
+| --- | --- |
+| Generative vs. inference & binary state scaling | ![Inference](figures/inference.png) ![Scaling](figures/scaling.png) |
+| Explaining-away collider, ELBO gap & KL directions | ![Collider](figures/collider.png) ![ELBO](figures/elbo.png) ![KL](figures/kl.png) |
+| EM cycle, sparse coding & soft thresholding | ![EM cycle](figures/em_cycle.png) ![Sparse code](figures/sparse.png) ![Soft threshold](figures/threshold.png) |
+| Mean-field vs. structured VI & variance vs. $\rho$ | ![Mean field](figures/meanfield.png) ![Variance](figures/variance.png) |
+| Amortized inference & unrolled LISTA | ![Amortized](figures/amortized.png) ![LISTA](figures/lista.png) |
+| VAE, normalizing flows & simulation-based inference | ![VAE](figures/vae.png) ![Flow](figures/flow.png) ![SBI](figures/sbi.png) |
+
+---
+
 ## Quickstart
 
 ```bash
@@ -62,6 +79,7 @@ python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python3 lab.py
+python3 diagrams.py
 ```
 
 ## Verification
@@ -84,8 +102,11 @@ python3 -m unittest -v
 
 | Path | Description |
 | --- | --- |
-| [`lab.py`](./lab.py) | End-to-end script reproducing all five experiments and figures |
+| [`lab.py`](./lab.py) | End-to-end script reproducing all five experiments and measured plots |
+| [`diagrams.py`](./diagrams.py) | Generator for the 16 conceptual inference diagrams |
 | [`test_lab.py`](./test_lab.py) | Fast CPU unit test suite (5 tests) |
 | [`results.json`](./results.json) | Recorded metrics across all five experiments |
-| [`tests.log`](./tests.log) | Reference test output |
-| [`figures/`](./figures) | All 5 generated figures (`gaussian.png`, `explaining_away.png`, `em.png`, `ista.png`, `amortization.png`) |
+| [`run.log`](./run.log) & [`tests.log`](./tests.log) | Reference execution and test logs |
+| [`figures/`](./figures) | All 21 generated figures (5 measured plots + 16 conceptual diagrams) |
+| [`FIGURE-GUIDE.md`](./FIGURE-GUIDE.md) | Section-by-section figure placement guide for [`article.md`](./article.md) |
+| [`article.md`](./article.md) | Companion technical essay |
