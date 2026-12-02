@@ -1,0 +1,11 @@
+test_break (test_cost_model.Test.test_break) ... ok
+test_cache (test_cost_model.Test.test_cache) ... ok
+test_capacity (test_cost_model.Test.test_capacity) ... ok
+test_cascade (test_cost_model.Test.test_cascade) ... ok
+test_energy (test_cost_model.Test.test_energy) ... ok
+test_infeasible (test_cost_model.Test.test_infeasible) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-106-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-107-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -124,6 +124,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Approximate Inference from Scratch (Ch. 19 Lab)](./approximate-inference-lab) | Mean-field Gaussian variance collapse (`0.0199` ratio at $\rho=0.99$), binary explaining-away mode-locking (`KL = ln 2`), monotonic 2-component EM, MAP sparse coding via ISTA, amortization gap (`KL = 0.0483`), and 21 illustrated diagrams. |
 | [Deep Generative Models: Guided Lab (Ch. 20 Lab)](./generative-models-lab) | Exact RBM + REINFORCE variance reduction, 3-seed 8-mode comparison of VAE, GAN, RealNVP (`W1=0.138`), Diffusion, and Flow Matching (`W1=0.151`), Euler vs Heun solvers, and one-step endpoint distillation (`W1=0.156`). |
 | [Plato's Key: Coordinate Alignment Lab](./platos-key-lab) | 5-seed Procrustes + scale/offset alignment across 3 rotated 16D spaces (`13.7%` raw / `10.0%` shuffled to `100.0%` aligned & chained, `RMSE=3.0e-15`) plus missing-feature negative control (`50.6%`). |
+| [Local LLM Economics Lab](./local-llm-economics-lab) | Analytical local-vs-API unit economics (hardware amortization, idle/active power, break-even volumes across `$0.25–$60/M`, prompt-cache pricing, and hybrid cascades) plus an OpenAI-compatible streaming throughput harness. |
 
 ### Learning, memory, and forecasting
 
@@ -265,6 +266,7 @@ Deep-Learning-Implementations/
 ├── local-five-tools-lab/
 ├── local-inference-duel-lab/
 ├── local-llm-diagnostics-lab/
+├── local-llm-economics-lab/
 ├── local-rag-1000-lab/
 ├── looped-transformers-lab/
 ├── lora_companion_lab/
