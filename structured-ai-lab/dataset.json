@@ -1,0 +1,2402 @@
+[
+  {
+    "id": 0,
+    "message": "Anonymous: Issue reference 0. Category: not stated. Urgency: not stated.",
+    "truth": {
+      "customer_name": null,
+      "product": null,
+      "issue_summary": "Issue reference 0",
+      "urgency": null
+    }
+  },
+  {
+    "id": 1,
+    "message": "Customer 1: Issue reference 1. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 1",
+      "product": "billing",
+      "issue_summary": "Issue reference 1",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 2,
+    "message": "Customer 2: Issue reference 2. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 2",
+      "product": "technical",
+      "issue_summary": "Issue reference 2",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 3,
+    "message": "Customer 3: Issue reference 3. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 3",
+      "product": "shipping",
+      "issue_summary": "Issue reference 3",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 4,
+    "message": "Customer 4: Issue reference 4. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 4",
+      "product": "billing",
+      "issue_summary": "Issue reference 4",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 5,
+    "message": "Customer 5: Issue reference 5. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 5",
+      "product": "billing",
+      "issue_summary": "Issue reference 5",
+      "urgency": null
+    }
+  },
+  {
+    "id": 6,
+    "message": "Customer 6: Issue reference 6. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 6",
+      "product": "account",
+      "issue_summary": "Issue reference 6",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 7,
+    "message": "Anonymous: Issue reference 7. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "billing",
+      "issue_summary": "Issue reference 7",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 8,
+    "message": "Customer 8: Issue reference 8. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 8",
+      "product": "shipping",
+      "issue_summary": "Issue reference 8",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 9,
+    "message": "Customer 9: Issue reference 9. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 9",
+      "product": "billing",
+      "issue_summary": "Issue reference 9",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 10,
+    "message": "Customer 10: Issue reference 10. Category: shipping. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 10",
+      "product": "shipping",
+      "issue_summary": "Issue reference 10",
+      "urgency": null
+    }
+  },
+  {
+    "id": 11,
+    "message": "Customer 11: Issue reference 11. Category: not stated. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 11",
+      "product": null,
+      "issue_summary": "Issue reference 11",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 12,
+    "message": "Customer 12: Issue reference 12. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 12",
+      "product": "account",
+      "issue_summary": "Issue reference 12",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 13,
+    "message": "Customer 13: Issue reference 13. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 13",
+      "product": "account",
+      "issue_summary": "Issue reference 13",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 14,
+    "message": "Anonymous: Issue reference 14. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "technical",
+      "issue_summary": "Issue reference 14",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 15,
+    "message": "Customer 15: Issue reference 15. Category: shipping. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 15",
+      "product": "shipping",
+      "issue_summary": "Issue reference 15",
+      "urgency": null
+    }
+  },
+  {
+    "id": 16,
+    "message": "Customer 16: Issue reference 16. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 16",
+      "product": "account",
+      "issue_summary": "Issue reference 16",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 17,
+    "message": "Customer 17: Issue reference 17. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 17",
+      "product": "technical",
+      "issue_summary": "Issue reference 17",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 18,
+    "message": "Customer 18: Issue reference 18. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 18",
+      "product": "shipping",
+      "issue_summary": "Issue reference 18",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 19,
+    "message": "Customer 19: Issue reference 19. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 19",
+      "product": "billing",
+      "issue_summary": "Issue reference 19",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 20,
+    "message": "Customer 20: Issue reference 20. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 20",
+      "product": "account",
+      "issue_summary": "Issue reference 20",
+      "urgency": null
+    }
+  },
+  {
+    "id": 21,
+    "message": "Anonymous: Issue reference 21. Category: billing. Urgency: medium.",
+    "truth": {
+      "customer_name": null,
+      "product": "billing",
+      "issue_summary": "Issue reference 21",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 22,
+    "message": "Customer 22: Issue reference 22. Category: not stated. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 22",
+      "product": null,
+      "issue_summary": "Issue reference 22",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 23,
+    "message": "Customer 23: Issue reference 23. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 23",
+      "product": "technical",
+      "issue_summary": "Issue reference 23",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 24,
+    "message": "Customer 24: Issue reference 24. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 24",
+      "product": "account",
+      "issue_summary": "Issue reference 24",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 25,
+    "message": "Customer 25: Issue reference 25. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 25",
+      "product": "billing",
+      "issue_summary": "Issue reference 25",
+      "urgency": null
+    }
+  },
+  {
+    "id": 26,
+    "message": "Customer 26: Issue reference 26. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 26",
+      "product": "account",
+      "issue_summary": "Issue reference 26",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 27,
+    "message": "Customer 27: Issue reference 27. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 27",
+      "product": "technical",
+      "issue_summary": "Issue reference 27",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 28,
+    "message": "Anonymous: Issue reference 28. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": "technical",
+      "issue_summary": "Issue reference 28",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 29,
+    "message": "Customer 29: Issue reference 29. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 29",
+      "product": "shipping",
+      "issue_summary": "Issue reference 29",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 30,
+    "message": "Customer 30: Issue reference 30. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 30",
+      "product": "billing",
+      "issue_summary": "Issue reference 30",
+      "urgency": null
+    }
+  },
+  {
+    "id": 31,
+    "message": "Customer 31: Issue reference 31. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 31",
+      "product": "billing",
+      "issue_summary": "Issue reference 31",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 32,
+    "message": "Customer 32: Issue reference 32. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 32",
+      "product": "shipping",
+      "issue_summary": "Issue reference 32",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 33,
+    "message": "Customer 33: Issue reference 33. Category: not stated. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 33",
+      "product": null,
+      "issue_summary": "Issue reference 33",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 34,
+    "message": "Customer 34: Issue reference 34. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 34",
+      "product": "shipping",
+      "issue_summary": "Issue reference 34",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 35,
+    "message": "Anonymous: Issue reference 35. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": null,
+      "product": "account",
+      "issue_summary": "Issue reference 35",
+      "urgency": null
+    }
+  },
+  {
+    "id": 36,
+    "message": "Customer 36: Issue reference 36. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 36",
+      "product": "technical",
+      "issue_summary": "Issue reference 36",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 37,
+    "message": "Customer 37: Issue reference 37. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 37",
+      "product": "technical",
+      "issue_summary": "Issue reference 37",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 38,
+    "message": "Customer 38: Issue reference 38. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 38",
+      "product": "technical",
+      "issue_summary": "Issue reference 38",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 39,
+    "message": "Customer 39: Issue reference 39. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 39",
+      "product": "shipping",
+      "issue_summary": "Issue reference 39",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 40,
+    "message": "Customer 40: Issue reference 40. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 40",
+      "product": "technical",
+      "issue_summary": "Issue reference 40",
+      "urgency": null
+    }
+  },
+  {
+    "id": 41,
+    "message": "Customer 41: Issue reference 41. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 41",
+      "product": "billing",
+      "issue_summary": "Issue reference 41",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 42,
+    "message": "Anonymous: Issue reference 42. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 42",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 43,
+    "message": "Customer 43: Issue reference 43. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 43",
+      "product": "shipping",
+      "issue_summary": "Issue reference 43",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 44,
+    "message": "Customer 44: Issue reference 44. Category: not stated. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 44",
+      "product": null,
+      "issue_summary": "Issue reference 44",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 45,
+    "message": "Customer 45: Issue reference 45. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 45",
+      "product": "account",
+      "issue_summary": "Issue reference 45",
+      "urgency": null
+    }
+  },
+  {
+    "id": 46,
+    "message": "Customer 46: Issue reference 46. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 46",
+      "product": "technical",
+      "issue_summary": "Issue reference 46",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 47,
+    "message": "Customer 47: Issue reference 47. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 47",
+      "product": "shipping",
+      "issue_summary": "Issue reference 47",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 48,
+    "message": "Customer 48: Issue reference 48. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 48",
+      "product": "technical",
+      "issue_summary": "Issue reference 48",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 49,
+    "message": "Anonymous: Issue reference 49. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 49",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 50,
+    "message": "Customer 50: Issue reference 50. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 50",
+      "product": "technical",
+      "issue_summary": "Issue reference 50",
+      "urgency": null
+    }
+  },
+  {
+    "id": 51,
+    "message": "Customer 51: Issue reference 51. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 51",
+      "product": "account",
+      "issue_summary": "Issue reference 51",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 52,
+    "message": "Customer 52: Issue reference 52. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 52",
+      "product": "billing",
+      "issue_summary": "Issue reference 52",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 53,
+    "message": "Customer 53: Issue reference 53. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 53",
+      "product": "technical",
+      "issue_summary": "Issue reference 53",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 54,
+    "message": "Customer 54: Issue reference 54. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 54",
+      "product": "account",
+      "issue_summary": "Issue reference 54",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 55,
+    "message": "Customer 55: Issue reference 55. Category: not stated. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 55",
+      "product": null,
+      "issue_summary": "Issue reference 55",
+      "urgency": null
+    }
+  },
+  {
+    "id": 56,
+    "message": "Anonymous: Issue reference 56. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "account",
+      "issue_summary": "Issue reference 56",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 57,
+    "message": "Customer 57: Issue reference 57. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 57",
+      "product": "technical",
+      "issue_summary": "Issue reference 57",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 58,
+    "message": "Customer 58: Issue reference 58. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 58",
+      "product": "shipping",
+      "issue_summary": "Issue reference 58",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 59,
+    "message": "Customer 59: Issue reference 59. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 59",
+      "product": "technical",
+      "issue_summary": "Issue reference 59",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 60,
+    "message": "Customer 60: Issue reference 60. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 60",
+      "product": "account",
+      "issue_summary": "Issue reference 60",
+      "urgency": null
+    }
+  },
+  {
+    "id": 61,
+    "message": "Customer 61: Issue reference 61. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 61",
+      "product": "account",
+      "issue_summary": "Issue reference 61",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 62,
+    "message": "Customer 62: Issue reference 62. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 62",
+      "product": "shipping",
+      "issue_summary": "Issue reference 62",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 63,
+    "message": "Anonymous: Issue reference 63. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "account",
+      "issue_summary": "Issue reference 63",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 64,
+    "message": "Customer 64: Issue reference 64. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 64",
+      "product": "billing",
+      "issue_summary": "Issue reference 64",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 65,
+    "message": "Customer 65: Issue reference 65. Category: shipping. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 65",
+      "product": "shipping",
+      "issue_summary": "Issue reference 65",
+      "urgency": null
+    }
+  },
+  {
+    "id": 66,
+    "message": "Customer 66: Issue reference 66. Category: not stated. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 66",
+      "product": null,
+      "issue_summary": "Issue reference 66",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 67,
+    "message": "Customer 67: Issue reference 67. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 67",
+      "product": "shipping",
+      "issue_summary": "Issue reference 67",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 68,
+    "message": "Customer 68: Issue reference 68. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 68",
+      "product": "account",
+      "issue_summary": "Issue reference 68",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 69,
+    "message": "Customer 69: Issue reference 69. Category: billing. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 69",
+      "product": "billing",
+      "issue_summary": "Issue reference 69",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 70,
+    "message": "Anonymous: Issue reference 70. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": null,
+      "product": "account",
+      "issue_summary": "Issue reference 70",
+      "urgency": null
+    }
+  },
+  {
+    "id": 71,
+    "message": "Customer 71: Issue reference 71. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 71",
+      "product": "account",
+      "issue_summary": "Issue reference 71",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 72,
+    "message": "Customer 72: Issue reference 72. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 72",
+      "product": "technical",
+      "issue_summary": "Issue reference 72",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 73,
+    "message": "Customer 73: Issue reference 73. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 73",
+      "product": "billing",
+      "issue_summary": "Issue reference 73",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 74,
+    "message": "Customer 74: Issue reference 74. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 74",
+      "product": "billing",
+      "issue_summary": "Issue reference 74",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 75,
+    "message": "Customer 75: Issue reference 75. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 75",
+      "product": "technical",
+      "issue_summary": "Issue reference 75",
+      "urgency": null
+    }
+  },
+  {
+    "id": 76,
+    "message": "Customer 76: Issue reference 76. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 76",
+      "product": "technical",
+      "issue_summary": "Issue reference 76",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 77,
+    "message": "Anonymous: Issue reference 77. Category: not stated. Urgency: medium.",
+    "truth": {
+      "customer_name": null,
+      "product": null,
+      "issue_summary": "Issue reference 77",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 78,
+    "message": "Customer 78: Issue reference 78. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 78",
+      "product": "account",
+      "issue_summary": "Issue reference 78",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 79,
+    "message": "Customer 79: Issue reference 79. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 79",
+      "product": "account",
+      "issue_summary": "Issue reference 79",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 80,
+    "message": "Customer 80: Issue reference 80. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 80",
+      "product": "technical",
+      "issue_summary": "Issue reference 80",
+      "urgency": null
+    }
+  },
+  {
+    "id": 81,
+    "message": "Customer 81: Issue reference 81. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 81",
+      "product": "shipping",
+      "issue_summary": "Issue reference 81",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 82,
+    "message": "Customer 82: Issue reference 82. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 82",
+      "product": "billing",
+      "issue_summary": "Issue reference 82",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 83,
+    "message": "Customer 83: Issue reference 83. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 83",
+      "product": "technical",
+      "issue_summary": "Issue reference 83",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 84,
+    "message": "Anonymous: Issue reference 84. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 84",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 85,
+    "message": "Customer 85: Issue reference 85. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 85",
+      "product": "technical",
+      "issue_summary": "Issue reference 85",
+      "urgency": null
+    }
+  },
+  {
+    "id": 86,
+    "message": "Customer 86: Issue reference 86. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 86",
+      "product": "shipping",
+      "issue_summary": "Issue reference 86",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 87,
+    "message": "Customer 87: Issue reference 87. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 87",
+      "product": "billing",
+      "issue_summary": "Issue reference 87",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 88,
+    "message": "Customer 88: Issue reference 88. Category: not stated. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 88",
+      "product": null,
+      "issue_summary": "Issue reference 88",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 89,
+    "message": "Customer 89: Issue reference 89. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 89",
+      "product": "account",
+      "issue_summary": "Issue reference 89",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 90,
+    "message": "Customer 90: Issue reference 90. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 90",
+      "product": "billing",
+      "issue_summary": "Issue reference 90",
+      "urgency": null
+    }
+  },
+  {
+    "id": 91,
+    "message": "Anonymous: Issue reference 91. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": null,
+      "product": "technical",
+      "issue_summary": "Issue reference 91",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 92,
+    "message": "Customer 92: Issue reference 92. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 92",
+      "product": "shipping",
+      "issue_summary": "Issue reference 92",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 93,
+    "message": "Customer 93: Issue reference 93. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 93",
+      "product": "shipping",
+      "issue_summary": "Issue reference 93",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 94,
+    "message": "Customer 94: Issue reference 94. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 94",
+      "product": "billing",
+      "issue_summary": "Issue reference 94",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 95,
+    "message": "Customer 95: Issue reference 95. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 95",
+      "product": "account",
+      "issue_summary": "Issue reference 95",
+      "urgency": null
+    }
+  },
+  {
+    "id": 96,
+    "message": "Customer 96: Issue reference 96. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 96",
+      "product": "billing",
+      "issue_summary": "Issue reference 96",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 97,
+    "message": "Customer 97: Issue reference 97. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 97",
+      "product": "shipping",
+      "issue_summary": "Issue reference 97",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 98,
+    "message": "Anonymous: Issue reference 98. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": "account",
+      "issue_summary": "Issue reference 98",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 99,
+    "message": "Customer 99: Issue reference 99. Category: not stated. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 99",
+      "product": null,
+      "issue_summary": "Issue reference 99",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 100,
+    "message": "Customer 100: Issue reference 100. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 100",
+      "product": "technical",
+      "issue_summary": "Issue reference 100",
+      "urgency": null
+    }
+  },
+  {
+    "id": 101,
+    "message": "Customer 101: Issue reference 101. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 101",
+      "product": "account",
+      "issue_summary": "Issue reference 101",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 102,
+    "message": "Customer 102: Issue reference 102. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 102",
+      "product": "shipping",
+      "issue_summary": "Issue reference 102",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 103,
+    "message": "Customer 103: Issue reference 103. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 103",
+      "product": "technical",
+      "issue_summary": "Issue reference 103",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 104,
+    "message": "Customer 104: Issue reference 104. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 104",
+      "product": "technical",
+      "issue_summary": "Issue reference 104",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 105,
+    "message": "Anonymous: Issue reference 105. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": null,
+      "product": "account",
+      "issue_summary": "Issue reference 105",
+      "urgency": null
+    }
+  },
+  {
+    "id": 106,
+    "message": "Customer 106: Issue reference 106. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 106",
+      "product": "billing",
+      "issue_summary": "Issue reference 106",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 107,
+    "message": "Customer 107: Issue reference 107. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 107",
+      "product": "shipping",
+      "issue_summary": "Issue reference 107",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 108,
+    "message": "Customer 108: Issue reference 108. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 108",
+      "product": "technical",
+      "issue_summary": "Issue reference 108",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 109,
+    "message": "Customer 109: Issue reference 109. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 109",
+      "product": "shipping",
+      "issue_summary": "Issue reference 109",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 110,
+    "message": "Customer 110: Issue reference 110. Category: not stated. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 110",
+      "product": null,
+      "issue_summary": "Issue reference 110",
+      "urgency": null
+    }
+  },
+  {
+    "id": 111,
+    "message": "Customer 111: Issue reference 111. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 111",
+      "product": "shipping",
+      "issue_summary": "Issue reference 111",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 112,
+    "message": "Anonymous: Issue reference 112. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": "billing",
+      "issue_summary": "Issue reference 112",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 113,
+    "message": "Customer 113: Issue reference 113. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 113",
+      "product": "billing",
+      "issue_summary": "Issue reference 113",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 114,
+    "message": "Customer 114: Issue reference 114. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 114",
+      "product": "billing",
+      "issue_summary": "Issue reference 114",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 115,
+    "message": "Customer 115: Issue reference 115. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 115",
+      "product": "technical",
+      "issue_summary": "Issue reference 115",
+      "urgency": null
+    }
+  },
+  {
+    "id": 116,
+    "message": "Customer 116: Issue reference 116. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 116",
+      "product": "billing",
+      "issue_summary": "Issue reference 116",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 117,
+    "message": "Customer 117: Issue reference 117. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 117",
+      "product": "shipping",
+      "issue_summary": "Issue reference 117",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 118,
+    "message": "Customer 118: Issue reference 118. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 118",
+      "product": "account",
+      "issue_summary": "Issue reference 118",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 119,
+    "message": "Anonymous: Issue reference 119. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 119",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 120,
+    "message": "Customer 120: Issue reference 120. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 120",
+      "product": "account",
+      "issue_summary": "Issue reference 120",
+      "urgency": null
+    }
+  },
+  {
+    "id": 121,
+    "message": "Customer 121: Issue reference 121. Category: not stated. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 121",
+      "product": null,
+      "issue_summary": "Issue reference 121",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 122,
+    "message": "Customer 122: Issue reference 122. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 122",
+      "product": "account",
+      "issue_summary": "Issue reference 122",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 123,
+    "message": "Customer 123: Issue reference 123. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 123",
+      "product": "shipping",
+      "issue_summary": "Issue reference 123",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 124,
+    "message": "Customer 124: Issue reference 124. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 124",
+      "product": "billing",
+      "issue_summary": "Issue reference 124",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 125,
+    "message": "Customer 125: Issue reference 125. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 125",
+      "product": "account",
+      "issue_summary": "Issue reference 125",
+      "urgency": null
+    }
+  },
+  {
+    "id": 126,
+    "message": "Anonymous: Issue reference 126. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": null,
+      "product": "technical",
+      "issue_summary": "Issue reference 126",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 127,
+    "message": "Customer 127: Issue reference 127. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 127",
+      "product": "account",
+      "issue_summary": "Issue reference 127",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 128,
+    "message": "Customer 128: Issue reference 128. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 128",
+      "product": "billing",
+      "issue_summary": "Issue reference 128",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 129,
+    "message": "Customer 129: Issue reference 129. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 129",
+      "product": "billing",
+      "issue_summary": "Issue reference 129",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 130,
+    "message": "Customer 130: Issue reference 130. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 130",
+      "product": "account",
+      "issue_summary": "Issue reference 130",
+      "urgency": null
+    }
+  },
+  {
+    "id": 131,
+    "message": "Customer 131: Issue reference 131. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 131",
+      "product": "technical",
+      "issue_summary": "Issue reference 131",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 132,
+    "message": "Customer 132: Issue reference 132. Category: not stated. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 132",
+      "product": null,
+      "issue_summary": "Issue reference 132",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 133,
+    "message": "Anonymous: Issue reference 133. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 133",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 134,
+    "message": "Customer 134: Issue reference 134. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 134",
+      "product": "account",
+      "issue_summary": "Issue reference 134",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 135,
+    "message": "Customer 135: Issue reference 135. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 135",
+      "product": "account",
+      "issue_summary": "Issue reference 135",
+      "urgency": null
+    }
+  },
+  {
+    "id": 136,
+    "message": "Customer 136: Issue reference 136. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 136",
+      "product": "shipping",
+      "issue_summary": "Issue reference 136",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 137,
+    "message": "Customer 137: Issue reference 137. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 137",
+      "product": "account",
+      "issue_summary": "Issue reference 137",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 138,
+    "message": "Customer 138: Issue reference 138. Category: billing. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 138",
+      "product": "billing",
+      "issue_summary": "Issue reference 138",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 139,
+    "message": "Customer 139: Issue reference 139. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 139",
+      "product": "billing",
+      "issue_summary": "Issue reference 139",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 140,
+    "message": "Anonymous: Issue reference 140. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": null,
+      "product": "billing",
+      "issue_summary": "Issue reference 140",
+      "urgency": null
+    }
+  },
+  {
+    "id": 141,
+    "message": "Customer 141: Issue reference 141. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 141",
+      "product": "billing",
+      "issue_summary": "Issue reference 141",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 142,
+    "message": "Customer 142: Issue reference 142. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 142",
+      "product": "shipping",
+      "issue_summary": "Issue reference 142",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 143,
+    "message": "Customer 143: Issue reference 143. Category: not stated. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 143",
+      "product": null,
+      "issue_summary": "Issue reference 143",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 144,
+    "message": "Customer 144: Issue reference 144. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 144",
+      "product": "account",
+      "issue_summary": "Issue reference 144",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 145,
+    "message": "Customer 145: Issue reference 145. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 145",
+      "product": "account",
+      "issue_summary": "Issue reference 145",
+      "urgency": null
+    }
+  },
+  {
+    "id": 146,
+    "message": "Customer 146: Issue reference 146. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 146",
+      "product": "billing",
+      "issue_summary": "Issue reference 146",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 147,
+    "message": "Anonymous: Issue reference 147. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "account",
+      "issue_summary": "Issue reference 147",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 148,
+    "message": "Customer 148: Issue reference 148. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 148",
+      "product": "account",
+      "issue_summary": "Issue reference 148",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 149,
+    "message": "Customer 149: Issue reference 149. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 149",
+      "product": "account",
+      "issue_summary": "Issue reference 149",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 150,
+    "message": "Customer 150: Issue reference 150. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 150",
+      "product": "account",
+      "issue_summary": "Issue reference 150",
+      "urgency": null
+    }
+  },
+  {
+    "id": 151,
+    "message": "Customer 151: Issue reference 151. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 151",
+      "product": "account",
+      "issue_summary": "Issue reference 151",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 152,
+    "message": "Customer 152: Issue reference 152. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 152",
+      "product": "shipping",
+      "issue_summary": "Issue reference 152",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 153,
+    "message": "Customer 153: Issue reference 153. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 153",
+      "product": "shipping",
+      "issue_summary": "Issue reference 153",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 154,
+    "message": "Anonymous: Issue reference 154. Category: not stated. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": null,
+      "issue_summary": "Issue reference 154",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 155,
+    "message": "Customer 155: Issue reference 155. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 155",
+      "product": "billing",
+      "issue_summary": "Issue reference 155",
+      "urgency": null
+    }
+  },
+  {
+    "id": 156,
+    "message": "Customer 156: Issue reference 156. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 156",
+      "product": "technical",
+      "issue_summary": "Issue reference 156",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 157,
+    "message": "Customer 157: Issue reference 157. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 157",
+      "product": "billing",
+      "issue_summary": "Issue reference 157",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 158,
+    "message": "Customer 158: Issue reference 158. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 158",
+      "product": "account",
+      "issue_summary": "Issue reference 158",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 159,
+    "message": "Customer 159: Issue reference 159. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 159",
+      "product": "shipping",
+      "issue_summary": "Issue reference 159",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 160,
+    "message": "Customer 160: Issue reference 160. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 160",
+      "product": "billing",
+      "issue_summary": "Issue reference 160",
+      "urgency": null
+    }
+  },
+  {
+    "id": 161,
+    "message": "Anonymous: Issue reference 161. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 161",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 162,
+    "message": "Customer 162: Issue reference 162. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 162",
+      "product": "billing",
+      "issue_summary": "Issue reference 162",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 163,
+    "message": "Customer 163: Issue reference 163. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 163",
+      "product": "shipping",
+      "issue_summary": "Issue reference 163",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 164,
+    "message": "Customer 164: Issue reference 164. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 164",
+      "product": "billing",
+      "issue_summary": "Issue reference 164",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 165,
+    "message": "Customer 165: Issue reference 165. Category: not stated. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 165",
+      "product": null,
+      "issue_summary": "Issue reference 165",
+      "urgency": null
+    }
+  },
+  {
+    "id": 166,
+    "message": "Customer 166: Issue reference 166. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 166",
+      "product": "shipping",
+      "issue_summary": "Issue reference 166",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 167,
+    "message": "Customer 167: Issue reference 167. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 167",
+      "product": "billing",
+      "issue_summary": "Issue reference 167",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 168,
+    "message": "Anonymous: Issue reference 168. Category: billing. Urgency: medium.",
+    "truth": {
+      "customer_name": null,
+      "product": "billing",
+      "issue_summary": "Issue reference 168",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 169,
+    "message": "Customer 169: Issue reference 169. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 169",
+      "product": "technical",
+      "issue_summary": "Issue reference 169",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 170,
+    "message": "Customer 170: Issue reference 170. Category: shipping. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 170",
+      "product": "shipping",
+      "issue_summary": "Issue reference 170",
+      "urgency": null
+    }
+  },
+  {
+    "id": 171,
+    "message": "Customer 171: Issue reference 171. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 171",
+      "product": "technical",
+      "issue_summary": "Issue reference 171",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 172,
+    "message": "Customer 172: Issue reference 172. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 172",
+      "product": "technical",
+      "issue_summary": "Issue reference 172",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 173,
+    "message": "Customer 173: Issue reference 173. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 173",
+      "product": "shipping",
+      "issue_summary": "Issue reference 173",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 174,
+    "message": "Customer 174: Issue reference 174. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 174",
+      "product": "technical",
+      "issue_summary": "Issue reference 174",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 175,
+    "message": "Anonymous: Issue reference 175. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": null,
+      "product": "technical",
+      "issue_summary": "Issue reference 175",
+      "urgency": null
+    }
+  },
+  {
+    "id": 176,
+    "message": "Customer 176: Issue reference 176. Category: not stated. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 176",
+      "product": null,
+      "issue_summary": "Issue reference 176",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 177,
+    "message": "Customer 177: Issue reference 177. Category: billing. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 177",
+      "product": "billing",
+      "issue_summary": "Issue reference 177",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 178,
+    "message": "Customer 178: Issue reference 178. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 178",
+      "product": "billing",
+      "issue_summary": "Issue reference 178",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 179,
+    "message": "Customer 179: Issue reference 179. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 179",
+      "product": "shipping",
+      "issue_summary": "Issue reference 179",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 180,
+    "message": "Customer 180: Issue reference 180. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 180",
+      "product": "technical",
+      "issue_summary": "Issue reference 180",
+      "urgency": null
+    }
+  },
+  {
+    "id": 181,
+    "message": "Customer 181: Issue reference 181. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 181",
+      "product": "shipping",
+      "issue_summary": "Issue reference 181",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 182,
+    "message": "Anonymous: Issue reference 182. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "billing",
+      "issue_summary": "Issue reference 182",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 183,
+    "message": "Customer 183: Issue reference 183. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 183",
+      "product": "technical",
+      "issue_summary": "Issue reference 183",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 184,
+    "message": "Customer 184: Issue reference 184. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 184",
+      "product": "shipping",
+      "issue_summary": "Issue reference 184",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 185,
+    "message": "Customer 185: Issue reference 185. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 185",
+      "product": "technical",
+      "issue_summary": "Issue reference 185",
+      "urgency": null
+    }
+  },
+  {
+    "id": 186,
+    "message": "Customer 186: Issue reference 186. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 186",
+      "product": "billing",
+      "issue_summary": "Issue reference 186",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 187,
+    "message": "Customer 187: Issue reference 187. Category: not stated. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 187",
+      "product": null,
+      "issue_summary": "Issue reference 187",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 188,
+    "message": "Customer 188: Issue reference 188. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 188",
+      "product": "technical",
+      "issue_summary": "Issue reference 188",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 189,
+    "message": "Anonymous: Issue reference 189. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "billing",
+      "issue_summary": "Issue reference 189",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 190,
+    "message": "Customer 190: Issue reference 190. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 190",
+      "product": "technical",
+      "issue_summary": "Issue reference 190",
+      "urgency": null
+    }
+  },
+  {
+    "id": 191,
+    "message": "Customer 191: Issue reference 191. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 191",
+      "product": "billing",
+      "issue_summary": "Issue reference 191",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 192,
+    "message": "Customer 192: Issue reference 192. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 192",
+      "product": "shipping",
+      "issue_summary": "Issue reference 192",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 193,
+    "message": "Customer 193: Issue reference 193. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 193",
+      "product": "technical",
+      "issue_summary": "Issue reference 193",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 194,
+    "message": "Customer 194: Issue reference 194. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 194",
+      "product": "shipping",
+      "issue_summary": "Issue reference 194",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 195,
+    "message": "Customer 195: Issue reference 195. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 195",
+      "product": "technical",
+      "issue_summary": "Issue reference 195",
+      "urgency": null
+    }
+  },
+  {
+    "id": 196,
+    "message": "Anonymous: Issue reference 196. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 196",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 197,
+    "message": "Customer 197: Issue reference 197. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 197",
+      "product": "technical",
+      "issue_summary": "Issue reference 197",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 198,
+    "message": "Customer 198: Issue reference 198. Category: not stated. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 198",
+      "product": null,
+      "issue_summary": "Issue reference 198",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 199,
+    "message": "Customer 199: Issue reference 199. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 199",
+      "product": "technical",
+      "issue_summary": "Issue reference 199",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 200,
+    "message": "Customer 200: Issue reference 200. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 200",
+      "product": "billing",
+      "issue_summary": "Issue reference 200",
+      "urgency": null
+    }
+  },
+  {
+    "id": 201,
+    "message": "Customer 201: Issue reference 201. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 201",
+      "product": "account",
+      "issue_summary": "Issue reference 201",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 202,
+    "message": "Customer 202: Issue reference 202. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 202",
+      "product": "billing",
+      "issue_summary": "Issue reference 202",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 203,
+    "message": "Anonymous: Issue reference 203. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": null,
+      "product": "technical",
+      "issue_summary": "Issue reference 203",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 204,
+    "message": "Customer 204: Issue reference 204. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 204",
+      "product": "technical",
+      "issue_summary": "Issue reference 204",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 205,
+    "message": "Customer 205: Issue reference 205. Category: account. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 205",
+      "product": "account",
+      "issue_summary": "Issue reference 205",
+      "urgency": null
+    }
+  },
+  {
+    "id": 206,
+    "message": "Customer 206: Issue reference 206. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 206",
+      "product": "account",
+      "issue_summary": "Issue reference 206",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 207,
+    "message": "Customer 207: Issue reference 207. Category: billing. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 207",
+      "product": "billing",
+      "issue_summary": "Issue reference 207",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 208,
+    "message": "Customer 208: Issue reference 208. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 208",
+      "product": "billing",
+      "issue_summary": "Issue reference 208",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 209,
+    "message": "Customer 209: Issue reference 209. Category: not stated. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 209",
+      "product": null,
+      "issue_summary": "Issue reference 209",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 210,
+    "message": "Anonymous: Issue reference 210. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": null,
+      "product": "billing",
+      "issue_summary": "Issue reference 210",
+      "urgency": null
+    }
+  },
+  {
+    "id": 211,
+    "message": "Customer 211: Issue reference 211. Category: technical. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 211",
+      "product": "technical",
+      "issue_summary": "Issue reference 211",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 212,
+    "message": "Customer 212: Issue reference 212. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 212",
+      "product": "shipping",
+      "issue_summary": "Issue reference 212",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 213,
+    "message": "Customer 213: Issue reference 213. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 213",
+      "product": "shipping",
+      "issue_summary": "Issue reference 213",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 214,
+    "message": "Customer 214: Issue reference 214. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 214",
+      "product": "technical",
+      "issue_summary": "Issue reference 214",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 215,
+    "message": "Customer 215: Issue reference 215. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 215",
+      "product": "billing",
+      "issue_summary": "Issue reference 215",
+      "urgency": null
+    }
+  },
+  {
+    "id": 216,
+    "message": "Customer 216: Issue reference 216. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 216",
+      "product": "technical",
+      "issue_summary": "Issue reference 216",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 217,
+    "message": "Anonymous: Issue reference 217. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 217",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 218,
+    "message": "Customer 218: Issue reference 218. Category: billing. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 218",
+      "product": "billing",
+      "issue_summary": "Issue reference 218",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 219,
+    "message": "Customer 219: Issue reference 219. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 219",
+      "product": "account",
+      "issue_summary": "Issue reference 219",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 220,
+    "message": "Customer 220: Issue reference 220. Category: not stated. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 220",
+      "product": null,
+      "issue_summary": "Issue reference 220",
+      "urgency": null
+    }
+  },
+  {
+    "id": 221,
+    "message": "Customer 221: Issue reference 221. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 221",
+      "product": "shipping",
+      "issue_summary": "Issue reference 221",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 222,
+    "message": "Customer 222: Issue reference 222. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 222",
+      "product": "shipping",
+      "issue_summary": "Issue reference 222",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 223,
+    "message": "Customer 223: Issue reference 223. Category: account. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 223",
+      "product": "account",
+      "issue_summary": "Issue reference 223",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 224,
+    "message": "Anonymous: Issue reference 224. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": null,
+      "product": "shipping",
+      "issue_summary": "Issue reference 224",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 225,
+    "message": "Customer 225: Issue reference 225. Category: technical. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 225",
+      "product": "technical",
+      "issue_summary": "Issue reference 225",
+      "urgency": null
+    }
+  },
+  {
+    "id": 226,
+    "message": "Customer 226: Issue reference 226. Category: account. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 226",
+      "product": "account",
+      "issue_summary": "Issue reference 226",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 227,
+    "message": "Customer 227: Issue reference 227. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 227",
+      "product": "shipping",
+      "issue_summary": "Issue reference 227",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 228,
+    "message": "Customer 228: Issue reference 228. Category: shipping. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 228",
+      "product": "shipping",
+      "issue_summary": "Issue reference 228",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 229,
+    "message": "Customer 229: Issue reference 229. Category: billing. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 229",
+      "product": "billing",
+      "issue_summary": "Issue reference 229",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 230,
+    "message": "Customer 230: Issue reference 230. Category: billing. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 230",
+      "product": "billing",
+      "issue_summary": "Issue reference 230",
+      "urgency": null
+    }
+  },
+  {
+    "id": 231,
+    "message": "Anonymous: Issue reference 231. Category: not stated. Urgency: medium.",
+    "truth": {
+      "customer_name": null,
+      "product": null,
+      "issue_summary": "Issue reference 231",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 232,
+    "message": "Customer 232: Issue reference 232. Category: shipping. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 232",
+      "product": "shipping",
+      "issue_summary": "Issue reference 232",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 233,
+    "message": "Customer 233: Issue reference 233. Category: account. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 233",
+      "product": "account",
+      "issue_summary": "Issue reference 233",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 234,
+    "message": "Customer 234: Issue reference 234. Category: technical. Urgency: low.",
+    "truth": {
+      "customer_name": "Customer 234",
+      "product": "technical",
+      "issue_summary": "Issue reference 234",
+      "urgency": "low"
+    }
+  },
+  {
+    "id": 235,
+    "message": "Customer 235: Issue reference 235. Category: shipping. Urgency: not stated.",
+    "truth": {
+      "customer_name": "Customer 235",
+      "product": "shipping",
+      "issue_summary": "Issue reference 235",
+      "urgency": null
+    }
+  },
+  {
+    "id": 236,
+    "message": "Customer 236: Issue reference 236. Category: billing. Urgency: high.",
+    "truth": {
+      "customer_name": "Customer 236",
+      "product": "billing",
+      "issue_summary": "Issue reference 236",
+      "urgency": "high"
+    }
+  },
+  {
+    "id": 237,
+    "message": "Customer 237: Issue reference 237. Category: shipping. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 237",
+      "product": "shipping",
+      "issue_summary": "Issue reference 237",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 238,
+    "message": "Anonymous: Issue reference 238. Category: technical. Urgency: medium.",
+    "truth": {
+      "customer_name": null,
+      "product": "technical",
+      "issue_summary": "Issue reference 238",
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": 239,
+    "message": "Customer 239: Issue reference 239. Category: billing. Urgency: medium.",
+    "truth": {
+      "customer_name": "Customer 239",
+      "product": "billing",
+      "issue_summary": "Issue reference 239",
+      "urgency": "medium"
+    }
+  }
+]

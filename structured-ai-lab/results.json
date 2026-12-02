@@ -1,0 +1,3390 @@
+{
+  "free": {
+    "n": 240,
+    "valid": 0.5,
+    "exact": 0.4166666666666667,
+    "field_accuracy": 0.4791666666666667,
+    "conditional_exact": 0.8333333333333334,
+    "records": [
+      {
+        "id": 0,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": null, \"issue_summary\": \"Issue reference 0\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 1,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 1\", \"issue_summary\": \"Issue reference 1\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 2,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 2\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 2\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 3,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 3\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 3\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 4,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 4\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 4\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 5,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 5\", \"issue_summary\": \"Issue reference 5\", \"urgency\": null}"
+      },
+      {
+        "id": 6,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 6\", \"product\": \"account\", \"issue_summary\": \"Issue reference 6\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 7,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 7\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 8,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 8\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 8\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 9,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 9\", \"issue_summary\": \"Issue reference 9\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 10,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 10\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 10\", \"urgency\": null}"
+      },
+      {
+        "id": 11,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 11\", \"product\": null, \"issue_summary\": \"Issue reference 11\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 12,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 12\", \"product\": \"account\", \"issue_summary\": \"Issue reference 12\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 13,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 13\", \"issue_summary\": \"Issue reference 13\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 14,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 14\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 15,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 15\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 15\", \"urgency\": null}"
+      },
+      {
+        "id": 16,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 16\", \"product\": \"account\", \"issue_summary\": \"Issue reference 16\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 17,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 17\", \"issue_summary\": \"Issue reference 17\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 18,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 18\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 18\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 19,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 19\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 19\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 20,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 20\", \"product\": \"account\", \"issue_summary\": \"Issue reference 20\", \"urgency\": null}"
+      },
+      {
+        "id": 21,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": null, \"issue_summary\": \"Issue reference 21\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 22,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 22\", \"product\": null, \"issue_summary\": \"Issue reference 22\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 23,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 23\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 23\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 24,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 24\", \"product\": \"account\", \"issue_summary\": \"Issue reference 24\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 25,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 25\", \"issue_summary\": \"Issue reference 25\", \"urgency\": null}"
+      },
+      {
+        "id": 26,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 26\", \"product\": \"account\", \"issue_summary\": \"Issue reference 26\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 27,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 27\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 27\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 28,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 28\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 29,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 29\", \"issue_summary\": \"Issue reference 29\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 30,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 30\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 30\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 31,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 31\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 31\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 32,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 32\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 32\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 33,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 33\", \"issue_summary\": \"Issue reference 33\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 34,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 34\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 34\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 35,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 35\", \"urgency\": null}"
+      },
+      {
+        "id": 36,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 36\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 36\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 37,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 37\", \"issue_summary\": \"Issue reference 37\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 38,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 38\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 38\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 39,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 39\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 39\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 40,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 40\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 40\", \"urgency\": null}"
+      },
+      {
+        "id": 41,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 41\", \"issue_summary\": \"Issue reference 41\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 42,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 42\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 43,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 43\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 43\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 44,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 44\", \"product\": null, \"issue_summary\": \"Issue reference 44\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 45,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 45\", \"issue_summary\": \"Issue reference 45\", \"urgency\": null}"
+      },
+      {
+        "id": 46,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 46\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 46\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 47,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 47\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 47\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 48,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 48\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 48\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 49,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": null, \"issue_summary\": \"Issue reference 49\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 50,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 50\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 50\", \"urgency\": null}"
+      },
+      {
+        "id": 51,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 51\", \"product\": \"account\", \"issue_summary\": \"Issue reference 51\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 52,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 52\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 52\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 53,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 53\", \"issue_summary\": \"Issue reference 53\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 54,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 54\", \"product\": \"account\", \"issue_summary\": \"Issue reference 54\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 55,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 55\", \"product\": null, \"issue_summary\": \"Issue reference 55\", \"urgency\": null}"
+      },
+      {
+        "id": 56,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 56\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 57,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 57\", \"issue_summary\": \"Issue reference 57\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 58,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 58\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 58\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 59,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 59\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 59\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 60,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 60\", \"product\": \"account\", \"issue_summary\": \"Issue reference 60\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 61,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 61\", \"issue_summary\": \"Issue reference 61\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 62,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 62\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 62\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 63,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 63\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 64,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 64\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 64\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 65,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 65\", \"issue_summary\": \"Issue reference 65\", \"urgency\": null}"
+      },
+      {
+        "id": 66,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 66\", \"product\": null, \"issue_summary\": \"Issue reference 66\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 67,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 67\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 67\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 68,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 68\", \"product\": \"account\", \"issue_summary\": \"Issue reference 68\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 69,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 69\", \"issue_summary\": \"Issue reference 69\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 70,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 70\", \"urgency\": null}"
+      },
+      {
+        "id": 71,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 71\", \"product\": \"account\", \"issue_summary\": \"Issue reference 71\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 72,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 72\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 72\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 73,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 73\", \"issue_summary\": \"Issue reference 73\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 74,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 74\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 74\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 75,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 75\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 75\", \"urgency\": null}"
+      },
+      {
+        "id": 76,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 76\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 76\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 77,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": null, \"issue_summary\": \"Issue reference 77\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 78,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 78\", \"product\": \"account\", \"issue_summary\": \"Issue reference 78\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 79,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 79\", \"product\": \"account\", \"issue_summary\": \"Issue reference 79\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 80,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 80\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 80\", \"urgency\": null}"
+      },
+      {
+        "id": 81,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 81\", \"issue_summary\": \"Issue reference 81\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 82,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 82\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 82\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 83,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 83\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 83\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 84,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 84\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 85,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 85\", \"issue_summary\": \"Issue reference 85\", \"urgency\": null}"
+      },
+      {
+        "id": 86,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 86\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 86\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 87,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 87\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 87\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 88,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 88\", \"product\": null, \"issue_summary\": \"Issue reference 88\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 89,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 89\", \"issue_summary\": \"Issue reference 89\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 90,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 90\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 90\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 91,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 91\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 92,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 92\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 92\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 93,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 93\", \"issue_summary\": \"Issue reference 93\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 94,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 94\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 94\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 95,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 95\", \"product\": \"account\", \"issue_summary\": \"Issue reference 95\", \"urgency\": null}"
+      },
+      {
+        "id": 96,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 96\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 96\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 97,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 97\", \"issue_summary\": \"Issue reference 97\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 98,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 98\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 99,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 99\", \"product\": null, \"issue_summary\": \"Issue reference 99\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 100,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 100\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 100\", \"urgency\": null}"
+      },
+      {
+        "id": 101,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 101\", \"issue_summary\": \"Issue reference 101\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 102,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 102\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 102\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 103,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 103\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 103\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 104,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 104\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 104\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 105,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": null, \"issue_summary\": \"Issue reference 105\", \"urgency\": null}"
+      },
+      {
+        "id": 106,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 106\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 106\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 107,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 107\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 107\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 108,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 108\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 108\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 109,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 109\", \"issue_summary\": \"Issue reference 109\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 110,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 110\", \"product\": null, \"issue_summary\": \"Issue reference 110\", \"urgency\": null}"
+      },
+      {
+        "id": 111,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 111\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 111\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 112,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 112\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 113,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 113\", \"issue_summary\": \"Issue reference 113\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 114,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 114\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 114\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 115,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 115\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 115\", \"urgency\": null}"
+      },
+      {
+        "id": 116,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 116\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 116\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 117,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 117\", \"issue_summary\": \"Issue reference 117\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 118,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 118\", \"product\": \"account\", \"issue_summary\": \"Issue reference 118\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 119,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 119\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 120,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 120\", \"product\": \"account\", \"issue_summary\": \"Issue reference 120\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 121,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 121\", \"issue_summary\": \"Issue reference 121\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 122,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 122\", \"product\": \"account\", \"issue_summary\": \"Issue reference 122\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 123,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 123\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 123\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 124,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 124\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 124\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 125,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 125\", \"issue_summary\": \"Issue reference 125\", \"urgency\": null}"
+      },
+      {
+        "id": 126,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 126\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 127,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 127\", \"product\": \"account\", \"issue_summary\": \"Issue reference 127\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 128,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 128\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 128\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 129,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 129\", \"issue_summary\": \"Issue reference 129\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 130,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 130\", \"product\": \"account\", \"issue_summary\": \"Issue reference 130\", \"urgency\": null}"
+      },
+      {
+        "id": 131,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 131\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 131\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 132,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 132\", \"product\": null, \"issue_summary\": \"Issue reference 132\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 133,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": null, \"issue_summary\": \"Issue reference 133\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 134,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 134\", \"product\": \"account\", \"issue_summary\": \"Issue reference 134\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 135,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 135\", \"product\": \"account\", \"issue_summary\": \"Issue reference 135\", \"urgency\": null}"
+      },
+      {
+        "id": 136,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 136\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 136\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 137,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 137\", \"issue_summary\": \"Issue reference 137\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 138,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 138\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 138\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 139,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 139\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 139\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 140,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 140\", \"urgency\": null}"
+      },
+      {
+        "id": 141,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 141\", \"issue_summary\": \"Issue reference 141\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 142,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 142\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 142\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 143,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 143\", \"product\": null, \"issue_summary\": \"Issue reference 143\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 144,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 144\", \"product\": \"account\", \"issue_summary\": \"Issue reference 144\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 145,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 145\", \"issue_summary\": \"Issue reference 145\", \"urgency\": null}"
+      },
+      {
+        "id": 146,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 146\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 146\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 147,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 147\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 148,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 148\", \"product\": \"account\", \"issue_summary\": \"Issue reference 148\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 149,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 149\", \"issue_summary\": \"Issue reference 149\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 150,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 150\", \"product\": \"account\", \"issue_summary\": \"Issue reference 150\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 151,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 151\", \"product\": \"account\", \"issue_summary\": \"Issue reference 151\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 152,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 152\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 152\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 153,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 153\", \"issue_summary\": \"Issue reference 153\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 154,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": null, \"issue_summary\": \"Issue reference 154\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 155,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 155\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 155\", \"urgency\": null}"
+      },
+      {
+        "id": 156,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 156\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 156\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 157,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 157\", \"issue_summary\": \"Issue reference 157\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 158,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 158\", \"product\": \"account\", \"issue_summary\": \"Issue reference 158\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 159,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 159\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 159\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 160,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 160\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 160\", \"urgency\": null}"
+      },
+      {
+        "id": 161,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": null, \"issue_summary\": \"Issue reference 161\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 162,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 162\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 162\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 163,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 163\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 163\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 164,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 164\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 164\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 165,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 165\", \"issue_summary\": \"Issue reference 165\", \"urgency\": null}"
+      },
+      {
+        "id": 166,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 166\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 166\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 167,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 167\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 167\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 168,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 168\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 169,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 169\", \"issue_summary\": \"Issue reference 169\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 170,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 170\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 170\", \"urgency\": null}"
+      },
+      {
+        "id": 171,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 171\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 171\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 172,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 172\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 172\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 173,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 173\", \"issue_summary\": \"Issue reference 173\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 174,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 174\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 174\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 175,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 175\", \"urgency\": null}"
+      },
+      {
+        "id": 176,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 176\", \"product\": null, \"issue_summary\": \"Issue reference 176\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 177,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 177\", \"issue_summary\": \"Issue reference 177\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 178,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 178\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 178\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 179,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 179\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 179\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 180,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 180\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 180\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 181,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 181\", \"issue_summary\": \"Issue reference 181\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 182,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 182\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 183,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 183\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 183\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 184,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 184\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 184\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 185,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 185\", \"issue_summary\": \"Issue reference 185\", \"urgency\": null}"
+      },
+      {
+        "id": 186,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 186\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 186\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 187,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 187\", \"product\": null, \"issue_summary\": \"Issue reference 187\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 188,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 188\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 188\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 189,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": null, \"issue_summary\": \"Issue reference 189\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 190,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 190\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 190\", \"urgency\": null}"
+      },
+      {
+        "id": 191,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 191\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 191\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 192,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 192\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 192\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 193,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 193\", \"issue_summary\": \"Issue reference 193\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 194,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 194\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 194\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 195,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 195\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 195\", \"urgency\": null}"
+      },
+      {
+        "id": 196,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 196\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 197,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 197\", \"issue_summary\": \"Issue reference 197\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 198,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 198\", \"product\": null, \"issue_summary\": \"Issue reference 198\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 199,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 199\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 199\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 200,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 200\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 200\", \"urgency\": null}"
+      },
+      {
+        "id": 201,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 201\", \"issue_summary\": \"Issue reference 201\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 202,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 202\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 202\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 203,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 203\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 204,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 204\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 204\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 205,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 205\", \"issue_summary\": \"Issue reference 205\", \"urgency\": null}"
+      },
+      {
+        "id": 206,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 206\", \"product\": \"account\", \"issue_summary\": \"Issue reference 206\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 207,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 207\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 207\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 208,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 208\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 208\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 209,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 209\", \"issue_summary\": \"Issue reference 209\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 210,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 210\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 211,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 211\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 211\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 212,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 212\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 212\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 213,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 213\", \"issue_summary\": \"Issue reference 213\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 214,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 214\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 214\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 215,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 215\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 215\", \"urgency\": null}"
+      },
+      {
+        "id": 216,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 216\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 216\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 217,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": null, \"issue_summary\": \"Issue reference 217\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 218,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 218\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 218\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 219,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 219\", \"product\": \"account\", \"issue_summary\": \"Issue reference 219\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 220,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 220\", \"product\": null, \"issue_summary\": \"Issue reference 220\", \"urgency\": null}"
+      },
+      {
+        "id": 221,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 221\", \"issue_summary\": \"Issue reference 221\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 222,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 222\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 222\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 223,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 223\", \"product\": \"account\", \"issue_summary\": \"Issue reference 223\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 224,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 224\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 225,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 225\", \"issue_summary\": \"Issue reference 225\", \"urgency\": null}"
+      },
+      {
+        "id": 226,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 226\", \"product\": \"account\", \"issue_summary\": \"Issue reference 226\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 227,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 227\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 227\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 228,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 228\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 228\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 229,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 229\", \"issue_summary\": \"Issue reference 229\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 230,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 230\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 230\", \"urgency\": null}"
+      },
+      {
+        "id": 231,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": null, \"issue_summary\": \"Issue reference 231\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 232,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 232\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 232\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 233,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 233\", \"issue_summary\": \"Issue reference 233\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 234,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 234\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 234\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 235,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 235\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 235\", \"urgency\": null}"
+      },
+      {
+        "id": 236,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "Here is the ticket: {\"customer_name\": \"Customer 236\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 236\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 237,
+        "valid": false,
+        "exact": false,
+        "field_matches": 0,
+        "raw": "{\"customer_name\": \"Customer 237\", \"issue_summary\": \"Issue reference 237\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 238,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 238\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 239,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 239\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 239\", \"urgency\": \"medium\"}"
+      }
+    ]
+  },
+  "schema": {
+    "n": 240,
+    "valid": 1.0,
+    "exact": 0.8333333333333334,
+    "field_accuracy": 0.9583333333333334,
+    "conditional_exact": 0.8333333333333334,
+    "records": [
+      {
+        "id": 0,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": null, \"issue_summary\": \"Issue reference 0\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 1,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 1\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 1\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 2,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 2\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 2\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 3,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 3\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 3\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 4,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 4\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 4\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 5,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 5\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 5\", \"urgency\": null}"
+      },
+      {
+        "id": 6,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 6\", \"product\": \"account\", \"issue_summary\": \"Issue reference 6\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 7,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 7\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 8,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 8\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 8\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 9,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 9\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 9\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 10,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 10\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 10\", \"urgency\": null}"
+      },
+      {
+        "id": 11,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 11\", \"product\": null, \"issue_summary\": \"Issue reference 11\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 12,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 12\", \"product\": \"account\", \"issue_summary\": \"Issue reference 12\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 13,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 13\", \"product\": \"account\", \"issue_summary\": \"Issue reference 13\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 14,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 14\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 15,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 15\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 15\", \"urgency\": null}"
+      },
+      {
+        "id": 16,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 16\", \"product\": \"account\", \"issue_summary\": \"Issue reference 16\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 17,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 17\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 17\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 18,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 18\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 18\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 19,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 19\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 19\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 20,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 20\", \"product\": \"account\", \"issue_summary\": \"Issue reference 20\", \"urgency\": null}"
+      },
+      {
+        "id": 21,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 21\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 22,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 22\", \"product\": null, \"issue_summary\": \"Issue reference 22\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 23,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 23\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 23\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 24,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 24\", \"product\": \"account\", \"issue_summary\": \"Issue reference 24\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 25,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 25\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 25\", \"urgency\": null}"
+      },
+      {
+        "id": 26,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 26\", \"product\": \"account\", \"issue_summary\": \"Issue reference 26\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 27,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 27\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 27\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 28,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 28\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 29,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 29\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 29\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 30,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 30\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 30\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 31,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 31\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 31\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 32,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 32\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 32\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 33,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 33\", \"product\": null, \"issue_summary\": \"Issue reference 33\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 34,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 34\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 34\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 35,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 35\", \"urgency\": null}"
+      },
+      {
+        "id": 36,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 36\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 36\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 37,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 37\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 37\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 38,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 38\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 38\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 39,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 39\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 39\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 40,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 40\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 40\", \"urgency\": null}"
+      },
+      {
+        "id": 41,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 41\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 41\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 42,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 42\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 43,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 43\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 43\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 44,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 44\", \"product\": null, \"issue_summary\": \"Issue reference 44\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 45,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 45\", \"product\": \"account\", \"issue_summary\": \"Issue reference 45\", \"urgency\": null}"
+      },
+      {
+        "id": 46,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 46\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 46\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 47,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 47\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 47\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 48,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 48\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 48\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 49,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 49\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 50,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 50\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 50\", \"urgency\": null}"
+      },
+      {
+        "id": 51,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 51\", \"product\": \"account\", \"issue_summary\": \"Issue reference 51\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 52,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 52\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 52\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 53,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 53\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 53\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 54,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 54\", \"product\": \"account\", \"issue_summary\": \"Issue reference 54\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 55,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 55\", \"product\": null, \"issue_summary\": \"Issue reference 55\", \"urgency\": null}"
+      },
+      {
+        "id": 56,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 56\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 57,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 57\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 57\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 58,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 58\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 58\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 59,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 59\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 59\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 60,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 60\", \"product\": \"account\", \"issue_summary\": \"Issue reference 60\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 61,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 61\", \"product\": \"account\", \"issue_summary\": \"Issue reference 61\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 62,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 62\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 62\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 63,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 63\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 64,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 64\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 64\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 65,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 65\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 65\", \"urgency\": null}"
+      },
+      {
+        "id": 66,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 66\", \"product\": null, \"issue_summary\": \"Issue reference 66\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 67,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 67\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 67\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 68,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 68\", \"product\": \"account\", \"issue_summary\": \"Issue reference 68\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 69,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 69\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 69\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 70,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 70\", \"urgency\": null}"
+      },
+      {
+        "id": 71,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 71\", \"product\": \"account\", \"issue_summary\": \"Issue reference 71\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 72,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 72\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 72\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 73,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 73\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 73\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 74,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 74\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 74\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 75,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 75\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 75\", \"urgency\": null}"
+      },
+      {
+        "id": 76,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 76\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 76\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 77,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": null, \"issue_summary\": \"Issue reference 77\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 78,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 78\", \"product\": \"account\", \"issue_summary\": \"Issue reference 78\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 79,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 79\", \"product\": \"account\", \"issue_summary\": \"Issue reference 79\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 80,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 80\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 80\", \"urgency\": null}"
+      },
+      {
+        "id": 81,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 81\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 81\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 82,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 82\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 82\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 83,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 83\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 83\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 84,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 84\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 85,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 85\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 85\", \"urgency\": null}"
+      },
+      {
+        "id": 86,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 86\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 86\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 87,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 87\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 87\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 88,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 88\", \"product\": null, \"issue_summary\": \"Issue reference 88\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 89,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 89\", \"product\": \"account\", \"issue_summary\": \"Issue reference 89\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 90,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 90\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 90\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 91,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 91\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 92,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 92\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 92\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 93,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 93\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 93\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 94,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 94\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 94\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 95,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 95\", \"product\": \"account\", \"issue_summary\": \"Issue reference 95\", \"urgency\": null}"
+      },
+      {
+        "id": 96,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 96\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 96\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 97,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 97\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 97\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 98,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 98\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 99,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 99\", \"product\": null, \"issue_summary\": \"Issue reference 99\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 100,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 100\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 100\", \"urgency\": null}"
+      },
+      {
+        "id": 101,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 101\", \"product\": \"account\", \"issue_summary\": \"Issue reference 101\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 102,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 102\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 102\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 103,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 103\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 103\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 104,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 104\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 104\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 105,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 105\", \"urgency\": null}"
+      },
+      {
+        "id": 106,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 106\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 106\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 107,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 107\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 107\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 108,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 108\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 108\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 109,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 109\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 109\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 110,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 110\", \"product\": null, \"issue_summary\": \"Issue reference 110\", \"urgency\": null}"
+      },
+      {
+        "id": 111,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 111\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 111\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 112,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 112\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 113,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 113\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 113\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 114,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 114\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 114\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 115,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 115\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 115\", \"urgency\": null}"
+      },
+      {
+        "id": 116,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 116\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 116\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 117,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 117\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 117\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 118,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 118\", \"product\": \"account\", \"issue_summary\": \"Issue reference 118\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 119,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 119\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 120,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 120\", \"product\": \"account\", \"issue_summary\": \"Issue reference 120\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 121,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 121\", \"product\": null, \"issue_summary\": \"Issue reference 121\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 122,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 122\", \"product\": \"account\", \"issue_summary\": \"Issue reference 122\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 123,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 123\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 123\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 124,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 124\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 124\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 125,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 125\", \"product\": \"account\", \"issue_summary\": \"Issue reference 125\", \"urgency\": null}"
+      },
+      {
+        "id": 126,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 126\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 127,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 127\", \"product\": \"account\", \"issue_summary\": \"Issue reference 127\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 128,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 128\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 128\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 129,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 129\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 129\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 130,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 130\", \"product\": \"account\", \"issue_summary\": \"Issue reference 130\", \"urgency\": null}"
+      },
+      {
+        "id": 131,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 131\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 131\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 132,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 132\", \"product\": null, \"issue_summary\": \"Issue reference 132\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 133,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 133\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 134,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 134\", \"product\": \"account\", \"issue_summary\": \"Issue reference 134\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 135,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 135\", \"product\": \"account\", \"issue_summary\": \"Issue reference 135\", \"urgency\": null}"
+      },
+      {
+        "id": 136,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 136\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 136\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 137,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 137\", \"product\": \"account\", \"issue_summary\": \"Issue reference 137\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 138,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 138\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 138\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 139,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 139\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 139\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 140,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 140\", \"urgency\": null}"
+      },
+      {
+        "id": 141,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 141\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 141\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 142,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 142\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 142\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 143,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 143\", \"product\": null, \"issue_summary\": \"Issue reference 143\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 144,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 144\", \"product\": \"account\", \"issue_summary\": \"Issue reference 144\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 145,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 145\", \"product\": \"account\", \"issue_summary\": \"Issue reference 145\", \"urgency\": null}"
+      },
+      {
+        "id": 146,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 146\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 146\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 147,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"account\", \"issue_summary\": \"Issue reference 147\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 148,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 148\", \"product\": \"account\", \"issue_summary\": \"Issue reference 148\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 149,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 149\", \"product\": \"account\", \"issue_summary\": \"Issue reference 149\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 150,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 150\", \"product\": \"account\", \"issue_summary\": \"Issue reference 150\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 151,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 151\", \"product\": \"account\", \"issue_summary\": \"Issue reference 151\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 152,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 152\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 152\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 153,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 153\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 153\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 154,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": null, \"issue_summary\": \"Issue reference 154\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 155,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 155\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 155\", \"urgency\": null}"
+      },
+      {
+        "id": 156,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 156\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 156\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 157,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 157\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 157\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 158,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 158\", \"product\": \"account\", \"issue_summary\": \"Issue reference 158\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 159,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 159\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 159\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 160,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 160\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 160\", \"urgency\": null}"
+      },
+      {
+        "id": 161,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 161\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 162,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 162\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 162\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 163,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 163\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 163\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 164,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 164\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 164\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 165,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 165\", \"product\": null, \"issue_summary\": \"Issue reference 165\", \"urgency\": null}"
+      },
+      {
+        "id": 166,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 166\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 166\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 167,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 167\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 167\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 168,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 168\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 169,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 169\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 169\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 170,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 170\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 170\", \"urgency\": null}"
+      },
+      {
+        "id": 171,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 171\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 171\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 172,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 172\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 172\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 173,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 173\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 173\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 174,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 174\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 174\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 175,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 175\", \"urgency\": null}"
+      },
+      {
+        "id": 176,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 176\", \"product\": null, \"issue_summary\": \"Issue reference 176\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 177,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 177\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 177\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 178,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 178\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 178\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 179,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 179\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 179\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 180,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 180\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 180\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 181,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 181\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 181\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 182,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 182\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 183,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 183\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 183\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 184,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 184\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 184\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 185,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 185\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 185\", \"urgency\": null}"
+      },
+      {
+        "id": 186,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 186\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 186\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 187,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 187\", \"product\": null, \"issue_summary\": \"Issue reference 187\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 188,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 188\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 188\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 189,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 189\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 190,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 190\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 190\", \"urgency\": null}"
+      },
+      {
+        "id": 191,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 191\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 191\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 192,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 192\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 192\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 193,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 193\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 193\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 194,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 194\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 194\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 195,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 195\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 195\", \"urgency\": null}"
+      },
+      {
+        "id": 196,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 196\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 197,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 197\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 197\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 198,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 198\", \"product\": null, \"issue_summary\": \"Issue reference 198\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 199,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 199\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 199\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 200,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 200\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 200\", \"urgency\": null}"
+      },
+      {
+        "id": 201,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 201\", \"product\": \"account\", \"issue_summary\": \"Issue reference 201\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 202,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 202\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 202\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 203,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 203\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 204,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 204\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 204\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 205,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 205\", \"product\": \"account\", \"issue_summary\": \"Issue reference 205\", \"urgency\": null}"
+      },
+      {
+        "id": 206,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 206\", \"product\": \"account\", \"issue_summary\": \"Issue reference 206\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 207,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 207\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 207\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 208,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 208\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 208\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 209,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 209\", \"product\": null, \"issue_summary\": \"Issue reference 209\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 210,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": null, \"product\": \"billing\", \"issue_summary\": \"Issue reference 210\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 211,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 211\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 211\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 212,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 212\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 212\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 213,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 213\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 213\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 214,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 214\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 214\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 215,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 215\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 215\", \"urgency\": null}"
+      },
+      {
+        "id": 216,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 216\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 216\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 217,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 217\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 218,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 218\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 218\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 219,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 219\", \"product\": \"account\", \"issue_summary\": \"Issue reference 219\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 220,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 220\", \"product\": null, \"issue_summary\": \"Issue reference 220\", \"urgency\": null}"
+      },
+      {
+        "id": 221,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 221\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 221\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 222,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 222\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 222\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 223,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 223\", \"product\": \"account\", \"issue_summary\": \"Issue reference 223\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 224,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"shipping\", \"issue_summary\": \"Issue reference 224\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 225,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 225\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 225\", \"urgency\": null}"
+      },
+      {
+        "id": 226,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 226\", \"product\": \"account\", \"issue_summary\": \"Issue reference 226\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 227,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 227\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 227\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 228,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 228\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 228\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 229,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 229\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 229\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 230,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 230\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 230\", \"urgency\": null}"
+      },
+      {
+        "id": 231,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": null, \"issue_summary\": \"Issue reference 231\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 232,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 232\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 232\", \"urgency\": \"low\"}"
+      },
+      {
+        "id": 233,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 233\", \"product\": \"account\", \"issue_summary\": \"Issue reference 233\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 234,
+        "valid": true,
+        "exact": false,
+        "field_matches": 3,
+        "raw": "{\"customer_name\": \"Customer 234\", \"product\": \"technical\", \"issue_summary\": \"Issue reference 234\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 235,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 235\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 235\", \"urgency\": null}"
+      },
+      {
+        "id": 236,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 236\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 236\", \"urgency\": \"high\"}"
+      },
+      {
+        "id": 237,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 237\", \"product\": \"shipping\", \"issue_summary\": \"Issue reference 237\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 238,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": null, \"product\": \"technical\", \"issue_summary\": \"Issue reference 238\", \"urgency\": \"medium\"}"
+      },
+      {
+        "id": 239,
+        "valid": true,
+        "exact": true,
+        "field_matches": 4,
+        "raw": "{\"customer_name\": \"Customer 239\", \"product\": \"billing\", \"issue_summary\": \"Issue reference 239\", \"urgency\": \"medium\"}"
+      }
+    ]
+  },
+  "grammar": {
+    "local_mask": [
+      0.5,
+      0.5
+    ],
+    "global_conditioned": [
+      0.1,
+      0.9
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{'free': {'n': 240, 'valid': 0.5, 'exact': 0.4166666666666667, 'field_accuracy': 0.4791666666666667, 'conditional_exact': 0.8333333333333334}, 'schema': {'n': 240, 'valid': 1.0, 'exact': 0.8333333333333334, 'field_accuracy': 0.9583333333333334, 'conditional_exact': 0.8333333333333334}}

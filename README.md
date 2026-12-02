@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-107-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-108-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -54,6 +54,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Capability & Oversight Pacing Lab](./ai_pacing_oversight_lab) | Synthetic capability-vs-oversight trajectory pacing, uncovered monitoring-gap modeling, and sensitivity across fast, paced, and oversight-invested regimes. |
 | [Decision Models from Scratch](./decision-models-from-scratch) | Typed customer-support decision engine (Jev/Laya/MAYA-inspired), permutation-equivariant shared scoring (`0.00%` vs `53.27%` flip rate), temperature scaling, confidence deferral gates, and optional Qwen3 LoRA readout. |
 | [Contract-First Engine Lab](./agent-engine-lab) | Zero-dependency reference engine (`World`/`Editor`), hierarchy-preserving deferred destruction, play-session isolation, allowlisted RPC + shared undo, 8 contract tests, and 5/5 architectural mutation kills. |
+| [Beyond Chat: Structured AI Interface Lab](./structured-ai-lab) | Strict Pydantic schema validation vs free-form fault injection (`n=240`, `50%` to `100%` valid while `16.7%` valid-but-wrong remain), local grammar masking (`[0.5, 0.5]`) vs global conditioning (`[0.1, 0.9]`), retry economics, and live OpenAI-compatible eval harness. |
 
 ### Model architectures and representation learning
 
@@ -312,6 +313,7 @@ Deep-Learning-Implementations/
 ├── sleep_framework_lab/
 ├── spikelab_bounded_agent_lab/
 ├── spotify_shunt_routing_lab/
+├── structured-ai-lab/
 ├── structured-probability-lab/
 ├── superagent_lifecycle_lab/
 ├── superfluid_helium_lab/

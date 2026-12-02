@@ -1,0 +1,11 @@
+test_extra (test_lab.Tests.test_extra) ... ok
+test_grammar (test_lab.Tests.test_grammar) ... ok
+test_metrics (test_lab.Tests.test_metrics) ... ok
+test_missing (test_lab.Tests.test_missing) ... ok
+test_null (test_lab.Tests.test_null) ... ok
+test_wrong_valid (test_lab.Tests.test_wrong_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
