@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-111-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-112-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -58,6 +58,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Graph Retrieval: Evidence Paths Lab](./graph-rag-lab) | Multi-hop evidence completeness across 1,200 queries (1–4 hops): single-query TF-IDF collapse (`100%` to `0.0%` complete at 4 hops), iterative retrieval (`100%`), directed graph traversal (`100%`), and 20% edge-drop decay (`77%` to `39.3%`, ~`0.8^h`). |
 | [Four-Layer Evaluation Lab](./four-layer-eval-lab) | 4-layer eval harness (structure, Jaccard blindness `100%`, deterministic oracle `94.8%` vs `82.8%`, `all_10` `62%` to `19%`, paired bootstrap CI `[-14%, -10%]` fail-closed gate, `kappa=0` judge calibration trap, and Layer-4 authorization). |
 | [Local Agent Routing Lab](./local-agent-routing-lab) | Validation-trained task-type routing (`n=12,000`) comparing direct (`65.8%`), majority vote (`68.1%`), revision pipeline (`74.7%`, `3.0` calls), and routed policy (`77.1%`, `1.66` calls, `+1.8%` to `+3.0%` CI over pipeline), plus optional Ollama JSON-schema harness. |
+| [Local Specialist Agents Lab](./specialist-agent-lab) | Tool-catalog filtering (`6–48` tools, `192,000` comparisons: full vs top-1/top-2/oracle), logical context accounting (`15,780` to `4,130` tokens, `73.8%` saved), tamper-checked `Evidence`/`Analysis` handoffs, and optional Ollama tool-choice harness. |
 
 ### Model architectures and representation learning
 
@@ -317,6 +318,7 @@ Deep-Learning-Implementations/
 ├── sequence-lab/
 ├── shannon_entropy_lab/
 ├── sleep_framework_lab/
+├── specialist-agent-lab/
 ├── spikelab_bounded_agent_lab/
 ├── spotify_shunt_routing_lab/
 ├── structured-ai-lab/

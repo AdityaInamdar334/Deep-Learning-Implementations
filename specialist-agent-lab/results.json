@@ -1,0 +1,140 @@
+{
+  "description": "Synthetic score simulation with invented distributions; no model inference",
+  "n": 12000,
+  "seed": 42,
+  "rows": [
+    {
+      "tools_per_role": 2,
+      "strategy": "full",
+      "accuracy": 0.7144166666666667,
+      "candidate_recall": 1.0,
+      "conditional_accuracy": 0.7144166666666667,
+      "mean_visible_tools": 6.0
+    },
+    {
+      "tools_per_role": 2,
+      "strategy": "oracle",
+      "accuracy": 0.8491666666666666,
+      "candidate_recall": 1.0,
+      "conditional_accuracy": 0.8491666666666666,
+      "mean_visible_tools": 2.0
+    },
+    {
+      "tools_per_role": 2,
+      "strategy": "top1",
+      "accuracy": 0.7343333333333333,
+      "candidate_recall": 0.8613333333333333,
+      "conditional_accuracy": 0.8525541795665634,
+      "mean_visible_tools": 2.0
+    },
+    {
+      "tools_per_role": 2,
+      "strategy": "top2",
+      "accuracy": 0.7518333333333334,
+      "candidate_recall": 0.9760833333333333,
+      "conditional_accuracy": 0.7702552719200888,
+      "mean_visible_tools": 4.0
+    },
+    {
+      "tools_per_role": 4,
+      "strategy": "full",
+      "accuracy": 0.56775,
+      "candidate_recall": 1.0,
+      "conditional_accuracy": 0.56775,
+      "mean_visible_tools": 12.0
+    },
+    {
+      "tools_per_role": 4,
+      "strategy": "oracle",
+      "accuracy": 0.6896666666666667,
+      "candidate_recall": 1.0,
+      "conditional_accuracy": 0.6896666666666667,
+      "mean_visible_tools": 4.0
+    },
+    {
+      "tools_per_role": 4,
+      "strategy": "top1",
+      "accuracy": 0.59675,
+      "candidate_recall": 0.8613333333333333,
+      "conditional_accuracy": 0.6928212074303406,
+      "mean_visible_tools": 4.0
+    },
+    {
+      "tools_per_role": 4,
+      "strategy": "top2",
+      "accuracy": 0.6020833333333333,
+      "candidate_recall": 0.9760833333333333,
+      "conditional_accuracy": 0.6168359941944848,
+      "mean_visible_tools": 8.0
+    },
+    {
+      "tools_per_role": 8,
+      "strategy": "full",
+      "accuracy": 0.44575,
+      "candidate_recall": 1.0,
+      "conditional_accuracy": 0.44575,
+      "mean_visible_tools": 24.0
+    },
+    {
+      "tools_per_role": 8,
+      "strategy": "oracle",
+      "accuracy": 0.5413333333333333,
+      "candidate_recall": 1.0,
+      "conditional_accuracy": 0.5413333333333333,
+      "mean_visible_tools": 8.0
+    },
+    {
+      "tools_per_role": 8,
+      "strategy": "top1",
+      "accuracy": 0.469,
+      "candidate_recall": 0.8613333333333333,
+      "conditional_accuracy": 0.5445046439628483,
+      "mean_visible_tools": 8.0
+    },
+    {
+      "tools_per_role": 8,
+      "strategy": "top2",
+      "accuracy": 0.47225,
+      "candidate_recall": 0.9760833333333333,
+      "conditional_accuracy": 0.48382139503116195,
+      "mean_visible_tools": 16.0
+    },
+    {
+      "tools_per_role": 16,
+      "strategy": "full",
+      "accuracy": 0.33441666666666664,
+      "candidate_recall": 1.0,
+      "conditional_accuracy": 0.33441666666666664,
+      "mean_visible_tools": 48.0
+    },
+    {
+      "tools_per_role": 16,
+      "strategy": "oracle",
+      "accuracy": 0.4095,
+      "candidate_recall": 1.0,
+      "conditional_accuracy": 0.4095,
+      "mean_visible_tools": 16.0
+    },
+    {
+      "tools_per_role": 16,
+      "strategy": "top1",
+      "accuracy": 0.35341666666666666,
+      "candidate_recall": 0.8613333333333333,
+      "conditional_accuracy": 0.41031346749226005,
+      "mean_visible_tools": 16.0
+    },
+    {
+      "tools_per_role": 16,
+      "strategy": "top2",
+      "accuracy": 0.35375,
+      "candidate_recall": 0.9760833333333333,
+      "conditional_accuracy": 0.36241782634679415,
+      "mean_visible_tools": 32.0
+    }
+  ],
+  "token_accounting": {
+    "full": 15780,
+    "isolated": 4130,
+    "saved_fraction": 0.738276299112801
+  }
+}

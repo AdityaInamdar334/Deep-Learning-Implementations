@@ -1,0 +1,11 @@
+test_accounting (test_lab.Tests.test_accounting) ... ok
+test_oracle (test_lab.Tests.test_oracle) ... ok
+test_report (test_lab.Tests.test_report) ... ok
+test_route (test_lab.Tests.test_route) ... ok
+test_tampered_analysis (test_lab.Tests.test_tampered_analysis) ... ok
+test_tampered_evidence (test_lab.Tests.test_tampered_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
