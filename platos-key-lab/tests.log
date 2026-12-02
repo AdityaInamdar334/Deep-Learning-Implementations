@@ -1,0 +1,8 @@
+test_exact (test_lab.Tests.test_exact) ... ok
+test_held_out (test_lab.Tests.test_held_out) ... ok
+test_orthogonal (test_lab.Tests.test_orthogonal) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.012s
+
+OK

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-105-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-106-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -123,6 +123,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Confronting the Partition Function (Ch. 18 Lab)](./partition-function-lab) | 12-spin Ising ring exact vs CD1/PCD1/pseudolikelihood/ratio matching, 30-seed $\log Z$ estimation (AIS `0.049` vs Bridge `0.294` vs IS `1.198` RMSE), NCE, score matching, and multi-scale DSM. |
 | [Approximate Inference from Scratch (Ch. 19 Lab)](./approximate-inference-lab) | Mean-field Gaussian variance collapse (`0.0199` ratio at $\rho=0.99$), binary explaining-away mode-locking (`KL = ln 2`), monotonic 2-component EM, MAP sparse coding via ISTA, amortization gap (`KL = 0.0483`), and 21 illustrated diagrams. |
 | [Deep Generative Models: Guided Lab (Ch. 20 Lab)](./generative-models-lab) | Exact RBM + REINFORCE variance reduction, 3-seed 8-mode comparison of VAE, GAN, RealNVP (`W1=0.138`), Diffusion, and Flow Matching (`W1=0.151`), Euler vs Heun solvers, and one-step endpoint distillation (`W1=0.156`). |
+| [Plato's Key: Coordinate Alignment Lab](./platos-key-lab) | 5-seed Procrustes + scale/offset alignment across 3 rotated 16D spaces (`13.7%` raw / `10.0%` shuffled to `100.0%` aligned & chained, `RMSE=3.0e-15`) plus missing-feature negative control (`50.6%`). |
 
 ### Learning, memory, and forecasting
 
@@ -289,6 +290,7 @@ Deep-Learning-Implementations/
 ├── optimizer-debug-lab/
 ├── partition-function-lab/
 ├── physical_ai_deployment_lab/
+├── platos-key-lab/
 ├── pocock_lab/
 ├── primer_ez_transformer_lab/
 ├── probability_information_lab/
