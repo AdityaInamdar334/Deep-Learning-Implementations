@@ -1,0 +1,9 @@
+test_flow_shape (test_lab.Tests.test_flow_shape) ... ok
+test_inverse (test_lab.Tests.test_inverse) ... ok
+test_metric_identity (test_lab.Tests.test_metric_identity) ... ok
+test_schedule (test_lab.Tests.test_schedule) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.012s
+
+OK
