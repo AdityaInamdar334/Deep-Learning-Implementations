@@ -1,0 +1,13 @@
+test_budget (test_lab.Tests.test_budget) ... ok
+test_document_identity (test_lab.Tests.test_document_identity) ... ok
+test_duplicate (test_lab.Tests.test_duplicate) ... ok
+test_monotonic (test_lab.Tests.test_monotonic) ... ok
+test_oracle (test_lab.Tests.test_oracle) ... ok
+test_partial (test_lab.Tests.test_partial) ... ok
+test_positions (test_lab.Tests.test_positions) ... ok
+test_scores (test_lab.Tests.test_scores) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK

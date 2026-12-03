@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-114-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-115-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -59,6 +59,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Four-Layer Evaluation Lab](./four-layer-eval-lab) | 4-layer eval harness (structure, Jaccard blindness `100%`, deterministic oracle `94.8%` vs `82.8%`, `all_10` `62%` to `19%`, paired bootstrap CI `[-14%, -10%]` fail-closed gate, `kappa=0` judge calibration trap, and Layer-4 authorization). |
 | [Local Agent Routing Lab](./local-agent-routing-lab) | Validation-trained task-type routing (`n=12,000`) comparing direct (`65.8%`), majority vote (`68.1%`), revision pipeline (`74.7%`, `3.0` calls), and routed policy (`77.1%`, `1.66` calls, `+1.8%` to `+3.0%` CI over pipeline), plus optional Ollama JSON-schema harness. |
 | [Local Specialist Agents Lab](./specialist-agent-lab) | Tool-catalog filtering (`6–48` tools, `192,000` comparisons: full vs top-1/top-2/oracle), logical context accounting (`15,780` to `4,130` tokens, `73.8%` saved), tamper-checked `Evidence`/`Analysis` handoffs, and optional Ollama tool-choice harness. |
+| [RAG Retrieval: Chunking, Representation & Budgets Lab](./rag-retrieval-lab) | 129,024-row factorial sweep (word/char TF-IDF, LSA, BM25 × 16–128w chunks × overlap × k/word budgets): BM25 `k=5` (`37.2%` to `91.3%`) flips under 128w budget (`68.8%` vs `1.0%`), exact bitmask-DP oracle (`91.0%` feasible), and paired bootstrap. |
 
 ### Model architectures and representation learning
 
@@ -310,6 +311,7 @@ Deep-Learning-Implementations/
 ├── pytorch_fpga_companion_lab/
 ├── quantization-quality-lab/
 ├── qwenputer_educational_lab/
+├── rag-retrieval-lab/
 ├── regularization-lab/
 ├── representation-learning-from-scratch/
 ├── representation_learning_lab/

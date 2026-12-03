@@ -1,0 +1,130 @@
+[
+  {
+    "kind": "local",
+    "size": 16,
+    "overlap": 0,
+    "oracle_k1": 0.5868055555555556,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "distributed",
+    "size": 16,
+    "overlap": 0,
+    "oracle_k1": 0.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "local",
+    "size": 16,
+    "overlap": 0.25,
+    "oracle_k1": 0.8541666666666666,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "distributed",
+    "size": 16,
+    "overlap": 0.25,
+    "oracle_k1": 0.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "local",
+    "size": 32,
+    "overlap": 0,
+    "oracle_k1": 0.8402777777777778,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "distributed",
+    "size": 32,
+    "overlap": 0,
+    "oracle_k1": 0.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "local",
+    "size": 32,
+    "overlap": 0.25,
+    "oracle_k1": 1.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "distributed",
+    "size": 32,
+    "overlap": 0.25,
+    "oracle_k1": 0.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "local",
+    "size": 64,
+    "overlap": 0,
+    "oracle_k1": 1.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "distributed",
+    "size": 64,
+    "overlap": 0,
+    "oracle_k1": 0.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 0.9097222222222222
+  },
+  {
+    "kind": "local",
+    "size": 64,
+    "overlap": 0.25,
+    "oracle_k1": 1.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "distributed",
+    "size": 64,
+    "overlap": 0.25,
+    "oracle_k1": 0.04861111111111111,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "local",
+    "size": 128,
+    "overlap": 0,
+    "oracle_k1": 1.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "distributed",
+    "size": 128,
+    "overlap": 0,
+    "oracle_k1": 0.53125,
+    "oracle_k5": 1.0,
+    "oracle_words128": 0.53125
+  },
+  {
+    "kind": "local",
+    "size": 128,
+    "overlap": 0.25,
+    "oracle_k1": 1.0,
+    "oracle_k5": 1.0,
+    "oracle_words128": 1.0
+  },
+  {
+    "kind": "distributed",
+    "size": 128,
+    "overlap": 0.25,
+    "oracle_k1": 0.53125,
+    "oracle_k5": 1.0,
+    "oracle_words128": 0.53125
+  }
+]
