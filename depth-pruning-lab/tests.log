@@ -1,0 +1,12 @@
+test_causality (test_lab.Tests.test_causality) ... ok
+test_data (test_lab.Tests.test_data) ... ok
+test_parameter_count (test_lab.Tests.test_parameter_count) ... ok
+test_perplexity (test_lab.Tests.test_perplexity) ... ok
+test_physical_equivalence (test_lab.Tests.test_physical_equivalence) ... ok
+test_sublayer_bypass (test_lab.Tests.test_sublayer_bypass) ... ok
+test_trace (test_lab.Tests.test_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.065s
+
+OK
