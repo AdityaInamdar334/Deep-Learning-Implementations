@@ -1,0 +1,10 @@
+test_dsa (test_lab.Tests.test_dsa) ... ok
+test_kem (test_lab.Tests.test_kem) ... ok
+test_lwe (test_lab.Tests.test_lwe) ... ok
+test_rsa (test_lab.Tests.test_rsa) ... ok
+test_slh (test_lab.Tests.test_slh) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.429s
+
+OK

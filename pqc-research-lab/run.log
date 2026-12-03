@@ -1,0 +1,81 @@
+{
+  "kem": {
+    "ML-KEM-512": {
+      "median_ms": {
+        "keygen": 5.388,
+        "encapsulate": 5.19,
+        "decapsulate": 4.707
+      },
+      "ciphertext_bytes": 768,
+      "secret_bytes": 32,
+      "roundtrips": 10
+    },
+    "ML-KEM-768": {
+      "median_ms": {
+        "keygen": 5.289,
+        "encapsulate": 5.205,
+        "decapsulate": 4.804
+      },
+      "ciphertext_bytes": 1088,
+      "secret_bytes": 32,
+      "roundtrips": 10
+    },
+    "ML-KEM-1024": {
+      "median_ms": {
+        "keygen": 5.323,
+        "encapsulate": 5.186,
+        "decapsulate": 4.853
+      },
+      "ciphertext_bytes": 1568,
+      "secret_bytes": 32,
+      "roundtrips": 10
+    }
+  },
+  "signatures": {
+    "RSA": {
+      "median_ms": {
+        "keygen": 255.274,
+        "sign": 7.089,
+        "verify": 4.929
+      },
+      "signature_bytes": 384,
+      "roundtrips": 10
+    },
+    "ML-DSA-44": {
+      "median_ms": {
+        "keygen": 5.523,
+        "sign": 6.09,
+        "verify": 4.835
+      },
+      "signature_bytes": 2420,
+      "roundtrips": 10
+    },
+    "ML-DSA-65": {
+      "median_ms": {
+        "keygen": 5.79,
+        "sign": 6.53,
+        "verify": 5.09
+      },
+      "signature_bytes": 3309,
+      "roundtrips": 10
+    },
+    "ML-DSA-87": {
+      "median_ms": {
+        "keygen": 5.661,
+        "sign": 7.637,
+        "verify": 5.279
+      },
+      "signature_bytes": 4627,
+      "roundtrips": 10
+    },
+    "SLH-DSA-SHA2-128s": {
+      "median_ms": {
+        "keygen": 46.577,
+        "sign": 316.247,
+        "verify": 5.822
+      },
+      "signature_bytes": 7856,
+      "roundtrips": 10
+    }
+  }
+}

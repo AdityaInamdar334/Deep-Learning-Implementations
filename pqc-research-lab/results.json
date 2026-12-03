@@ -1,0 +1,645 @@
+{
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "repeats": 10,
+  "rsa_toy": {
+    "p": 61,
+    "q": 53,
+    "n": 3233,
+    "phi": 3120,
+    "e": 17,
+    "d": 2753,
+    "message": 65,
+    "ciphertext": 2790,
+    "recovered": 65
+  },
+  "lwe_toy": {
+    "modulus": 17,
+    "a": [
+      3,
+      7,
+      11
+    ],
+    "secret": 5,
+    "error": [
+      1,
+      -1,
+      0
+    ],
+    "clean": [
+      15,
+      1,
+      4
+    ],
+    "noisy": [
+      16,
+      0,
+      4
+    ]
+  },
+  "kem": {
+    "ML-KEM-512": {
+      "median_ms": {
+        "keygen": 5.388,
+        "encapsulate": 5.19,
+        "decapsulate": 4.707
+      },
+      "ciphertext_bytes": 768,
+      "secret_bytes": 32,
+      "roundtrips": 10,
+      "raw_seconds": [
+        {
+          "keygen": 0.005644000999950549,
+          "encapsulate": 0.0054254369999853225,
+          "decapsulate": 0.004511359000048287,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005934336999985135,
+          "encapsulate": 0.0059017419999918275,
+          "decapsulate": 0.004839562000029218,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005406918999938171,
+          "encapsulate": 0.005194016000018564,
+          "decapsulate": 0.004525054000055206,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005090331000019432,
+          "encapsulate": 0.005333003000032477,
+          "decapsulate": 0.004947473000015634,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.004952774999992471,
+          "encapsulate": 0.00487250599996969,
+          "decapsulate": 0.004502261000084218,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005368495999960032,
+          "encapsulate": 0.004993513999920651,
+          "decapsulate": 0.004742880999970112,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.0061380289999988236,
+          "encapsulate": 0.005558642999972108,
+          "decapsulate": 0.004801394999958575,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005551126000000295,
+          "encapsulate": 0.005178118000003451,
+          "decapsulate": 0.004644598000027145,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.00515836300007777,
+          "encapsulate": 0.00489224499995089,
+          "decapsulate": 0.004670679000014388,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005244069000013951,
+          "encapsulate": 0.005184999000107382,
+          "decapsulate": 0.0049195400000598966,
+          "ciphertext_bytes": 768,
+          "secret_bytes": 32
+        }
+      ]
+    },
+    "ML-KEM-768": {
+      "median_ms": {
+        "keygen": 5.289,
+        "encapsulate": 5.205,
+        "decapsulate": 4.804
+      },
+      "ciphertext_bytes": 1088,
+      "secret_bytes": 32,
+      "roundtrips": 10,
+      "raw_seconds": [
+        {
+          "keygen": 0.005631124000046839,
+          "encapsulate": 0.004934445000003507,
+          "decapsulate": 0.005196903000069142,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005469957000059367,
+          "encapsulate": 0.004963622999980544,
+          "decapsulate": 0.004608968999946228,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005357076999985111,
+          "encapsulate": 0.005147229999920455,
+          "decapsulate": 0.004707995000103438,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.0052682240000194724,
+          "encapsulate": 0.005302860000028886,
+          "decapsulate": 0.004642107999984546,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005012788000044566,
+          "encapsulate": 0.005261925000013434,
+          "decapsulate": 0.005046948999961387,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005123155999967821,
+          "encapsulate": 0.005010247000086565,
+          "decapsulate": 0.0048028480000539275,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005031881000036265,
+          "encapsulate": 0.005270236000001205,
+          "decapsulate": 0.005225003999953515,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005310511000061524,
+          "encapsulate": 0.005045751000011478,
+          "decapsulate": 0.004494889000056901,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.00501906300007704,
+          "encapsulate": 0.005512467000016841,
+          "decapsulate": 0.005058946000076503,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.00568694499997946,
+          "encapsulate": 0.005353721000005862,
+          "decapsulate": 0.004805046999990736,
+          "ciphertext_bytes": 1088,
+          "secret_bytes": 32
+        }
+      ]
+    },
+    "ML-KEM-1024": {
+      "median_ms": {
+        "keygen": 5.323,
+        "encapsulate": 5.186,
+        "decapsulate": 4.853
+      },
+      "ciphertext_bytes": 1568,
+      "secret_bytes": 32,
+      "roundtrips": 10,
+      "raw_seconds": [
+        {
+          "keygen": 0.005349523000063527,
+          "encapsulate": 0.006082612000000154,
+          "decapsulate": 0.005436713999984022,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005188433000057557,
+          "encapsulate": 0.005401446000064425,
+          "decapsulate": 0.004722487999970326,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005706685999939509,
+          "encapsulate": 0.005314601000009134,
+          "decapsulate": 0.00516817400000491,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005297351999956845,
+          "encapsulate": 0.004984186999990925,
+          "decapsulate": 0.005120056000009754,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005294629999980316,
+          "encapsulate": 0.005251025999996273,
+          "decapsulate": 0.004582108000022345,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005577320999918811,
+          "encapsulate": 0.004821115000027021,
+          "decapsulate": 0.004832838999959677,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005607198000006974,
+          "encapsulate": 0.006147569999939151,
+          "decapsulate": 0.004946594999978515,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005173313000000235,
+          "encapsulate": 0.005030519000001732,
+          "decapsulate": 0.004841270000042641,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.005481520999978784,
+          "encapsulate": 0.005119993999983308,
+          "decapsulate": 0.004639708000013343,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        },
+        {
+          "keygen": 0.00509294799996951,
+          "encapsulate": 0.004951345999984369,
+          "decapsulate": 0.004863769000053253,
+          "ciphertext_bytes": 1568,
+          "secret_bytes": 32
+        }
+      ]
+    }
+  },
+  "signatures": {
+    "RSA": {
+      "median_ms": {
+        "keygen": 255.274,
+        "sign": 7.089,
+        "verify": 4.929
+      },
+      "signature_bytes": 384,
+      "roundtrips": 10,
+      "raw_seconds": [
+        {
+          "keygen": 0.2502637950000235,
+          "sign": 0.007145455999989281,
+          "verify": 0.005086830999971426,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.3201707879999276,
+          "sign": 0.006812739999986661,
+          "verify": 0.004714512999953513,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.13722963800000798,
+          "sign": 0.007468862999985504,
+          "verify": 0.00507310000000416,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.2727266540000528,
+          "sign": 0.0076918669999486156,
+          "verify": 0.004875730999970074,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.8419880300000386,
+          "sign": 0.00726460800001405,
+          "verify": 0.005527546999928745,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.1655513460000293,
+          "sign": 0.006736588000080701,
+          "verify": 0.0048683789999586224,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.10061432099996637,
+          "sign": 0.006684402999894701,
+          "verify": 0.00498234200006209,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.11907198100004734,
+          "sign": 0.006720467999912216,
+          "verify": 0.004876297000009799,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.3811040130000265,
+          "sign": 0.0070779129999891666,
+          "verify": 0.004846151000037935,
+          "signature_bytes": 384
+        },
+        {
+          "keygen": 0.26028429299992695,
+          "sign": 0.007101049000084458,
+          "verify": 0.005047762000003786,
+          "signature_bytes": 384
+        }
+      ]
+    },
+    "ML-DSA-44": {
+      "median_ms": {
+        "keygen": 5.523,
+        "sign": 6.09,
+        "verify": 4.835
+      },
+      "signature_bytes": 2420,
+      "roundtrips": 10,
+      "raw_seconds": [
+        {
+          "keygen": 0.0055267280000634855,
+          "sign": 0.0054603080000106274,
+          "verify": 0.004686036999942189,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.005561639000006835,
+          "sign": 0.006170915000097921,
+          "verify": 0.004965810999919995,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.006518977000041559,
+          "sign": 0.0064319070000919965,
+          "verify": 0.005219000000010965,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.005341489999977966,
+          "sign": 0.005603106999956253,
+          "verify": 0.004646013999945353,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.005160111999998662,
+          "sign": 0.005575920000069345,
+          "verify": 0.0047341860000642555,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.0056349660000023505,
+          "sign": 0.005650324000043838,
+          "verify": 0.010103294000032292,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.005519179999964763,
+          "sign": 0.006481368999970982,
+          "verify": 0.004797822999989876,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.005170082999939041,
+          "sign": 0.006009788000028493,
+          "verify": 0.00465543500001786,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.005474749000086376,
+          "sign": 0.006526978000010786,
+          "verify": 0.007641473000035148,
+          "signature_bytes": 2420
+        },
+        {
+          "keygen": 0.007252916000084042,
+          "sign": 0.0062821190000477145,
+          "verify": 0.004871576000027744,
+          "signature_bytes": 2420
+        }
+      ]
+    },
+    "ML-DSA-65": {
+      "median_ms": {
+        "keygen": 5.79,
+        "sign": 6.53,
+        "verify": 5.09
+      },
+      "signature_bytes": 3309,
+      "roundtrips": 10,
+      "raw_seconds": [
+        {
+          "keygen": 0.005292933000077937,
+          "sign": 0.006575841999961085,
+          "verify": 0.004905506999989484,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.005270394000035594,
+          "sign": 0.006540126999993845,
+          "verify": 0.00527386999999635,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.00566028700006882,
+          "sign": 0.006120608999935939,
+          "verify": 0.004673505000027944,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.005780813000001217,
+          "sign": 0.006485461000011128,
+          "verify": 0.004817539999976361,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.005217007000055673,
+          "sign": 0.00652045200001794,
+          "verify": 0.005642000999955599,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.006091047000040817,
+          "sign": 0.006951611000090452,
+          "verify": 0.006466498999998294,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.005963457000007111,
+          "sign": 0.007295782999904077,
+          "verify": 0.005522016999975676,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.006280026000013095,
+          "sign": 0.006440836000024319,
+          "verify": 0.004897768999967411,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.005798631999937243,
+          "sign": 0.00607478999995692,
+          "verify": 0.004735914999969282,
+          "signature_bytes": 3309
+        },
+        {
+          "keygen": 0.005909572999939883,
+          "sign": 0.013260922999961622,
+          "verify": 0.0056338520000736025,
+          "signature_bytes": 3309
+        }
+      ]
+    },
+    "ML-DSA-87": {
+      "median_ms": {
+        "keygen": 5.661,
+        "sign": 7.637,
+        "verify": 5.279
+      },
+      "signature_bytes": 4627,
+      "roundtrips": 10,
+      "raw_seconds": [
+        {
+          "keygen": 0.0063562819999560816,
+          "sign": 0.006402801000035652,
+          "verify": 0.004936699999916527,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.00552830999993148,
+          "sign": 0.007633180999960132,
+          "verify": 0.004841488000010941,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.006180261000054088,
+          "sign": 0.0062970989999939775,
+          "verify": 0.004825629000038134,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.005583501999922191,
+          "sign": 0.007641262999982246,
+          "verify": 0.005634843999928307,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.005678018000025986,
+          "sign": 0.006288531999985025,
+          "verify": 0.005205208999996103,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.00561979299993709,
+          "sign": 0.009513674999993782,
+          "verify": 0.00554910200003178,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.005769667999970807,
+          "sign": 0.007731150999916281,
+          "verify": 0.00619673000005605,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.0056436319999875195,
+          "sign": 0.006414018999976179,
+          "verify": 0.006342987000039102,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.006053974999986167,
+          "sign": 0.007988963999991938,
+          "verify": 0.005352088999984517,
+          "signature_bytes": 4627
+        },
+        {
+          "keygen": 0.005499228999951811,
+          "sign": 0.008255449999978737,
+          "verify": 0.005030222999948819,
+          "signature_bytes": 4627
+        }
+      ]
+    },
+    "SLH-DSA-SHA2-128s": {
+      "median_ms": {
+        "keygen": 46.577,
+        "sign": 316.247,
+        "verify": 5.822
+      },
+      "signature_bytes": 7856,
+      "roundtrips": 10,
+      "raw_seconds": [
+        {
+          "keygen": 0.050150729999927535,
+          "sign": 0.33739052400005676,
+          "verify": 0.007017077999989851,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.049800620999917555,
+          "sign": 0.32411238200006665,
+          "verify": 0.006719352999994044,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.050196699000025546,
+          "sign": 0.31269446300007075,
+          "verify": 0.00676156000008632,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.04605845700007194,
+          "sign": 0.3201141389999975,
+          "verify": 0.005987107999999353,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.05226626199998918,
+          "sign": 0.32890814900008536,
+          "verify": 0.006247106999921925,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.04630347599993456,
+          "sign": 0.3164047650000157,
+          "verify": 0.0051452469999730965,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.04677038799991351,
+          "sign": 0.3114333400000078,
+          "verify": 0.005335144000014225,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.04638402299997324,
+          "sign": 0.316088693000097,
+          "verify": 0.005205973999977687,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.045380330000057256,
+          "sign": 0.3062806070000761,
+          "verify": 0.0056574189999309965,
+          "signature_bytes": 7856
+        },
+        {
+          "keygen": 0.045520724000084556,
+          "sign": 0.3046382069999254,
+          "verify": 0.005621969999992871,
+          "signature_bytes": 7856
+        }
+      ]
+    }
+  }
+}
