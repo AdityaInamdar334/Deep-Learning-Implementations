@@ -1,0 +1,12 @@
+test_cost (test_lab.Tests.test_cost) ... ok
+test_disjoint (test_lab.Tests.test_disjoint) ... ok
+test_identical (test_lab.Tests.test_identical) ... ok
+test_length (test_lab.Tests.test_length) ... ok
+test_normalized (test_lab.Tests.test_normalized) ... ok
+test_probability_identity (test_lab.Tests.test_probability_identity) ... ok
+test_zero (test_lab.Tests.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK

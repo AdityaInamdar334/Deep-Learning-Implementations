@@ -1,0 +1,93 @@
+{
+  "paths": {
+    "baseline": 0.009147916666666695,
+    "exact": 0.011785416666666694,
+    "incorrect": 0.21962083333333335
+  },
+  "routing": {
+    "n_rounds": 120000,
+    "regime_acceptance": [
+      0.12,
+      0.6,
+      0.92
+    ],
+    "proxy_noise_sd": 0.13,
+    "methods": {
+      "fixed_0": {
+        "speedup": 1.0,
+        "mean_k": 0.0,
+        "accepted_per_proposed": 0.0
+      },
+      "fixed_1": {
+        "speedup": 1.3146737588652482,
+        "mean_k": 1.0,
+        "accepted_per_proposed": 0.5447416666666667
+      },
+      "fixed_2": {
+        "speedup": 1.3938690476190478,
+        "mean_k": 2.0,
+        "accepted_per_proposed": 0.47570833333333334
+      },
+      "fixed_3": {
+        "speedup": 1.3639004975124374,
+        "mean_k": 3.0,
+        "accepted_per_proposed": 0.42817777777777777
+      },
+      "fixed_4": {
+        "speedup": 1.2840291666666668,
+        "mean_k": 4.0,
+        "accepted_per_proposed": 0.39201458333333333
+      },
+      "fixed_5": {
+        "speedup": 1.1857543859649122,
+        "mean_k": 5.0,
+        "accepted_per_proposed": 0.36323333333333335
+      },
+      "fixed_6": {
+        "speedup": 1.0845535714285717,
+        "mean_k": 6.0,
+        "accepted_per_proposed": 0.3394583333333333
+      },
+      "fixed_7": {
+        "speedup": 0.9875241730279901,
+        "mean_k": 7.0,
+        "accepted_per_proposed": 0.3191630952380952
+      },
+      "fixed_8": {
+        "speedup": 0.8980657894736844,
+        "mean_k": 8.0,
+        "accepted_per_proposed": 0.30158125
+      },
+      "fixed_9": {
+        "speedup": 0.8172114285714286,
+        "mean_k": 9.0,
+        "accepted_per_proposed": 0.2861444444444444
+      },
+      "fixed_10": {
+        "speedup": 0.74486,
+        "mean_k": 10.0,
+        "accepted_per_proposed": 0.27243
+      },
+      "fixed_11": {
+        "speedup": 0.6803333333333333,
+        "mean_k": 11.0,
+        "accepted_per_proposed": 0.2600810606060606
+      },
+      "fixed_12": {
+        "speedup": 0.6228203124999999,
+        "mean_k": 12.0,
+        "accepted_per_proposed": 0.2488375
+      },
+      "adaptive": {
+        "speedup": 1.5975757843914544,
+        "mean_k": 1.9484416666666666,
+        "accepted_per_proposed": 0.6758477928943215
+      },
+      "oracle": {
+        "speedup": 1.6424179711060198,
+        "mean_k": 2.0021,
+        "accepted_per_proposed": 0.7042355526696968
+      }
+    }
+  }
+}

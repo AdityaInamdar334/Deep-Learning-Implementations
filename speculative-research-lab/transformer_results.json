@@ -1,0 +1,55 @@
+{
+  "target_params": 75152,
+  "draft_params": 12656,
+  "target_heldout_nll": 0.5010829567909241,
+  "draft_heldout_nll": 1.0728574991226196,
+  "prompts": 32,
+  "tokens_each": 48,
+  "methods": {
+    "0": {
+      "target_calls": 1536,
+      "draft_calls": 0,
+      "accepted": 0,
+      "proposed": 0,
+      "seconds": 0.5537531589999958,
+      "identical": true,
+      "tokens_per_second": 2773.799074616226
+    },
+    "1": {
+      "target_calls": 1051,
+      "draft_calls": 1022,
+      "accepted": 485,
+      "proposed": 1022,
+      "seconds": 0.6361298619999616,
+      "identical": true,
+      "tokens_per_second": 2414.6013129628755
+    },
+    "2": {
+      "target_calls": 916,
+      "draft_calls": 1745,
+      "accepted": 620,
+      "proposed": 1745,
+      "seconds": 0.7201516100000163,
+      "identical": true,
+      "tokens_per_second": 2132.8842130894704
+    },
+    "4": {
+      "target_calls": 817,
+      "draft_calls": 2974,
+      "accepted": 719,
+      "proposed": 2974,
+      "seconds": 0.9693434650000086,
+      "identical": true,
+      "tokens_per_second": 1584.5776605096175
+    },
+    "8": {
+      "target_calls": 724,
+      "draft_calls": 4742,
+      "accepted": 812,
+      "proposed": 4742,
+      "seconds": 1.3280829189999963,
+      "identical": true,
+      "tokens_per_second": 1156.5542919236989
+    }
+  }
+}

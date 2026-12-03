@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-112-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-113-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -130,6 +130,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Deep Generative Models: Guided Lab (Ch. 20 Lab)](./generative-models-lab) | Exact RBM + REINFORCE variance reduction, 3-seed 8-mode comparison of VAE, GAN, RealNVP (`W1=0.138`), Diffusion, and Flow Matching (`W1=0.151`), Euler vs Heun solvers, and one-step endpoint distillation (`W1=0.156`). |
 | [Plato's Key: Coordinate Alignment Lab](./platos-key-lab) | 5-seed Procrustes + scale/offset alignment across 3 rotated 16D spaces (`13.7%` raw / `10.0%` shuffled to `100.0%` aligned & chained, `RMSE=3.0e-15`) plus missing-feature negative control (`50.6%`). |
 | [Local LLM Economics Lab](./local-llm-economics-lab) | Analytical local-vs-API unit economics (hardware amortization, idle/active power, break-even volumes across `$0.25–$60/M`, prompt-cache pricing, and hybrid cascades) plus an OpenAI-compatible streaming throughput harness. |
+| [Speculative Decoding Research Lab](./speculative-research-lab) | Exact rejection + positive residual sampling (`TV=0.012` vs `0.220` naive over 60k sequences), adaptive $K$ controller (`1.60x` vs `1.39x` best fixed $K$), tiny causal transformer parity (`52.9%` fewer target calls, CPU no-KV negative result), and vLLM harness. |
 
 ### Learning, memory, and forecasting
 
@@ -319,6 +320,7 @@ Deep-Learning-Implementations/
 ├── shannon_entropy_lab/
 ├── sleep_framework_lab/
 ├── specialist-agent-lab/
+├── speculative-research-lab/
 ├── spikelab_bounded_agent_lab/
 ├── spotify_shunt_routing_lab/
 ├── structured-ai-lab/
