@@ -1,0 +1,37 @@
+fold,cutoff,arm,note,event_offset,past_fitted_uplift
+0,2026-07-05,no_note,,,34.01769911504428
+0,2026-07-05,correct_note,Concert across the street on 2026-07-10.,4.0,34.01769911504428
+0,2026-07-05,wrong_note,Concert across the street on 2026-07-11.,5.0,34.01769911504428
+1,2026-07-12,no_note,,,34.334645669291305
+1,2026-07-12,correct_note,,,34.334645669291305
+1,2026-07-12,wrong_note,Concert across the street on 2026-07-17.,4.0,34.334645669291305
+2,2026-07-19,no_note,,,34.37358490566038
+2,2026-07-19,correct_note,Concert across the street on 2026-07-25.,5.0,34.37358490566038
+2,2026-07-19,wrong_note,Concert across the street on 2026-07-26.,6.0,34.37358490566038
+3,2026-07-26,no_note,,,35.36912751677856
+3,2026-07-26,correct_note,,,35.36912751677856
+3,2026-07-26,wrong_note,Concert across the street on 2026-07-31.,4.0,35.36912751677856
+4,2026-08-02,no_note,,,35.48064516129037
+4,2026-08-02,correct_note,,,35.48064516129037
+4,2026-08-02,wrong_note,Concert across the street on 2026-08-07.,4.0,35.48064516129037
+5,2026-08-09,no_note,,,35.704968944099434
+5,2026-08-09,correct_note,Concert across the street on 2026-08-13.,3.0,35.704968944099434
+5,2026-08-09,wrong_note,Concert across the street on 2026-08-14.,4.0,35.704968944099434
+6,2026-08-16,no_note,,,34.598885793871915
+6,2026-08-16,correct_note,,,34.598885793871915
+6,2026-08-16,wrong_note,Concert across the street on 2026-08-21.,4.0,34.598885793871915
+7,2026-08-23,no_note,,,34.59139784946237
+7,2026-08-23,correct_note,Concert across the street on 2026-08-28.,4.0,34.59139784946237
+7,2026-08-23,wrong_note,Concert across the street on 2026-08-29.,5.0,34.59139784946237
+8,2026-08-30,no_note,,,35.05882352941181
+8,2026-08-30,correct_note,,,35.05882352941181
+8,2026-08-30,wrong_note,Concert across the street on 2026-09-04.,4.0,35.05882352941181
+9,2026-09-06,no_note,,,35.19194312796208
+9,2026-09-06,correct_note,Concert across the street on 2026-09-10.,3.0,35.19194312796208
+9,2026-09-06,wrong_note,Concert across the street on 2026-09-11.,4.0,35.19194312796208
+10,2026-09-13,no_note,,,35.56371490280779
+10,2026-09-13,correct_note,,,35.56371490280779
+10,2026-09-13,wrong_note,Concert across the street on 2026-09-18.,4.0,35.56371490280779
+11,2026-09-20,no_note,,,35.4225941422594
+11,2026-09-20,correct_note,Concert across the street on 2026-09-25.,4.0,35.4225941422594
+11,2026-09-20,wrong_note,Concert across the street on 2026-09-26.,5.0,35.4225941422594

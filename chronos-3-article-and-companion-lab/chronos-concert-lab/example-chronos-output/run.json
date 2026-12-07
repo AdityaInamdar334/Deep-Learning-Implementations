@@ -1,0 +1,19 @@
+{
+  "engine": "chronos",
+  "synthetic": true,
+  "seed": 42,
+  "folds": 12,
+  "horizon": 7,
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "model": "amazon/chronos-3-tiny",
+  "revision": "main",
+  "device": "cpu",
+  "resolved_commit": null,
+  "chronos_version": "3.0.0",
+  "observed_model_snapshot": "2e83f1493447bff4ff28c9e810298afca3d52273",
+  "observed_embedding_snapshot": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.26.0"
+}

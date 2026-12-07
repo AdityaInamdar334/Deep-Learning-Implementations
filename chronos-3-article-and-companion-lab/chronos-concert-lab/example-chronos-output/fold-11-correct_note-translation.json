@@ -1,0 +1,29 @@
+{
+ "freq": "D",
+ "prediction_length": 7,
+ "text_version": 1,
+ "items": {
+  "restaurant": {
+   "cutoff": "2026-09-20T00:00:00",
+   "statements": [
+    {
+     "sentence": "a temporary positive level shift, occurring at 4 steps into the forecast window, returning to the previous baseline 5 steps into the forecast window, with a height about 36% of its recent level.",
+     "type": "level_shift",
+     "variate": null,
+     "episodes": [
+      [
+       4,
+       4
+      ]
+     ],
+     "period_steps": null,
+     "lows": [],
+     "value_hints": [],
+     "floor": null,
+     "ceiling": null
+    }
+   ]
+  }
+ },
+ "failures": {}
+}

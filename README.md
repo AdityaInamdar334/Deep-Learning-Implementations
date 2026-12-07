@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-116-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-117-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -145,6 +145,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Maya a1 Option-Order Sensitivity Audit](./maya_option_order_lab) | Multiple-choice positional bias, cyclic permutation flip rates, slot priors via identical options, and parallel layout order-invariance. |
 | [World Models vs Pixel Prediction (JEPA)](./world-models-jepa-lab) | Latent-state transition learning, irreducible pixel entropy vs predictable dynamics, and action-conditioned planning without generative video decoders. |
 | [From Demonstrations to Deployment: Physical AI Lab](./physical_ai_deployment_lab) | 2D ridge behavioral cloning, actuator clamping, and closed-loop feedback recovery vs open-loop replay under mid-rollout perturbations. |
+| [Chronos-3 Text-Conditioned Forecasting Lab](./chronos-3-article-and-companion-lab) | 12-fold rolling restaurant demand forecasting under `no_note`, `correct_note`, and `wrong_note` calendar arms comparing OLS reference (`38.28 → 8.98` concert-day MAE) vs Amazon Chronos-3 Tiny (`35.67 → 10.50` MAE, `83.3%` coverage) with full article and saved artifacts. |
 
 ### Physics, quantum systems, and scientific computing
 
@@ -239,6 +240,7 @@ Deep-Learning-Implementations/
 ├── black_hole_bomb_lab/
 ├── botpsy_offline_agent_lab/
 ├── c_xor_neural_network_lab/
+├── chronos-3-article-and-companion-lab/
 ├── clocktower_belief_lab/
 ├── cnn-lab/
 ├── compiler_comparison_lab/
@@ -274,6 +276,7 @@ Deep-Learning-Implementations/
 ├── lean4_proofs_to_programs_lab/
 ├── linear_algebra_visual_lab/
 ├── linear-factor-lab/
+├── llm-batching-goodput-figures/
 ├── llm_steering_interpretability_lab/
 ├── local-agent-routing-lab/
 ├── local-five-tools-lab/
