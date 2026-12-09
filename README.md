@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-117-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-118-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -60,6 +60,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Local Agent Routing Lab](./local-agent-routing-lab) | Validation-trained task-type routing (`n=12,000`) comparing direct (`65.8%`), majority vote (`68.1%`), revision pipeline (`74.7%`, `3.0` calls), and routed policy (`77.1%`, `1.66` calls, `+1.8%` to `+3.0%` CI over pipeline), plus optional Ollama JSON-schema harness. |
 | [Local Specialist Agents Lab](./specialist-agent-lab) | Tool-catalog filtering (`6–48` tools, `192,000` comparisons: full vs top-1/top-2/oracle), logical context accounting (`15,780` to `4,130` tokens, `73.8%` saved), tamper-checked `Evidence`/`Analysis` handoffs, and optional Ollama tool-choice harness. |
 | [RAG Retrieval: Chunking, Representation & Budgets Lab](./rag-retrieval-lab) | 129,024-row factorial sweep (word/char TF-IDF, LSA, BM25 × 16–128w chunks × overlap × k/word budgets): BM25 `k=5` (`37.2%` to `91.3%`) flips under 128w budget (`68.8%` vs `1.0%`), exact bitmask-DP oracle (`91.0%` feasible), and paired bootstrap. |
+| [Qwen4 + oMLX + Pi Companion Lab](./qwen4-omlx-pi-lab) | Zero-dependency loopback SSE benchmark (`fresh_prefix` vs `repeat_prefix` first-visible latency, wall time, and cache-hit reporting), isolated Pi `models.json` generator, and an inclusive interval-merger coding-agent repair fixture with 5-test oracle. |
 
 ### Model architectures and representation learning
 
@@ -315,6 +316,7 @@ Deep-Learning-Implementations/
 ├── probability_information_lab/
 ├── pytorch_fpga_companion_lab/
 ├── quantization-quality-lab/
+├── qwen4-omlx-pi-lab/
 ├── qwenputer_educational_lab/
 ├── rag-retrieval-lab/
 ├── regularization-lab/
