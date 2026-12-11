@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-118-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-119-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -61,6 +61,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Local Specialist Agents Lab](./specialist-agent-lab) | Tool-catalog filtering (`6–48` tools, `192,000` comparisons: full vs top-1/top-2/oracle), logical context accounting (`15,780` to `4,130` tokens, `73.8%` saved), tamper-checked `Evidence`/`Analysis` handoffs, and optional Ollama tool-choice harness. |
 | [RAG Retrieval: Chunking, Representation & Budgets Lab](./rag-retrieval-lab) | 129,024-row factorial sweep (word/char TF-IDF, LSA, BM25 × 16–128w chunks × overlap × k/word budgets): BM25 `k=5` (`37.2%` to `91.3%`) flips under 128w budget (`68.8%` vs `1.0%`), exact bitmask-DP oracle (`91.0%` feasible), and paired bootstrap. |
 | [Qwen4 + oMLX + Pi Companion Lab](./qwen4-omlx-pi-lab) | Zero-dependency loopback SSE benchmark (`fresh_prefix` vs `repeat_prefix` first-visible latency, wall time, and cache-hit reporting), isolated Pi `models.json` generator, and an inclusive interval-merger coding-agent repair fixture with 5-test oracle. |
+| [Qwen4 Local Prompt-Length Benchmark Lab](./qwen4-lab) | Exact-token `llama.cpp` prompt-length sweep (`1,024` vs `4,096` input tokens, `128` output, `cache_prompt: false`) measured on Apple M5 Pro 64 GB (`Qwen4-35B-A3B Q4_K_M`, Metal): first-text wait jumped `4.43x` (`855.2 → 3,790.9 ms`) while decode stayed flat (`49.1 → 47.8 tok/s`, `0 MB` swap), with step-by-step reproduction guide, chart, and raw logs. |
 
 ### Model architectures and representation learning
 
@@ -316,6 +317,7 @@ Deep-Learning-Implementations/
 ├── probability_information_lab/
 ├── pytorch_fpga_companion_lab/
 ├── quantization-quality-lab/
+├── qwen4-lab/
 ├── qwen4-omlx-pi-lab/
 ├── qwenputer_educational_lab/
 ├── rag-retrieval-lab/

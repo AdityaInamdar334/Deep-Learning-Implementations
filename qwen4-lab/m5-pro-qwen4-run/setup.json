@@ -1,0 +1,12 @@
+{
+  "setup": "MacBook Pro M5 Pro, 64 GB, Qwen4 Q4_K_M, Metal, context 8192",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.13",
+  "model_alias": "qwen4-lab/models/qwen4/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "slot_context": 8192,
+  "repeats": 3,
+  "prompt_sha256": {
+    "1024": "3f5e83d3995f57d4252c1f6495ad83296611dab51e9983bf3b40147b9bf02663",
+    "4096": "7b68586587d3dc1bddf904b4445a61d09a912232a77754950a1058bfacf247b0"
+  }
+}
