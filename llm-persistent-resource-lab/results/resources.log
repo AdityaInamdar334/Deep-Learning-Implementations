@@ -1,0 +1,5 @@
+Cold start {'reused': [], 'rebuilt': ['weights', 'kv_cache', 'kernels', 'graphs'], 'simulated_cost': 10.0}
+Identical restart {'reused': ['weights', 'kv_cache', 'kernels', 'graphs'], 'rebuilt': [], 'simulated_cost': 0.0}
+Backend change {'reused': ['weights', 'kv_cache'], 'rebuilt': ['kernels', 'graphs'], 'simulated_cost': 5.0}
+Cache change {'reused': ['weights', 'kernels'], 'rebuilt': ['kv_cache', 'graphs'], 'simulated_cost': 4.0}
+Model change {'reused': ['kernels'], 'rebuilt': ['weights', 'kv_cache', 'graphs'], 'simulated_cost': 8.0}

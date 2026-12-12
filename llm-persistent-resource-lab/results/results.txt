@@ -1,0 +1,44 @@
+LLM PERSISTENT RESOURCE LAB — SEQUENTIAL BENCHMARK RESULTS
+==========================================================
+Hardware: Apple M5 Pro, 64 GB unified memory, macOS arm64
+Python:   3.13.13 (sequential run, zero cross-experiment contention)
+Tests:    4/4 passing (test_lab.py, 0.004s)
+
+----------------------------------------------------------
+EXPERIMENT A: PERSISTENT WEIGHTS (40 MB, 10M float32, 5 paired trials)
+----------------------------------------------------------
+Persistent owner setup:      0.102253 s (102.25 ms)
+Checksum (all 10 workers):   22.217323303222656 (exact match on all 5 pairs)
+
+Summary Medians (5 trials):
+  Metric           | Cold Median  | Warm Median  | Speedup
+  -----------------+--------------+--------------+---------
+  Initialization   |  31.217 ms   |   0.049 ms   | 631.17x
+  Total readiness  |  90.732 ms   |  59.501 ms   |   1.52x
+
+Cumulative 5-Restart Cost (including persistent owner setup):
+  Total cold cost:           0.455617 s (455.62 ms)
+  Total persistent cost:     0.400299 s (400.30 ms)  [-12.1%]
+
+Per-Trial Measurements (ms):
+  Trial | Cold Init | Warm Init | Cold Total | Warm Total
+  ------+-----------+-----------+------------+-----------
+    1   |   32.587  |    0.042  |    94.147  |    59.501
+    2   |   31.205  |    0.049  |    90.732  |    61.871
+    3   |   31.436  |    0.055  |    93.037  |    58.212
+    4   |   31.217  |    0.056  |    90.632  |    57.529
+    5   |   30.212  |    0.047  |    87.070  |    60.932
+
+----------------------------------------------------------
+EXPERIMENT B: DEPENDENCY-AWARE RESOURCE REUSE (Synthetic Costs)
+----------------------------------------------------------
+Resource build costs: weights=4.0s, kv_cache=1.0s, kernels=2.0s, graphs=3.0s
+
+  Case               | Reused                             | Rebuilt                         | Cost (s) | Saved vs Cold
+  -------------------+------------------------------------+---------------------------------+----------+--------------
+  Cold start         | (none)                             | weights, kv_cache, kernels,     |   10.0   |    0.0%
+                     |                                    | graphs                          |          |
+  Identical restart  | weights, kv_cache, kernels, graphs | (none)                          |    0.0   |  100.0%
+  Backend change     | weights, kv_cache                  | kernels, graphs                 |    5.0   |   50.0%
+  Cache change       | weights, kernels                   | kv_cache, graphs                |    4.0   |   60.0%
+  Model change       | kernels                            | weights, kv_cache, graphs       |    8.0   |   20.0%

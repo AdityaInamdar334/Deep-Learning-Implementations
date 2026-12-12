@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-119-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-120-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -62,6 +62,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [RAG Retrieval: Chunking, Representation & Budgets Lab](./rag-retrieval-lab) | 129,024-row factorial sweep (word/char TF-IDF, LSA, BM25 × 16–128w chunks × overlap × k/word budgets): BM25 `k=5` (`37.2%` to `91.3%`) flips under 128w budget (`68.8%` vs `1.0%`), exact bitmask-DP oracle (`91.0%` feasible), and paired bootstrap. |
 | [Qwen4 + oMLX + Pi Companion Lab](./qwen4-omlx-pi-lab) | Zero-dependency loopback SSE benchmark (`fresh_prefix` vs `repeat_prefix` first-visible latency, wall time, and cache-hit reporting), isolated Pi `models.json` generator, and an inclusive interval-merger coding-agent repair fixture with 5-test oracle. |
 | [Qwen4 Local Prompt-Length Benchmark Lab](./qwen4-lab) | Exact-token `llama.cpp` prompt-length sweep (`1,024` vs `4,096` input tokens, `128` output, `cache_prompt: false`) measured on Apple M5 Pro 64 GB (`Qwen4-35B-A3B Q4_K_M`, Metal): first-text wait jumped `4.43x` (`855.2 → 3,790.9 ms`) while decode stayed flat (`49.1 → 47.8 tok/s`, `0 MB` swap), with step-by-step reproduction guide, chart, and raw logs. |
+| [LLM Persistent Resource Lab](./llm-persistent-resource-lab) | SwiftReboot-inspired persistent shared-memory weights (`40 MB`, 5 paired spawned trials on Apple M5 Pro: `31.22 → 0.049 ms` init, `90.73 → 59.50 ms` readiness, `1.52x` speedup, `12.1%` lower 5-restart cumulative cost) and dependency-aware resource reconstruction (`10/0/5/4/8s`). |
 
 ### Model architectures and representation learning
 
@@ -279,6 +280,7 @@ Deep-Learning-Implementations/
 ├── linear_algebra_visual_lab/
 ├── linear-factor-lab/
 ├── llm-batching-goodput-figures/
+├── llm-persistent-resource-lab/
 ├── llm_steering_interpretability_lab/
 ├── local-agent-routing-lab/
 ├── local-five-tools-lab/

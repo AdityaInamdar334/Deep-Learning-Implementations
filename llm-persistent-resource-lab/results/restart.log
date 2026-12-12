@@ -1,0 +1,14 @@
+Persistent owner setup: 0.10225304204504937
+
+Metric: initialization
+Cold: 0.031217s
+Warm: 0.000049s
+Speedup: 631.17x
+
+Metric: total
+Cold: 0.090732s
+Warm: 0.059501s
+Speedup: 1.52x
+
+Total cold cost: 0.45561720815021545
+Total persistent cost: 0.4002987932180986
