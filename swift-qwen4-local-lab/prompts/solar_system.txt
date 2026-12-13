@@ -1,0 +1,1 @@
+Create a self-contained HTML SVG solar system with eight planets, animated orbits, pause/resume, speed slider, clickable planet information and no external dependencies.

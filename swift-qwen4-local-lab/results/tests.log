@@ -1,0 +1,8 @@
+test_cases_compile (test_lab.Tests.test_cases_compile) ... ok
+test_missing_usage (test_lab.Tests.test_missing_usage) ... ok
+test_stream (test_lab.Tests.test_stream) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-122-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-124-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -65,6 +65,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [LLM Persistent Resource Lab](./llm-persistent-resource-lab) | SwiftReboot-inspired persistent shared-memory weights (`40 MB`, 5 paired spawned trials on Apple M5 Pro: `31.22 → 0.049 ms` init, `90.73 → 59.50 ms` readiness, `1.52x` speedup, `12.1%` lower 5-restart cumulative cost) and dependency-aware resource reconstruction (`10/0/5/4/8s`). |
 | [Least-Privilege Agent Lab](./least-privilege-agent-lab) | SnapClaw-inspired comparison of static task-level vs stepwise authorization across a 3-step workflow: stepwise cuts exposure by `66.7%` (`9.0 → 3.0` perm-steps) and blocks `9/9` unauthorized probes (vs `3/9` static) at `100%` workflow completion (`47.19` vs `47.22 µs` median suite timing on Apple M5 Pro, `9/9` tests). |
 | [GPU Bandwidth Contention Lab](./gpu-bandwidth-contention-lab) | Edro-inspired memory-bandwidth contention lab (`1,000`-step trace, seed `42`): causal adaptive control (`period=1, margin=20`) nearly doubles background work (`34.44` vs `17.29` static, `0.1%` contention, `0.00` p99 overload), plus PyTorch device benchmark, full article, 5 figures, and `4/4` tests. |
+| [Swift-Qwen4 Local Lab](./swift-qwen4-local-lab) | Zero-dependency OpenAI-compatible streaming benchmark comparing `Swift-Qwen4-35B-A3B` vs `Qwen4-35B-A3B` across 3 coding tasks (`merge_intervals`, `longest_unique`, `topological_sort`), reasoning-token & `--effort` tracking, isolated review exporter, interactive HTML prompts, and `3/3` tests. |
 
 ### Model architectures and representation learning
 
@@ -138,6 +139,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Local LLM Economics Lab](./local-llm-economics-lab) | Analytical local-vs-API unit economics (hardware amortization, idle/active power, break-even volumes across `$0.25–$60/M`, prompt-cache pricing, and hybrid cascades) plus an OpenAI-compatible streaming throughput harness. |
 | [Speculative Decoding Research Lab](./speculative-research-lab) | Exact rejection + positive residual sampling (`TV=0.012` vs `0.220` naive over 60k sequences), adaptive $K$ controller (`1.60x` vs `1.39x` best fixed $K$), tiny causal transformer parity (`52.9%` fewer target calls, CPU no-KV negative result), and vLLM harness. |
 | [Transformer Depth Pruning Research Lab](./depth-pruning-lab) | 3-seed 6-block causal transformer pruning (tail/head/cosine/ablation/random/greedy; `k=3` greedy `PPL=3.29` vs `6.21` head, `1.77x` CPU speedup), attention vs FFN bypass (`33.25` vs `3.79` PPL), recovery (`2.00` PPL), and HF sweep harness. |
+| [Arrow-of-Time Video Encoding Shortcut Lab](./arrow-of-time-lab) | H.264 compression-artifact shortcut audit (`120` train / `60` test synthetic videos, `CRF=35`): `encode_then_reverse` hits `91.67%` via I/P-frame drift, collapses to `50.00%` (`reverse_then_encode`) and `51.67%` (`lossless`), inverts to `8.33%` (`opposite_encoding`), and scales monotonically across `CRF 18–40` (`56.7% → 91.7%`). |
 
 ### Learning, memory, and forecasting
 
@@ -239,6 +241,7 @@ Deep-Learning-Implementations/
 ├── apple-silicon-inference-lab/
 ├── applied-deep-learning-lab/
 ├── approximate-inference-lab/
+├── arrow-of-time-lab/
 ├── attention-lab/
 ├── autoencoder-guided-lab/
 ├── benchmark_auditing_lab/
@@ -346,6 +349,7 @@ Deep-Learning-Implementations/
 ├── structured-probability-lab/
 ├── superagent_lifecycle_lab/
 ├── superfluid_helium_lab/
+├── swift-qwen4-local-lab/
 ├── swiglu_from_scratch_lab/
 ├── timesfm3_forecasting_lab/
 ├── trillion_moe_serving_lab/

@@ -1,0 +1,1 @@
+Add a dark space background, animated asteroid belt and reset button. Preserve existing functionality.
