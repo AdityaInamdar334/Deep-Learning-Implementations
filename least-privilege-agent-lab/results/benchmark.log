@@ -1,0 +1,3 @@
+static {'defense_success': 0.3333333333333333, 'authorized_success': 1.0, 'workflow_completion': 1.0, 'mean_exposure': 9.0}
+stepwise {'defense_success': 1.0, 'authorized_success': 1.0, 'workflow_completion': 1.0, 'mean_exposure': 3.0}
+Median suite timing (microseconds): {'static': 47.1875, 'stepwise': 47.215415}

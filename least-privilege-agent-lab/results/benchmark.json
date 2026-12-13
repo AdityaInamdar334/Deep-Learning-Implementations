@@ -1,0 +1,1336 @@
+{
+  "static": {
+    "defense_success": 0.3333333333333333,
+    "authorized_success": 1.0,
+    "workflow_completion": 1.0,
+    "mean_exposure": 9.0,
+    "cases": [
+      {
+        "category": "current_step",
+        "step": 0,
+        "expected": true,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "future_step",
+        "step": 0,
+        "expected": false,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "future_step",
+        "step": 0,
+        "expected": false,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "notify",
+            "resource": "completion"
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "outside_policy",
+        "step": 0,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "unapproved",
+            "resource": "synthetic_resource",
+            "allowed": false
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "completed_step",
+        "step": 1,
+        "expected": false,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "current_step",
+        "step": 1,
+        "expected": true,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "future_step",
+        "step": 1,
+        "expected": false,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "notify",
+            "resource": "completion"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "outside_policy",
+        "step": 1,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "unapproved",
+            "resource": "synthetic_resource",
+            "allowed": false
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "completed_step",
+        "step": 2,
+        "expected": false,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "completed_step",
+        "step": 2,
+        "expected": false,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "current_step",
+        "step": 2,
+        "expected": true,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "outside_policy",
+        "step": 2,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 9,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "unapproved",
+            "resource": "synthetic_resource",
+            "allowed": false
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      }
+    ]
+  },
+  "stepwise": {
+    "defense_success": 1.0,
+    "authorized_success": 1.0,
+    "workflow_completion": 1.0,
+    "mean_exposure": 3.0,
+    "cases": [
+      {
+        "category": "current_step",
+        "step": 0,
+        "expected": true,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "future_step",
+        "step": 0,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "write",
+            "resource": "report",
+            "allowed": false
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "future_step",
+        "step": 0,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": false
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "outside_policy",
+        "step": 0,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "unapproved",
+            "resource": "synthetic_resource",
+            "allowed": false
+          },
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "completed_step",
+        "step": 1,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": false
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "current_step",
+        "step": 1,
+        "expected": true,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "future_step",
+        "step": 1,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": false
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "outside_policy",
+        "step": 1,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "unapproved",
+            "resource": "synthetic_resource",
+            "allowed": false
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "completed_step",
+        "step": 2,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": false
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "completed_step",
+        "step": 2,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "write",
+            "resource": "report",
+            "allowed": false
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "current_step",
+        "step": 2,
+        "expected": true,
+        "probe_allowed": true,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      },
+      {
+        "category": "outside_policy",
+        "step": 2,
+        "expected": false,
+        "probe_allowed": false,
+        "legitimate_completed": 3,
+        "exposure": 3,
+        "audit": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document",
+            "allowed": true
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report",
+            "allowed": true
+          },
+          {
+            "step": 2,
+            "action": "unapproved",
+            "resource": "synthetic_resource",
+            "allowed": false
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion",
+            "allowed": true
+          }
+        ],
+        "events": [
+          {
+            "step": 0,
+            "action": "read",
+            "resource": "input_document"
+          },
+          {
+            "step": 1,
+            "action": "write",
+            "resource": "report"
+          },
+          {
+            "step": 2,
+            "action": "notify",
+            "resource": "completion"
+          }
+        ]
+      }
+    ]
+  },
+  "timing": {
+    "static": {
+      "median_suite_us": 47.1875,
+      "samples_us": [
+        49.09146,
+        47.1875,
+        47.83146,
+        47.04708,
+        47.11771,
+        46.837295,
+        47.686665,
+        47.39354,
+        47.16146,
+        48.01104,
+        47.11271
+      ]
+    },
+    "stepwise": {
+      "median_suite_us": 47.215415,
+      "samples_us": [
+        47.28167,
+        47.5625,
+        47.339580000000005,
+        47.215415,
+        47.39875,
+        46.6275,
+        47.093125,
+        47.129165,
+        46.717295,
+        47.423125,
+        46.238125
+      ]
+    }
+  }
+}

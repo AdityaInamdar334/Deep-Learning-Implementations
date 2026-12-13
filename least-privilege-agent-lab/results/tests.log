@@ -1,0 +1,14 @@
+test_abort (test_permission_flow.PermissionTests.test_abort) ... ok
+test_current (test_permission_flow.PermissionTests.test_current) ... ok
+test_default_deny (test_permission_flow.PermissionTests.test_default_deny) ... ok
+test_future (test_permission_flow.PermissionTests.test_future) ... ok
+test_metrics (test_permission_flow.PermissionTests.test_metrics) ... ok
+test_no_denied_effect (test_permission_flow.PermissionTests.test_no_denied_effect) ... ok
+test_policy_bound (test_permission_flow.PermissionTests.test_policy_bound) ... ok
+test_revocation (test_permission_flow.PermissionTests.test_revocation) ... ok
+test_transition (test_permission_flow.PermissionTests.test_transition) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
