@@ -1,0 +1,53 @@
+NANBEIGE LOCAL AGENT LAB — LIVE APPLE M5 PRO BENCHMARK RESULTS
+==============================================================
+Hardware: Apple M5 Pro, 64 GB unified memory, macOS arm64
+Runtime:  llama-server 1.1.1 (build 12977, commit 1579b0254), Metal (-ngl 99 -c 8192 --jinja)
+Model:    Nanbeige/Nanbeige4.3-3B-GGUF:Q6_K (3.5 GB)
+Config:   5 deterministic tool-calling tasks x 3 repeats = 15 live runs (budget=1024, thinking=default)
+Tests:    6/6 unit tests passing (test_tools.py, 0.000s)
+Looped:   LoopedTransformer demo -> Output shape torch.Size([1, 32, 128]), Parameters: 198,272
+
+--------------------------------------------------------------
+HEADLINE SUMMARY
+--------------------------------------------------------------
+  Total attempts:                 15
+  Completed without crash:        15 / 15 (100.0%)
+  Strict JSON + grounded pass:     3 / 15 ( 20.0%)
+  Median latency (strict pass):    9.64 s (range: 6.80 s - 12.47 s)
+  Median latency (all 15 runs):   23.22 s (range: 6.80 s - 57.47 s)
+
+  Key Diagnosis:
+  All 15/15 runs called the right tools and arrived at the right numbers
+  (2500, 5500, 50, 9250, 30), but 12/15 failed strict json.loads() because
+  the model wrapped JSON inside ```json fences + added a markdown summary
+  table or prose explanation instead of emitting bare {"answer": ...}.
+
+--------------------------------------------------------------
+PER-RUN BREAKDOWN (results/q6.json)
+--------------------------------------------------------------
+  Trial | Task              | Tool Steps | Latency (s) | Strict Pass | Failure Reason (if any)
+  ------+-------------------+------------+-------------+-------------+------------------------------------------
+    1   | january_total     |     1      |     9.64    |    PASS     | -
+    1   | combined_revenue  |     3      |    18.81    |    FAIL     | Markdown prose instead of bare JSON
+    1   | growth_percentage |     6      |    54.97    |    FAIL     | Fenced ```json + summary table (ans=50.0)
+    1   | quarter_total     |     5      |    30.85    |    FAIL     | Fenced ```json + summary table (ans=9250)
+    1   | refund_period     |     3      |    19.62    |    FAIL     | Fenced ```json + prose (ans=30)
+    2   | january_total     |     3      |    21.00    |    FAIL     | Fenced ```json + prose (ans=2500)
+    2   | combined_revenue  |     4      |    26.37    |    FAIL     | Markdown prose instead of bare JSON
+    2   | growth_percentage |     5      |    49.40    |    FAIL     | Fenced ```json + summary table (ans=50.0)
+    2   | quarter_total     |     6      |    39.29    |    FAIL     | Markdown prose instead of bare JSON
+    2   | refund_period     |     1      |     6.80    |    PASS     | -
+    3   | january_total     |     1      |    19.13    |    FAIL     | Markdown prose instead of bare JSON
+    3   | combined_revenue  |     3      |    23.22    |    FAIL     | Fenced ```json + summary table (ans=5500)
+    3   | growth_percentage |     5      |    57.47    |    FAIL     | Markdown prose instead of bare JSON
+    3   | quarter_total     |     5      |    29.31    |    FAIL     | Fenced ```json + summary table (ans=9250)
+    3   | refund_period     |     2      |    12.47    |    PASS     | -
+
+--------------------------------------------------------------
+SAVED ARTIFACTS
+--------------------------------------------------------------
+  - nanbeige-local-agent/results/q6.json
+  - nanbeige-local-agent/results/agent_success.png
+  - nanbeige-local-agent/results/agent_latency.png
+  - nanbeige-local-agent/results/server.log
+  - nanbeige-local-agent/results/results.txt

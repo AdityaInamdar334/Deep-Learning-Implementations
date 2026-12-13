@@ -1,0 +1,35 @@
+ARROW-OF-TIME VIDEO ENCODING SHORTCUT LAB — RESULTS
+====================================================
+Profile:  standard (120 train / 60 test videos, 32 frames @ 128x128)
+Hardware: Apple M5 Pro, 64 GB unified memory, macOS arm64
+Stack:    Python 3.13.13, OpenCV 4.13.0, FFmpeg 8.1.2 (libx264), scikit-learn
+Tests:    3/3 passing (arrow-of-time-lab/test_lab.py, 0.000s)
+
+----------------------------------------------------
+1. ENCODING PIPELINE INTERVENTION (H.264 CRF = 35)
+----------------------------------------------------
+  Condition            | Accuracy | Notes
+  ---------------------+----------+-------------------------------------------
+  encode_then_reverse  |  91.67%  | Exploits H.264 I-frame -> P-frame drift
+  reverse_then_encode  |  50.00%  | Exact chance (shortcut eliminated)
+  lossless             |  51.67%  | Near chance (no compression artifacts)
+  opposite_encoding    |   8.33%  | Complete inversion (91.67% + 8.33% = 100%)
+
+----------------------------------------------------
+2. COMPRESSION SENSITIVITY (encode_then_reverse, trained at CRF = 35)
+----------------------------------------------------
+  H.264 CRF | Test Accuracy
+  ----------+--------------
+     18     |    56.67%
+     23     |    60.00%
+     28     |    65.00%
+     35     |    91.67%
+     40     |    91.67%
+
+----------------------------------------------------
+SAVED ARTIFACTS
+----------------------------------------------------
+  - arrow-of-time-lab/results/metrics.json
+  - arrow-of-time-lab/results/encoding_intervention.png
+  - arrow-of-time-lab/results/compression_sensitivity.png
+  - arrow-of-time-lab/results/results.txt

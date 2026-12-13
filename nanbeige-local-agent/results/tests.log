@@ -1,0 +1,11 @@
+test_calculation (test_tools.ToolsTest.test_calculation) ... ok
+test_document (test_tools.ToolsTest.test_document) ... ok
+test_extra (test_tools.ToolsTest.test_extra) ... ok
+test_sales (test_tools.ToolsTest.test_sales) ... ok
+test_unknown (test_tools.ToolsTest.test_unknown) ... ok
+test_zero (test_tools.ToolsTest.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
