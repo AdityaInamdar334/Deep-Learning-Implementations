@@ -1,0 +1,171 @@
+[
+  {
+    "policy": "static",
+    "mean_background": 17.287621868100636,
+    "contention_rate": 0.0,
+    "p99_overload": 0.0,
+    "unused": 37.151627592607184
+  },
+  {
+    "policy": "adaptive",
+    "period": 1,
+    "margin": 10,
+    "mean_background": 44.24797471090479,
+    "contention_rate": 0.061,
+    "p99_overload": 5.150014572150143,
+    "unused": 10.191274749803023
+  },
+  {
+    "policy": "adaptive",
+    "period": 1,
+    "margin": 20,
+    "mean_background": 34.43616104901509,
+    "contention_rate": 0.001,
+    "p99_overload": 0.0,
+    "unused": 20.003088411692715
+  },
+  {
+    "policy": "adaptive",
+    "period": 1,
+    "margin": 30,
+    "mean_background": 24.73640025536035,
+    "contention_rate": 0.0,
+    "p99_overload": 0.0,
+    "unused": 29.702849205347462
+  },
+  {
+    "policy": "adaptive",
+    "period": 5,
+    "margin": 10,
+    "mean_background": 44.429028794037805,
+    "contention_rate": 0.11,
+    "p99_overload": 9.269518836808203,
+    "unused": 10.010220666670007
+  },
+  {
+    "policy": "adaptive",
+    "period": 5,
+    "margin": 20,
+    "mean_background": 34.89144937151054,
+    "contention_rate": 0.009,
+    "p99_overload": 0.0,
+    "unused": 19.54780008919727
+  },
+  {
+    "policy": "adaptive",
+    "period": 5,
+    "margin": 30,
+    "mean_background": 25.23411368094333,
+    "contention_rate": 0.0,
+    "p99_overload": 0.0,
+    "unused": 29.205135779764483
+  },
+  {
+    "policy": "adaptive",
+    "period": 10,
+    "margin": 10,
+    "mean_background": 43.86284498697074,
+    "contention_rate": 0.157,
+    "p99_overload": 16.618193013273217,
+    "unused": 10.57640447373707
+  },
+  {
+    "policy": "adaptive",
+    "period": 10,
+    "margin": 20,
+    "mean_background": 34.73673966677906,
+    "contention_rate": 0.029,
+    "p99_overload": 6.618193013273218,
+    "unused": 19.70250979392875
+  },
+  {
+    "policy": "adaptive",
+    "period": 10,
+    "margin": 30,
+    "mean_background": 25.226732690579563,
+    "contention_rate": 0.006,
+    "p99_overload": 0.0,
+    "unused": 29.21251677012825
+  },
+  {
+    "policy": "adaptive",
+    "period": 25,
+    "margin": 10,
+    "mean_background": 41.855766799838534,
+    "contention_rate": 0.269,
+    "p99_overload": 31.12063752236286,
+    "unused": 12.583482660869272
+  },
+  {
+    "policy": "adaptive",
+    "period": 25,
+    "margin": 20,
+    "mean_background": 33.872271200769724,
+    "contention_rate": 0.107,
+    "p99_overload": 21.12063752236286,
+    "unused": 20.566978259938086
+  },
+  {
+    "policy": "adaptive",
+    "period": 25,
+    "margin": 30,
+    "mean_background": 25.057646541982518,
+    "contention_rate": 0.044,
+    "p99_overload": 11.120637522362857,
+    "unused": 29.381602918725292
+  },
+  {
+    "policy": "adaptive",
+    "period": 50,
+    "margin": 10,
+    "mean_background": 38.707516846818294,
+    "contention_rate": 0.342,
+    "p99_overload": 47.77414310198316,
+    "unused": 15.731732613889506
+  },
+  {
+    "policy": "adaptive",
+    "period": 50,
+    "margin": 20,
+    "mean_background": 32.02593273705761,
+    "contention_rate": 0.231,
+    "p99_overload": 37.77414310198316,
+    "unused": 22.413316723650205
+  },
+  {
+    "policy": "adaptive",
+    "period": 50,
+    "margin": 30,
+    "mean_background": 24.47067885172965,
+    "contention_rate": 0.15,
+    "p99_overload": 27.77414310198316,
+    "unused": 29.96857060897816
+  },
+  {
+    "policy": "adaptive",
+    "period": 100,
+    "margin": 10,
+    "mean_background": 38.581212660739425,
+    "contention_rate": 0.446,
+    "p99_overload": 44.11395645575024,
+    "unused": 15.858036799968383
+  },
+  {
+    "policy": "adaptive",
+    "period": 100,
+    "margin": 20,
+    "mean_background": 33.45533809184703,
+    "contention_rate": 0.334,
+    "p99_overload": 34.11395645575024,
+    "unused": 20.983911368860777
+  },
+  {
+    "policy": "adaptive",
+    "period": 100,
+    "margin": 30,
+    "mean_background": 27.326400309141462,
+    "contention_rate": 0.233,
+    "p99_overload": 24.113956455750237,
+    "unused": 27.112849151566348
+  }
+]
