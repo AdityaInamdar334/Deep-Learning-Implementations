@@ -11,7 +11,7 @@ Full plain-text CPU demo report: [`results/results.txt`](./results/results.txt)
 
 ---
 
-## Verified CPU Demo Results — Apple M5 Pro (No Model Download Required)
+## Verified Results — Apple M5 Pro (CPU + Metal MPS, No Model Download Required)
 
 | Experiment | Script | Verified Result |
 | :--- | :--- | :--- |
@@ -19,7 +19,10 @@ Full plain-text CPU demo report: [`results/results.txt`](./results/results.txt)
 | **Group ternary quantization** | [`ternary_quantization.py`](./ternary_quantization.py) | `(1024, 1024)` → `{-1, 0, +1}`, **MSE `0.002111`**, FP16 `2,097,152 B`, scales `16,384 B` |
 | **Base-3 packing (5 weights/byte)** | [`packing.py`](./packing.py) | FP16 `2,000,000 B` → Packed **`200,000 B`** (**10.0×** smaller, `1.60 bits/weight`), `Exact round-trip: True` |
 | **Orthogonal rotation** | [`rotation.py`](./rotation.py) | Spreads `8.0` outlier → `[4.0, 3.8, 4.1, 4.1]`, cutting MSE **-21.0%** (`0.010938 → 0.008646`) |
-| **STE ternary classifier** | [`train_classifier.py`](./train_classifier.py) | 100 epochs: loss `0.5891 → 0.1948`, **Test accuracy `93.65%`** (`0.936523`) |
+| **STE ternary classifier (M5 Pro CPU)** | [`train_classifier.py --device cpu`](./train_classifier.py) | 100 epochs in **`59.93 ms`**: loss `0.5891 → 0.1948`, **959 / 1,024 (`93.65%`)** |
+| **STE ternary classifier (M5 Pro MPS)** | [`train_classifier.py --device mps`](./train_classifier.py) | 100 epochs in **`1,737.49 ms`**: loss `0.5891 → 0.1924`, **955 / 1,024 (`93.26%`)** |
+
+> **CPU vs. MPS note:** On this tiny `16 → 64 → 2` MLP (`3,072` samples), Metal kernel-launch overhead across 100 STE/Adam steps makes MPS `~29×` slower than M5 Pro CPU (`1,737.49 ms` vs. `59.93 ms`), and discrete ternary rounding boundaries amplify tiny FP32 backend differences (`959/1024` vs. `955/1024`). Pass `--device cpu` or `--device cuda` on an NVIDIA laptop to complete the 4-way cross-platform comparison.
 
 ---
 

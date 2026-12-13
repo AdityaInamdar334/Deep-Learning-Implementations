@@ -1,47 +1,54 @@
-BONSAI TERNARY COMPANION LAB — CPU DEMO & TEST RESULTS
-======================================================
+BONSAI TERNARY COMPANION LAB — APPLE M5 PRO (CPU + MPS) RESULTS
+===============================================================
 Hardware: Apple M5 Pro, 64 GB unified memory, macOS arm64
-Stack:    Python 3.13.13, NumPy, PyTorch (CPU)
+Stack:    Python 3.13.13, NumPy, PyTorch 2.12.1 (CPU + Metal MPS)
 Tests:    3/3 passing (test_lab.py, 0.085s: test_gradient, test_packing, test_quantization)
 
-------------------------------------------------------
+---------------------------------------------------------------
 1. TERNARY QUANTIZATION (ternary_quantization.py)
-------------------------------------------------------
+---------------------------------------------------------------
   Matrix shape:           (1024, 1024)
   Unique ternary values:  [-1, 0, 1]
   Quantization MSE:       0.0021106335
   FP16 reference bytes:   2,097,152 bytes (2.00 MiB)
   Per-group scale bytes:     16,384 bytes (16.0 KiB)
 
-------------------------------------------------------
+---------------------------------------------------------------
 2. 5-WEIGHT-PER-BYTE PACKING (packing.py)
-------------------------------------------------------
+---------------------------------------------------------------
   FP16 reference:         2,000,000 bytes
   Packed ternary:           200,000 bytes (10.0x compression, 1.60 bits/weight)
   Exact round-trip:       True
 
-------------------------------------------------------
+---------------------------------------------------------------
 3. ORTHOGONAL ROTATION OUTLIER MITIGATION (rotation.py)
-------------------------------------------------------
+---------------------------------------------------------------
   Original row 0:         [8.0, 0.1, -0.2, 0.1]
   Rotated row 0:          [4.0000, 3.8000, 4.1000, 4.1000]
   Direct ternary MSE:     0.010937503
   Rotated ternary MSE:    0.008645834  (-21.0% error reduction)
 
-------------------------------------------------------
-4. STE TERNARY CLASSIFIER TRAINING (train_classifier.py)
-------------------------------------------------------
-  Epoch  20 | Loss: 0.589141
-  Epoch  40 | Loss: 0.428356
-  Epoch  60 | Loss: 0.291021
-  Epoch  80 | Loss: 0.231006
-  Epoch 100 | Loss: 0.194811
-  Final Test Accuracy:    93.65% (0.9365234375)
+---------------------------------------------------------------
+4. STE TERNARY CLASSIFIER — M5 PRO CPU vs. M5 PRO MPS (train_classifier.py)
+   Identical CPU-seeded dataset (3,072 train / 1,024 test) & initial weights (seed 42)
+---------------------------------------------------------------
+  Config      | Ep 20    | Ep 40    | Ep 60    | Ep 80    | Ep 100   | Train Time  | Correct   | Test Acc
+  ------------+----------+----------+----------+----------+----------+-------------+-----------+---------
+  M5 Pro CPU  | 0.589141 | 0.428356 | 0.291021 | 0.231006 | 0.194811 |    59.93 ms | 959/1024  |  93.65%
+  M5 Pro MPS  | 0.589141 | 0.428506 | 0.292712 | 0.229055 | 0.192403 | 1,737.49 ms | 955/1024  |  93.26%
 
-------------------------------------------------------
-NOTES
-------------------------------------------------------
-  - Live 27B PQ2_0 inference (benchmark.py) requires PrismML's custom
-    Bonsai-demo runtime and prism-ml/Ternary-Bonsai-2.5-27B-GGUF checkpoint
-    (not bundled in upstream llama.cpp).
-  - Saved report: bonsai-ternary-lab/results/results.txt
+  Cross-Device Takeaways:
+  - For a tiny 16->64->2 MLP (~1.2K params), Metal kernel-launch overhead
+    across 100 Adam/STE steps makes MPS ~29x slower than M5 Pro CPU
+    (1,737.49 ms vs 59.93 ms).
+  - Both start at identical epoch-20 loss (0.589141) and diverge slightly by
+    epoch 40 (0.428356 vs 0.428506) because discrete ternary rounding
+    boundaries amplify tiny FP32 backend differences (959/1024 vs 955/1024).
+
+---------------------------------------------------------------
+CROSS-PLATFORM MATRIX STATUS
+---------------------------------------------------------------
+  - M5 Pro CPU:     Completed (59.93 ms, 93.65%, 959/1024)
+  - M5 Pro MPS:     Completed (1,737.49 ms, 93.26%, 955/1024)
+  - RTX Laptop CPU: Pending   (run: python train_classifier.py --device cpu)
+  - RTX 3060 CUDA:  Pending   (run: python train_classifier.py --device cuda)
