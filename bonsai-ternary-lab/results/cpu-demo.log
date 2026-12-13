@@ -1,0 +1,24 @@
+Original shape: (1024, 1024)
+Unique ternary values: [-1  0  1]
+MSE: 0.002110633533447981
+FP16 reference bytes: 2097152
+Scale bytes: 16384
+FP16 reference: 2000000 bytes
+Packed ternary: 200000 bytes
+Exact round-trip: True
+Original weights:
+[[ 8.   0.1 -0.2  0.1]
+ [ 0.2  0.1 -0.1  0.3]]
+
+Rotated weights:
+[[ 4.0000005  3.8000002  4.1        4.1000004]
+ [ 0.25      -0.15       0.05       0.25     ]]
+
+Direct MSE: 0.010937503
+Rotated MSE: 0.008645834
+Epoch: 20 Loss: 0.5891412496566772
+Epoch: 40 Loss: 0.42850640416145325
+Epoch: 60 Loss: 0.29271313548088074
+Epoch: 80 Loss: 0.22829075157642365
+Epoch: 100 Loss: 0.19369763135910034
+Test accuracy: 0.9267578125

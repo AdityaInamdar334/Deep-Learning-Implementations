@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-125-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-126-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -141,6 +141,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Speculative Decoding Research Lab](./speculative-research-lab) | Exact rejection + positive residual sampling (`TV=0.012` vs `0.220` naive over 60k sequences), adaptive $K$ controller (`1.60x` vs `1.39x` best fixed $K$), tiny causal transformer parity (`52.9%` fewer target calls, CPU no-KV negative result), and vLLM harness. |
 | [Transformer Depth Pruning Research Lab](./depth-pruning-lab) | 3-seed 6-block causal transformer pruning (tail/head/cosine/ablation/random/greedy; `k=3` greedy `PPL=3.29` vs `6.21` head, `1.77x` CPU speedup), attention vs FFN bypass (`33.25` vs `3.79` PPL), recovery (`2.00` PPL), and HF sweep harness. |
 | [Arrow-of-Time Video Encoding Shortcut Lab](./arrow-of-time-lab) | H.264 compression-artifact shortcut audit (`120` train / `60` test synthetic videos, `CRF=35`): `encode_then_reverse` hits `91.67%` via I/P-frame drift, collapses to `50.00%` (`reverse_then_encode`) and `51.67%` (`lossless`), inverts to `8.33%` (`opposite_encoding`), and scales monotonically across `CRF 18–40` (`56.7% → 91.7%`). |
+| [Bonsai Ternary Companion Lab](./bonsai-ternary-lab) | Ternary (`{-1, 0, +1}`) quantization (`MSE=0.00211`), 5-weights/byte packing (`2.0 MB → 200 KB`, `10x` exact round-trip), orthogonal rotation outlier mitigation (`-21.0%` MSE), STE ternary classifier (`93.65%` test acc), 27B PQ2_0 benchmark harness, full article, and `3/3` tests. |
 
 ### Learning, memory, and forecasting
 
@@ -247,6 +248,7 @@ Deep-Learning-Implementations/
 ├── autoencoder-guided-lab/
 ├── benchmark_auditing_lab/
 ├── black_hole_bomb_lab/
+├── bonsai-ternary-lab/
 ├── botpsy_offline_agent_lab/
 ├── c_xor_neural_network_lab/
 ├── chronos-3-article-and-companion-lab/

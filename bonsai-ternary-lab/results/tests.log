@@ -1,0 +1,8 @@
+test_gradient (test_lab.Tests.test_gradient) ... ok
+test_packing (test_lab.Tests.test_packing) ... ok
+test_quantization (test_lab.Tests.test_quantization) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.044s
+
+OK
