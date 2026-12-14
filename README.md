@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-126-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-127-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -67,6 +67,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [GPU Bandwidth Contention Lab](./gpu-bandwidth-contention-lab) | Edro-inspired memory-bandwidth contention lab (`1,000`-step trace, seed `42`): causal adaptive control (`period=1, margin=20`) nearly doubles background work (`34.44` vs `17.29` static, `0.1%` contention, `0.00` p99 overload), plus PyTorch device benchmark, full article, 5 figures, and `4/4` tests. |
 | [Swift-Qwen4 Local Lab](./swift-qwen4-local-lab) | Zero-dependency OpenAI-compatible streaming benchmark comparing `Swift-Qwen4-35B-A3B` vs `Qwen4-35B-A3B` across 3 coding tasks (`merge_intervals`, `longest_unique`, `topological_sort`), reasoning-token & `--effort` tracking, isolated review exporter, interactive HTML prompts, and `3/3` tests. |
 | [Nanbeige Local Agent Companion Lab](./nanbeige-local-agent) | Live Apple M5 Pro (`llama-server`, Metal) benchmark of `Nanbeige4.3-3B-GGUF:Q6_K` across 5 tool-calling tasks × 3 repeats (`15/15` grounded tool runs, `3/15` strict-JSON passes at `9.64s` median vs `12/15` markdown-fenced JSON failures), full article, plots, `LoopedTransformer` demo, and `6/6` tests. |
+| [Mini Research-Agent Lab](./research_agent_lab) | Mini-Frontier-Lab-inspired controlled hyperparameter search over a 108-config discrete space for a 2-layer causal character transformer comparing `random`, `local`, `explore` (35% maximin), and Ollama LLM `agent` proposals with logged fallbacks, 3-seed test retraining, plotting, and `3/3` tests. |
 
 ### Model architectures and representation learning
 
@@ -338,6 +339,7 @@ Deep-Learning-Implementations/
 ├── representation-learning-from-scratch/
 ├── representation_learning_lab/
 ├── representation-learning-lab/
+├── research_agent_lab/
 ├── research-generalization-lab/
 ├── roast_room_decision_lab/
 ├── rsi_evaluation_lab/
