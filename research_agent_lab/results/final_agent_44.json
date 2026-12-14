@@ -1,0 +1,44 @@
+[
+  {
+    "config": {
+      "lr": 0.003,
+      "dropout": 0.1,
+      "weight_decay": 0.1,
+      "clip": 0.5
+    },
+    "val_loss": 2.3598814964294434,
+    "train_seconds": 1.7245332450038404,
+    "total_seconds": 1.7479680570031633,
+    "tokens": 307200,
+    "seed": 101,
+    "test_loss": 2.3670064926147463
+  },
+  {
+    "config": {
+      "lr": 0.003,
+      "dropout": 0.1,
+      "weight_decay": 0.1,
+      "clip": 0.5
+    },
+    "val_loss": 2.3690882325172424,
+    "train_seconds": 1.7175859069975559,
+    "total_seconds": 1.741524766999646,
+    "tokens": 307200,
+    "seed": 102,
+    "test_loss": 2.3632959961891173
+  },
+  {
+    "config": {
+      "lr": 0.003,
+      "dropout": 0.1,
+      "weight_decay": 0.1,
+      "clip": 0.5
+    },
+    "val_loss": 2.4042211532592774,
+    "train_seconds": 1.7297931489956682,
+    "total_seconds": 1.7531445739950868,
+    "tokens": 307200,
+    "seed": 103,
+    "test_loss": 2.3894410848617555
+  }
+]

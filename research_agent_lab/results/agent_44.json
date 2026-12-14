@@ -1,0 +1,206 @@
+[
+  {
+    "config": {
+      "lr": 0.0003,
+      "dropout": 0.2,
+      "weight_decay": 0.1,
+      "clip": 1.0
+    },
+    "val_loss": 2.726490867137909,
+    "train_seconds": 1.6216340379978647,
+    "total_seconds": 1.6450107199998456,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 1,
+    "hypothesis": "initial/random",
+    "fallback": false,
+    "proposal_seconds": 6.021000444889069e-06
+  },
+  {
+    "config": {
+      "lr": 0.001,
+      "dropout": 0.1,
+      "weight_decay": 0.0,
+      "clip": 2.0
+    },
+    "val_loss": 2.499284505844116,
+    "train_seconds": 1.6009552969990182,
+    "total_seconds": 1.6245873199950438,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 2,
+    "hypothesis": "The hypothesis is that setting the learning rate (lr) to 0.001, dropout rate to 0.1, weight decay to 0.0, and clip norm to 2.0 will minimize the validation loss for the fixed tiny character transformer.",
+    "fallback": false,
+    "proposal_seconds": 1.639760081001441
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.2,
+      "weight_decay": 0.1,
+      "clip": 2.0
+    },
+    "val_loss": 3.0749908924102782,
+    "train_seconds": 2.348219532999792,
+    "total_seconds": 2.3716117040021345,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 3,
+    "hypothesis": "The hypothesis is that setting the learning rate (lr) to 0.0001, dropout rate to 0.2, weight decay to 0.1, and clip norm to 2.0 will minimize the validation loss for the fixed tiny character transformer.",
+    "fallback": false,
+    "proposal_seconds": 1.6511255750010605
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.2,
+      "weight_decay": 0.1,
+      "clip": 1.0
+    },
+    "val_loss": 3.0749908924102782,
+    "train_seconds": 3.045708393001405,
+    "total_seconds": 3.0689653200024622,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 4,
+    "hypothesis": "The configuration with the lowest validation loss is lr=0.0001, dropout=0.2, weight_decay=0.1, and clip=1.0, resulting in a validation loss of 2.726490867137909.",
+    "fallback": false,
+    "proposal_seconds": 1.5993741450001835
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.2,
+      "weight_decay": 0.1,
+      "clip": 0.5
+    },
+    "val_loss": 3.0288954854011534,
+    "train_seconds": 2.9443434300046647,
+    "total_seconds": 2.9678176960005658,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 5,
+    "hypothesis": "The hypothesis is that setting the learning rate (lr) to 0.0001, dropout rate to 0.2, weight decay to 0.1, and clip norm to 0.5 will result in the minimized validation loss among the tested configurations.",
+    "fallback": false,
+    "proposal_seconds": 1.6768214170006104
+  },
+  {
+    "config": {
+      "lr": 0.001,
+      "dropout": 0.1,
+      "weight_decay": 0.1,
+      "clip": 2.0
+    },
+    "val_loss": 2.5025180101394655,
+    "train_seconds": 2.4774225229994045,
+    "total_seconds": 2.50103820500226,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 6,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 2.1763363639984163
+  },
+  {
+    "config": {
+      "lr": 0.001,
+      "dropout": 0.2,
+      "weight_decay": 0.01,
+      "clip": 0.5
+    },
+    "val_loss": 2.5139577865600584,
+    "train_seconds": 2.805380313999194,
+    "total_seconds": 2.8286760640039574,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 7,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.7863696710046497
+  },
+  {
+    "config": {
+      "lr": 0.003,
+      "dropout": 0.1,
+      "weight_decay": 0.1,
+      "clip": 0.5
+    },
+    "val_loss": 2.3398686408996583,
+    "train_seconds": 2.9692631540019647,
+    "total_seconds": 2.9932209590042476,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 8,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.6511094050001702
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.1,
+      "weight_decay": 0.01,
+      "clip": 2.0
+    },
+    "val_loss": 3.0606597542762755,
+    "train_seconds": 3.0651848829947994,
+    "total_seconds": 3.089792511993437,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 9,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.6283126119960798
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.2,
+      "weight_decay": 0.01,
+      "clip": 2.0
+    },
+    "val_loss": 3.0733277678489683,
+    "train_seconds": 2.9407296139979735,
+    "total_seconds": 2.9641213659997447,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 10,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.600971126004879
+  },
+  {
+    "config": {
+      "lr": 0.001,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "clip": 0.5
+    },
+    "val_loss": 2.477570450305939,
+    "train_seconds": 3.001255876995856,
+    "total_seconds": 3.024708062999707,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 11,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.6530045550025534
+  },
+  {
+    "config": {
+      "lr": 0.0003,
+      "dropout": 0.0,
+      "weight_decay": 0.1,
+      "clip": 0.5
+    },
+    "val_loss": 2.673743689060211,
+    "train_seconds": 2.9249559020026936,
+    "total_seconds": 2.948064661999524,
+    "tokens": 307200,
+    "seed": 44,
+    "trial": 12,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.7282285160035826
+  }
+]

@@ -1,0 +1,6 @@
+.venv/
+vendor/
+llama.cpp/
+runs/
+__pycache__/
+*.gguf

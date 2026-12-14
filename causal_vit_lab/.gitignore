@@ -1,0 +1,17 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Downloaded datasets, checkpoints & smoke outputs
+data/
+smoke/
+*.pt
+*.pth
+
+# OS files
+.DS_Store

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-127-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-130-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -67,7 +67,8 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [GPU Bandwidth Contention Lab](./gpu-bandwidth-contention-lab) | Edro-inspired memory-bandwidth contention lab (`1,000`-step trace, seed `42`): causal adaptive control (`period=1, margin=20`) nearly doubles background work (`34.44` vs `17.29` static, `0.1%` contention, `0.00` p99 overload), plus PyTorch device benchmark, full article, 5 figures, and `4/4` tests. |
 | [Swift-Qwen4 Local Lab](./swift-qwen4-local-lab) | Zero-dependency OpenAI-compatible streaming benchmark comparing `Swift-Qwen4-35B-A3B` vs `Qwen4-35B-A3B` across 3 coding tasks (`merge_intervals`, `longest_unique`, `topological_sort`), reasoning-token & `--effort` tracking, isolated review exporter, interactive HTML prompts, and `3/3` tests. |
 | [Nanbeige Local Agent Companion Lab](./nanbeige-local-agent) | Live Apple M5 Pro (`llama-server`, Metal) benchmark of `Nanbeige4.3-3B-GGUF:Q6_K` across 5 tool-calling tasks × 3 repeats (`15/15` grounded tool runs, `3/15` strict-JSON passes at `9.64s` median vs `12/15` markdown-fenced JSON failures), full article, plots, `LoopedTransformer` demo, and `6/6` tests. |
-| [Mini Research-Agent Lab](./research_agent_lab) | Mini-Frontier-Lab-inspired controlled hyperparameter search over a 108-config discrete space for a 2-layer causal character transformer comparing `random`, `local`, `explore` (35% maximin), and Ollama LLM `agent` proposals with logged fallbacks, 3-seed test retraining, plotting, and `3/3` tests. |
+| [Mini Research-Agent Lab](./research_agent_lab) | Mini-Frontier-Lab-inspired controlled hyperparameter search over a 108-config grid on RTX 3060 6 GB (3 paired seeds, `qwen2.5:3b` via Ollama): `local` (`2.3289`) and `explore` (`2.3326`) beat `random` (`2.3430`) and `agent` (`2.3549`, `72.7%` fallback rate), with full logs, plot, and `3/3` tests. |
+| [CPU vs GPU Document Parsing Lab](./ocr_benchmark_lab) | Cold-process single-PDF benchmark (`270/270` runs on 30 synthetic invoices × 3 repeats, Ryzen 7 5800H & RTX 3060 6 GB): `ocria-nano` CPU (`1.11–1.27 s`, `~350 MB` RSS) vs CPU-staged `PaddleOCR-VL v1.8` GPU (`28.02–28.22 s`, `3.82 GiB` VRAM, OOM & CUDA hang fixes); both reach `0.0000` clean CER and `360/360` exact table rows. |
 
 ### Model architectures and representation learning
 
@@ -142,7 +143,9 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Speculative Decoding Research Lab](./speculative-research-lab) | Exact rejection + positive residual sampling (`TV=0.012` vs `0.220` naive over 60k sequences), adaptive $K$ controller (`1.60x` vs `1.39x` best fixed $K$), tiny causal transformer parity (`52.9%` fewer target calls, CPU no-KV negative result), and vLLM harness. |
 | [Transformer Depth Pruning Research Lab](./depth-pruning-lab) | 3-seed 6-block causal transformer pruning (tail/head/cosine/ablation/random/greedy; `k=3` greedy `PPL=3.29` vs `6.21` head, `1.77x` CPU speedup), attention vs FFN bypass (`33.25` vs `3.79` PPL), recovery (`2.00` PPL), and HF sweep harness. |
 | [Arrow-of-Time Video Encoding Shortcut Lab](./arrow-of-time-lab) | H.264 compression-artifact shortcut audit (`120` train / `60` test synthetic videos, `CRF=35`): `encode_then_reverse` hits `91.67%` via I/P-frame drift, collapses to `50.00%` (`reverse_then_encode`) and `51.67%` (`lossless`), inverts to `8.33%` (`opposite_encoding`), and scales monotonically across `CRF 18–40` (`56.7% → 91.7%`). |
-| [Bonsai Ternary Companion Lab](./bonsai-ternary-lab) | Live Apple M5 Pro 64 GB 27B ternary benchmark (`Ternary-Bonsai-2.5-27B PTQ1_0-mtp`, `5.80 GiB`, Metal `c=2048`): MTP off `15.03 tok/s` (`7.25 GiB` RSS, `8/8` completed correct) vs MTP on `16.42 tok/s` (`+9.2%`, `86.8%` draft acc, `8.65 GiB` RSS, `9/9` completed correct), plus CPU/MPS STE classifier (`93.65%` / `93.26%`), `10x` base-3 packing, rotation (`-21%` MSE), and `3/3` tests. |
+| [Bonsai Ternary Companion Lab](./bonsai-ternary-lab) | Cross-platform 27B ternary benchmark (`Ternary-Bonsai-2.5-27B PTQ1_0-mtp`, `5.80 GiB`, `c=2048`): Apple M5 Pro 64 GB MTP off `15.03` → on `16.42 tok/s` (`+9.2%`, `86.8%` draft acc) vs NVIDIA RTX 3060 6 GB MTP off `17.69 tok/s` (`60/65` layers, `13m 55s`) → on `8.39 tok/s` (`52/66` layers, `-52.6%`), `38/38` completed correct across both platforms, plus CPU/MPS STE classifier, `10x` base-3 packing, rotation (`-21%` MSE), and `3/3` tests. |
+| [Causal Vision Transformer Companion Lab](./causal_vit_lab) | 3-seed CIFAR-10 ablation (`809k` params, RTX 3060 6 GB) comparing `bidirectional`, `causal`, and `causal_prefix` ViTs: `causal` beats `bidirectional` (`70.23%` vs `67.99%` full-image test acc, `+2.24 pp`), while `causal_prefix` boosts early-prefix accuracy by `+16.42 pp` at 16 patches (`41.68%`) and `+10.57 pp` at 32 patches (`57.13%`), with zero-leakage mask test & plot. |
+| [Qwen3.5 2B Thinking vs 4B Direct Lab](./qwen-lab) | Controlled `llama.cpp` CUDA reasoning harness comparing `Qwen3.5-2B` thinking vs `Qwen3.5-4B` direct under a shared `2,048`-token ceiling across GSM8K, MMLU, HumanEval (Docker-sandboxed), IFEval, and synthetic tasks, with RTX 3060 6 GB smoke findings (`2B-on` `134–149 tok/s` at `5.4–5.7 GiB` VRAM; `4B-on` OOM at `ctx=8192`). |
 
 ### Learning, memory, and forecasting
 
@@ -252,6 +255,7 @@ Deep-Learning-Implementations/
 ├── bonsai-ternary-lab/
 ├── botpsy_offline_agent_lab/
 ├── c_xor_neural_network_lab/
+├── causal_vit_lab/
 ├── chronos-3-article-and-companion-lab/
 ├── clocktower_belief_lab/
 ├── cnn-lab/
@@ -318,6 +322,7 @@ Deep-Learning-Implementations/
 ├── nod_agent_os_lab/
 ├── numerical_computation_lab/
 ├── o-means-lab/
+├── ocr_benchmark_lab/
 ├── offline-whisper-lab/
 ├── one-gpu-five-users-lab/
 ├── optimization-lab/
@@ -331,6 +336,7 @@ Deep-Learning-Implementations/
 ├── probability_information_lab/
 ├── pytorch_fpga_companion_lab/
 ├── quantization-quality-lab/
+├── qwen-lab/
 ├── qwen4-lab/
 ├── qwen4-omlx-pi-lab/
 ├── qwenputer_educational_lab/

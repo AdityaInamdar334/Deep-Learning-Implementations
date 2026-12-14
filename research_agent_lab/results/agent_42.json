@@ -1,0 +1,206 @@
+[
+  {
+    "config": {
+      "lr": 0.003,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "clip": 0.5
+    },
+    "val_loss": 2.3163626074790953,
+    "train_seconds": 1.5097775109970826,
+    "total_seconds": 1.5334543569988455,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 1,
+    "hypothesis": "initial/random",
+    "fallback": false,
+    "proposal_seconds": 5.5920027079992e-06
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.1,
+      "weight_decay": 0.01,
+      "clip": 2.0
+    },
+    "val_loss": 3.1057003021240233,
+    "train_seconds": 1.5867402459989535,
+    "total_seconds": 1.610220873997605,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 2,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.6543560790014453
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.0,
+      "weight_decay": 0.01,
+      "clip": 0.5
+    },
+    "val_loss": 3.026302897930145,
+    "train_seconds": 1.5157422939955723,
+    "total_seconds": 1.5389037019995158,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 3,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.6022695549982018
+  },
+  {
+    "config": {
+      "lr": 0.003,
+      "dropout": 0.0,
+      "weight_decay": 0.0,
+      "clip": 2.0
+    },
+    "val_loss": 2.324789893627167,
+    "train_seconds": 2.48129521899682,
+    "total_seconds": 2.5047015070013003,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 4,
+    "hypothesis": "The configuration with the lowest validation loss of 2.3163626074790953 was found with learning rate (lr) set to 0.003, dropout rate (dropout) set to 0.0, weight decay (weight_decay) set to 0.0, and clipping norm (clip) set to 0.5.",
+    "fallback": false,
+    "proposal_seconds": 1.8427489809982944
+  },
+  {
+    "config": {
+      "lr": 0.003,
+      "dropout": 0.1,
+      "weight_decay": 0.1,
+      "clip": 2.0
+    },
+    "val_loss": 2.3678562879562377,
+    "train_seconds": 2.9296658750026836,
+    "total_seconds": 2.953209811996203,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 5,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.7005062909956905
+  },
+  {
+    "config": {
+      "lr": 0.0003,
+      "dropout": 0.1,
+      "weight_decay": 0.0,
+      "clip": 1.0
+    },
+    "val_loss": 2.6896513223648073,
+    "train_seconds": 2.902134998999827,
+    "total_seconds": 2.925605006996193,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 6,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.728039081004681
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.2,
+      "weight_decay": 0.1,
+      "clip": 1.0
+    },
+    "val_loss": 3.1241615176200868,
+    "train_seconds": 2.7713517750016763,
+    "total_seconds": 2.795213789002446,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 7,
+    "hypothesis": "The chosen configuration with the untested parameters is lr=0.0001, dropout=0.2, weight_decay=0.1, and clip=1.0, which resulted in a validation loss of 3.026302897930145 in the provided history.",
+    "fallback": false,
+    "proposal_seconds": 1.7886967150043347
+  },
+  {
+    "config": {
+      "lr": 0.0003,
+      "dropout": 0.0,
+      "weight_decay": 0.1,
+      "clip": 1.0
+    },
+    "val_loss": 2.6813112258911134,
+    "train_seconds": 2.705302943002607,
+    "total_seconds": 2.728902895003557,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 8,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.8158397619990865
+  },
+  {
+    "config": {
+      "lr": 0.0003,
+      "dropout": 0.0,
+      "weight_decay": 0.01,
+      "clip": 1.0
+    },
+    "val_loss": 2.6788867115974426,
+    "train_seconds": 2.702274845003558,
+    "total_seconds": 2.7259126380013186,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 9,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.9034554069949081
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.2,
+      "weight_decay": 0.0,
+      "clip": 1.0
+    },
+    "val_loss": 3.121973967552185,
+    "train_seconds": 3.013761667003564,
+    "total_seconds": 3.0374551650020294,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 10,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.7623538500047289
+  },
+  {
+    "config": {
+      "lr": 0.003,
+      "dropout": 0.2,
+      "weight_decay": 0.01,
+      "clip": 2.0
+    },
+    "val_loss": 2.395711028575897,
+    "train_seconds": 3.0786480940005276,
+    "total_seconds": 3.1022827319975477,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 11,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.6241075369980535
+  },
+  {
+    "config": {
+      "lr": 0.0001,
+      "dropout": 0.1,
+      "weight_decay": 0.1,
+      "clip": 0.5
+    },
+    "val_loss": 3.042448711395264,
+    "train_seconds": 2.7596205079971696,
+    "total_seconds": 2.7833115559988073,
+    "tokens": 307200,
+    "seed": 42,
+    "trial": 12,
+    "hypothesis": "Fallback: invalid or repeated configuration",
+    "fallback": true,
+    "proposal_seconds": 1.7688476859984803
+  }
+]

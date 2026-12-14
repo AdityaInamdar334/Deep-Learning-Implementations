@@ -1,0 +1,51 @@
+{
+  "args": {
+    "device": "cuda",
+    "steps": 300,
+    "trials": 12,
+    "batch": 16,
+    "block": 64,
+    "eval_batches": 20,
+    "seed": 44,
+    "model": "qwen2.5:3b",
+    "url": "http://localhost:11434",
+    "strategies": [
+      "random",
+      "local",
+      "explore",
+      "agent"
+    ],
+    "out": "results",
+    "data": "input.txt",
+    "final_seeds": [
+      101,
+      102,
+      103
+    ]
+  },
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "space": {
+    "lr": [
+      0.0001,
+      0.0003,
+      0.001,
+      0.003
+    ],
+    "dropout": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "weight_decay": [
+      0.0,
+      0.01,
+      0.1
+    ],
+    "clip": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  }
+}

@@ -1,0 +1,1555 @@
+========================================================================================
+TERNARY BONSAI 2.5 27B (PTQ1_0-mtp) — LIVE RTX 3060 6 GB BENCHMARK RESULTS
+========================================================================================
+Date:        2026-12-13
+GPU:         NVIDIA GeForce RTX 3060 Laptop GPU (6,144 MiB VRAM, 55 W cap)
+CPU / RAM:   AMD Ryzen 7 5800H (8C/16T) | 30 GiB RAM
+Driver/CUDA: NVIDIA 595.112.07 | CUDA 13.2
+Runtime:     PrismML llama.cpp prism-b12368-cefef7c (Linux CUDA 12.8)
+Checkpoint:  models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf (6.23 GB / 5.80 GiB)
+Settings:    context=2048, budget=2048, repeats=3, -np 1 -fa on --fit on --fit-target 256
+
+----------------------------------------------------------------------------------------
+1. SIDE-BY-SIDE SUMMARY (rtx_off vs rtx_on)
+----------------------------------------------------------------------------------------
+Metric                             | rtx_off (Spec OFF)       | rtx_on (MTP Spec ON)    
+----------------------------------------------------------------------------------------
+GPU Layers Offloaded               | 60 / 65 layers           | 52 / 66 layers          
+Peak VRAM Used                     | 5,574 / 6,144 MiB        | 5,600 / 6,144 MiB       
+GPU Temp / Power                   | ~58 C / ~38.5 W          | ~60 C / ~39.2 W         
+Total 12-Run Wall Time             |  834.56 s (13m 55s)      | 1516.00 s (25m 16s)
+Median Latency (successful)        |   58.27 s                |   94.74 s (1.63x slower)
+Mean Latency (all 12 runs)         |   69.55 s                |  126.33 s (1.82x slower)
+Median TTFT (first_output)         |   1.352 s                |   1.940 s
+Median Time to Final Answer        |    8.49 s                |   16.49 s
+E2E Speed (med / max tok/s)        | 17.69 / 18.88 tok/s      |  8.39 / 10.12 tok/s
+Strict Task Success (stop+ok)      | 10/12 ( 83.3%)           | 11/12 ( 91.7%)
+Accuracy When Completed (stop)     | 10/10 (100.0%)           | 11/11 (100.0%)
+Budget Truncations (length)        |  2/12                    |  1/12
+MTP Draft Acceptance               | N/A (disabled)           | 49.8% (2.49 tok/step)   
+
+----------------------------------------------------------------------------------------
+2. ALL 12 RUNS — rtx_off (Speculative OFF, 60/65 GPU Layers)
+----------------------------------------------------------------------------------------
+ # | Task         | Rep | Finish | OK    |  Elapsed |   TTFT |  1stAns | Tokens | E2E t/s | ThinkCh
+----------------------------------------------------------------------------------------
+ 1 | algorithm    |   1 | stop   | TRUE  |   74.31s |  1.53s |  10.90s |    643 |    8.65 |     438
+ 2 | debugging    |   1 | stop   | TRUE  |   99.79s |  1.82s |  64.14s |   1021 |   10.23 |    2397
+ 3 | quantization |   1 | length | FALSE |  190.22s |  1.80s | 176.98s |   1982 |   10.42 |    5619
+ 4 | reasoning    |   1 | stop   | TRUE  |   11.69s |  1.14s |   5.46s |    120 |   10.26 |     123
+ 5 | algorithm    |   2 | stop   | TRUE  |   49.26s |  1.59s |   6.07s |    699 |   14.19 |     253
+ 6 | debugging    |   2 | stop   | TRUE  |  100.93s |  1.34s |  74.21s |   1887 |   18.70 |    4974
+ 7 | quantization |   2 | stop   | TRUE  |   83.21s |  1.36s |  40.96s |   1538 |   18.48 |    2196
+ 8 | reasoning    |   2 | stop   | TRUE  |    8.10s |  0.67s |   4.62s |    144 |   17.77 |     180
+ 9 | algorithm    |   3 | stop   | TRUE  |   36.85s |  1.14s |   3.95s |    688 |   18.67 |     262
+10 | debugging    |   3 | stop   | TRUE  |   67.27s |  1.42s |  54.09s |   1245 |   18.51 |    3840
+11 | quantization |   3 | length | FALSE |  104.97s |  1.27s |    N/A  |   1982 |   18.88 |    6339
+12 | reasoning    |   3 | stop   | TRUE  |    7.95s |  0.70s |   4.46s |    140 |   17.62 |     161
+
+----------------------------------------------------------------------------------------
+3. ALL 12 RUNS — rtx_on (MTP Speculative ON, 52/66 GPU Layers)
+----------------------------------------------------------------------------------------
+ # | Task         | Rep | Finish | OK    |  Elapsed |   TTFT |  1stAns | Tokens | E2E t/s | ThinkCh
+----------------------------------------------------------------------------------------
+ 1 | algorithm    |   1 | stop   | TRUE  |   94.74s |  1.54s |  14.08s |    857 |    9.05 |     411
+ 2 | debugging    |   1 | length | FALSE |  282.91s |  2.34s |    N/A  |   1976 |    6.98 |    6884
+ 3 | quantization |   1 | stop   | TRUE  |  143.78s |  2.10s | 107.43s |   1088 |    7.57 |    2261
+ 4 | reasoning    |   1 | stop   | TRUE  |   17.56s |  1.23s |  11.15s |    161 |    9.17 |     218
+ 5 | algorithm    |   2 | stop   | TRUE  |   64.58s |  1.81s |  11.47s |    612 |    9.48 |     339
+ 6 | debugging    |   2 | stop   | TRUE  |  137.49s |  2.21s | 110.69s |    950 |    6.91 |    2857
+ 7 | quantization |   2 | stop   | TRUE  |  191.79s |  2.07s | 128.31s |   1489 |    7.76 |    2695
+ 8 | reasoning    |   2 | stop   | TRUE  |   13.34s |  0.80s |   7.57s |    135 |   10.12 |     167
+ 9 | algorithm    |   3 | stop   | TRUE  |   71.36s |  1.81s |  16.49s |    653 |    9.15 |     439
+10 | debugging    |   3 | stop   | TRUE  |  297.66s |  2.21s | 264.72s |   1973 |    6.63 |    6405
+11 | quantization |   3 | stop   | TRUE  |  183.70s |  2.10s | 144.96s |   1419 |    7.72 |    3286
+12 | reasoning    |   3 | stop   | TRUE  |   17.09s |  0.80s |  12.92s |    154 |    9.01 |     286
+
+----------------------------------------------------------------------------------------
+4. GENERATED ANSWERS (REPRESENTATIVE & FULL LOGS)
+----------------------------------------------------------------------------------------
+
+========================================================================================
+ANSWERS: rtx_off
+========================================================================================
+
+[rtx_off | Run 1/12 | task=algorithm | repeat=1 | finish=stop | correct=True | 74.31s | 643 tok]
+----------------------------------------------------------------------------------------
+Here’s a standard recursive merge sort implementation in Python:
+
+```python
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    return merge(left, right)
+
+
+def merge(left, right):
+    result = []
+    i = j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    # Append any remaining elements
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
+```
+
+Example usage:
+
+```python
+arr = [38, 27, 43, 3, 9, 82, 10]
+print(merge_sort(arr))
+```
+
+Output:
+
+```python
+[3, 9, 10, 27, 38, 43, 82]
+```
+
+## How it works
+
+Merge sort uses a divide-and-conquer strategy:
+
+1. **Divide** the list into two halves.
+2. **Conquer** by recursively sorting each half.
+3. **Merge** the two sorted halves into one sorted list.
+
+The base case is a list of length `0` or `1`, which is already sorted.
+
+## Complexity
+
+### Time complexity
+
+Merge sort has a time complexity of:
+
+```text
+O(n log n)
+```
+
+in the best, average, and worst cases.
+
+Reason:
+
+- The list is divided in half at each level.
+- There are about `log n` levels of recursion.
+- At each level, all `n` elements are processed during merging.
+
+So the total work is:
+
+```text
+n * log n
+```
+
+### Space complexity
+
+The space complexity is:
+
+```text
+O(n)
+```
+
+This is because merging requires temporary storage for the merged list.
+
+The recursion also uses stack space of about:
+
+```text
+O(log n)
+```
+
+But the dominant extra space is the temporary merge array, so the total auxiliary space is `O(n)`.
+
+### Stability
+
+Merge sort is stable because when two elements are equal, the left element is placed first:
+
+```python
+if left[i] <= right[j]:
+```
+
+This preserves the original relative order of equal elements.
+
+[rtx_off | Run 2/12 | task=debugging | repeat=1 | finish=stop | correct=True | 99.79s | 1021 tok]
+----------------------------------------------------------------------------------------
+In a binary search, the loop only terminates if the search interval `[left, right]` gets smaller every iteration.
+
+Usually we do:
+
+```python
+mid = (left + right) // 2
+
+if arr[mid] > target:
+    right = mid - 1
+else:
+    left = mid + 1
+```
+
+If instead you write:
+
+```python
+left = mid
+```
+
+the interval may not shrink.
+
+Because of integer division, `mid` can equal `left`. For example:
+
+```python
+left = 1
+right = 2
+mid = (1 + 2) // 2  # mid = 1
+```
+
+If the target is not found at `mid`, and you set:
+
+```python
+left = mid
+```
+
+then:
+
+```python
+left = 1
+right = 2
+```
+
+exactly as before. The loop keeps checking the same interval forever.
+
+A simple example:
+
+```python
+arr = [5]
+target = 7
+
+left = 0
+right = 0
+
+while left <= right:
+    mid = (left + right) // 2  # mid = 0
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] > target:
+        right = mid - 1
+    else:
+        left = mid  # left stays 0 forever
+```
+
+Here `mid` is always `0`, so `left = mid` leaves `left` unchanged.
+
+The fix is to move past the checked index:
+
+```python
+left = mid + 1
+```
+
+and, symmetrically,
+
+```python
+right = mid - 1
+```
+
+This guarantees the interval shrinks and prevents the infinite loop.
+
+[rtx_off | Run 3/12 | task=quantization | repeat=1 | finish=length | correct=False | 190.22s | 1982 tok]
+----------------------------------------------------------------------------------------
+A “ternary value” is a digit with three possible states, often called a **trit**, e.g. `0`, `1`, `2`.
+
+Five independent ternary values can have:
+
+\[
+3^5 = 243
+\]
+
+possible combinations.
+
+One byte has:
+
+\[
+2^8 = 256
+\]
+
+possible binary patterns.
+
+Since \(243 < 256\), five ternary values can be encoded into a single byte by mapping each of the 243 possible combinations to a unique 8-bit binary number, leaving 13 unused byte values.
+
+A natural method is to
+
+[rtx_off | Run 4/12 | task=reasoning | repeat=1 | finish=stop | correct=True | 11.69s | 120 tok]
+----------------------------------------------------------------------------------------
+The final price is **$120**.
+
+Calculation:
+- Increase by 25%: \(120 \times 1.25 = 150\)
+- Decrease by 20%: \(150 \times 0.80 = 120\)
+
+[rtx_off | Run 5/12 | task=algorithm | repeat=2 | finish=stop | correct=True | 49.26s | 699 tok]
+----------------------------------------------------------------------------------------
+Here is a clean recursive implementation of merge sort in Python:
+
+```python
+def merge_sort(arr):
+    """Sort a list using merge sort.
+
+    Args:
+        arr: A list of comparable elements.
+
+    Returns:
+        A new sorted list.
+    """
+    # Base case: a list of length 0 or 1 is already sorted
+    if len(arr) <= 1:
+        return arr
+
+    # Divide the list into two halves
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    # Merge the two sorted halves
+    return merge(left, right)
+
+
+def merge(left, right):
+    """Merge two sorted lists into one sorted list."""
+    result = []
+    i = 0
+    j = 0
+
+    # Compare the front elements of both lists
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    # Append any remaining elements
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
+
+
+if __name__ == "__main__":
+    data = [38, 27, 43, 3, 9, 82, 10]
+    print(merge_sort(data))
+```
+
+Example output:
+
+```python
+[3, 9, 10, 27, 38, 43, 82]
+```
+
+## How It Works
+
+Merge sort uses a divide-and-conquer strategy:
+
+1. **Divide**: Split the list into two halves.
+2. **Conquer**: Recursively sort each half.
+3. **Merge**: Combine the two sorted halves into one sorted list.
+
+The base case is a list with zero or one element, which is already sorted.
+
+## Complexity
+
+### Time Complexity
+
+The time complexity is:
+
+```text
+O(n log n)
+```
+
+where `n` is the number of elements in the list.
+
+Why?
+
+- Each recursive step splits the list in half, giving `log n` levels of recursion.
+- At each level, merging takes linear time, `O(n)`.
+- Therefore, total time is:
+
+```text
+O(n) × O(log n) = O(n log n)
+```
+
+This holds for the best, average, and worst cases.
+
+### Space Complexity
+
+The space complexity is:
+
+```text
+O(n)
+```
+
+This is because merge sort needs temporary storage for merging and slicing.
+
+In this implementation, slicing creates new lists, so additional memory is used.
+
+### Stability
+
+Merge sort is stable, meaning equal elements preserve their original relative order. This is why the comparison uses:
+
+```python
+left[i] <= right[j]
+```
+
+rather than just `<`.
+
+[rtx_off | Run 6/12 | task=debugging | repeat=2 | finish=stop | correct=True | 100.93s | 1887 tok]
+----------------------------------------------------------------------------------------
+In binary search, after comparing with `mid`, you usually need to exclude `mid` from the search range.
+
+For example, in a standard search:
+
+```python
+while left <= right:
+    mid = left + (right - left) // 2
+
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] < target:
+        left = mid + 1
+    else:
+        right = mid - 1
+```
+
+If you write:
+
+```python
+left = mid
+```
+
+instead of:
+
+```python
+left = mid + 1
+```
+
+you are not excluding `mid`. You are keeping the same range.
+
+The problem happens when `mid == left`.
+
+Because of integer division, when the range is very small, `mid` can equal `left`:
+
+```python
+left = 0
+right = 0
+mid = (0 + 0) // 2 = 0
+```
+
+or:
+
+```python
+left = 0
+right = 1
+mid = (0 + 1) // 2 = 0
+```
+
+So if the code executes:
+
+```python
+left = mid
+```
+
+then `left` stays the same, and the loop can repeat forever.
+
+Example:
+
+```python
+arr = [1, 3]
+target = 2
+
+left = 0
+right = 1
+
+while left <= right:
+    mid = (left + right) // 2  # mid = 0
+
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] < target:
+        left = mid             # left = 0 again
+    else:
+        right = mid - 1
+```
+
+Execution:
+
+```text
+left = 0, right = 1, mid = 0
+arr[0] = 1 < 2
+left = mid = 0
+
+left = 0, right = 1, mid = 0
+arr[0] = 1 < 2
+left = mid = 0
+```
+
+The state never changes, so the loop never ends.
+
+The fix is to move the left boundary past the checked element:
+
+```python
+left = mid + 1
+```
+
+That guarantees the search interval shrinks and the loop eventually terminates.
+
+[rtx_off | Run 7/12 | task=quantization | repeat=2 | finish=stop | correct=True | 83.21s | 1538 tok]
+----------------------------------------------------------------------------------------
+Five ternary values (often called **trits**) can fit in one byte because the total number of possible combinations is small enough for an 8-bit byte.
+
+Each ternary value has 3 possibilities:
+
+```text
+0, 1, 2
+```
+
+So five ternary values have:
+
+```text
+3^5 = 243
+```
+
+possible combinations.
+
+One byte can store:
+
+```text
+2^8 = 256
+```
+
+different values.
+
+Since `243 < 256`, all five ternary values can be encoded into a single byte.
+
+---
+
+## Encoding method: base-3 to byte
+
+Treat the five ternary values as digits of a base-3 number.
+
+Suppose the five ternary values are:
+
+```text
+t1 t2 t3 t4 t5
+```
+
+Each is `0`, `1`, or `2`.
+
+Encode them as:
+
+```text
+value = t1*3^4 + t2*3^3 + t3*3^2 + t4*3^1 + t5*3^0
+```
+
+or:
+
+```text
+value = t1*81 + t2*27 + t3*9 + t4*3 + t5
+```
+
+This produces a number from `0` to `242`, which fits in one byte.
+
+---
+
+## Example
+
+Let the five ternary values be:
+
+```text
+0 1 2 0 1
+```
+
+Encode:
+
+```text
+value = 0*81 + 1*27 + 2*9 + 0*3 + 1
+      = 0 + 27 + 18 + 0 + 1
+      = 46
+```
+
+`46` in binary is:
+
+```text
+00101110
+```
+
+So the five ternary values `0 1 2 0 1` can be stored in one byte as:
+
+```text
+00101110
+```
+
+---
+
+## Decoding method
+
+To recover the five ternary values from the byte, repeatedly divide by 3.
+
+Given `value`, decode like this:
+
+```text
+t5 = value mod 3
+value = value / 3
+
+t4 = value mod 3
+value = value / 3
+
+t3 = value mod 3
+value = value / 3
+
+t2 = value mod 3
+value = value / 3
+
+t1 = value mod 3
+```
+
+For example, decode `46`:
+
+```text
+46 mod 3 = 1    -> t5 = 1
+46 / 3 = 15
+
+15 mod 3 = 0    -> t4 = 0
+15 / 3 = 5
+
+5 mod 3 = 2     -> t3 = 2
+5 / 3 = 1
+
+1 mod 3 = 1     -> t2 = 1
+1 / 3 = 0
+
+0 mod 3 = 0     -> t1 = 0
+```
+
+So the decoded values are:
+
+```text
+0 1 2 0 1
+```
+
+---
+
+## In summary
+
+Five ternary values can be stored in one byte by interpreting them as a base-3 number.
+
+```text
+5 ternary digits -> one number from 0 to 242 -> one byte
+```
+
+There are only 243 possible combinations, and a byte can store 256 values, so this representation is possible. The remaining 13 byte values are unused.
+
+[rtx_off | Run 8/12 | task=reasoning | repeat=2 | finish=stop | correct=True | 8.10s | 144 tok]
+----------------------------------------------------------------------------------------
+The final price is **$120**.
+
+Calculation:
+- Increase by 25%: \(120 \times 1.25 = 150\)
+- Decrease by 20%: \(150 \times 0.80 = 120\)
+
+[rtx_off | Run 9/12 | task=algorithm | repeat=3 | finish=stop | correct=True | 36.85s | 688 tok]
+----------------------------------------------------------------------------------------
+Here’s a clean Python implementation of merge sort:
+
+```python
+def merge_sort(arr):
+    """
+    Sorts a list using the merge sort algorithm.
+
+    Time complexity:  O(n log n)
+    Space complexity: O(n)
+    """
+    # Base case: a list with 0 or 1 element is already sorted
+    if len(arr) <= 1:
+        return arr
+
+    # Split the list into two halves
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    return merge(left, right)
+
+
+def merge(left, right):
+    """
+    Merges two sorted lists into one sorted list.
+    """
+    result = []
+    i = 0  # index for left
+    j = 0  # index for right
+
+    # Compare elements from both lists and append the smaller one
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    # Append any remaining elements
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
+
+
+# Example usage
+if __name__ == "__main__":
+    data = [38, 27, 43, 3, 9, 82, 10]
+    sorted_data = merge_sort(data)
+    print(sorted_data)
+```
+
+Output:
+
+```python
+[3, 9, 10, 27, 38, 43, 82]
+```
+
+## How it works
+
+Merge sort uses a divide-and-conquer strategy:
+
+1. Split the list in half.
+2. Recursively sort each half.
+3. Merge the two sorted halves into one sorted list.
+
+The base case is when the list has one or zero elements, because it is already sorted.
+
+## Complexity
+
+Let `n` be the number of elements.
+
+### Time complexity
+
+- Splitting the list into halves takes constant work.
+- At each level of recursion, we process all `n` elements once while merging.
+- The list is split into halves repeatedly, creating `log n` levels.
+
+So the total time complexity is:
+
+```python
+O(n log n)
+```
+
+This holds for the best, average, and worst cases.
+
+### Space complexity
+
+- Merge sort creates new lists while merging.
+- At any point, extra space is needed proportional to the number of elements being merged.
+
+So the space complexity is:
+
+```python
+O(n)
+```
+
+### Stability
+
+Merge sort is a stable sorting algorithm. That means equal elements preserve their original relative order. This is because during merging, the `<=` comparison keeps earlier elements in place when values are equal.
+
+[rtx_off | Run 10/12 | task=debugging | repeat=3 | finish=stop | correct=True | 67.27s | 1245 tok]
+----------------------------------------------------------------------------------------
+In binary search, the loop keeps a search interval like:
+
+```text
+[left, right]
+```
+
+and computes:
+
+```text
+mid = (left + right) // 2
+```
+
+The interval must shrink on every iteration. If you update:
+
+```text
+left = mid
+```
+
+instead of:
+
+```text
+left = mid + 1
+```
+
+then when `left` and `right` are adjacent, the interval may not shrink at all.
+
+Example:
+
+```text
+left = 0
+right = 1
+mid = (0 + 1) // 2 = 0
+```
+
+If the target is greater than `arr[mid]`, you might do:
+
+```text
+left = mid
+```
+
+So:
+
+```text
+left = 0
+right = 1
+```
+
+again. The next iteration computes the same `mid = 0` again, checks the same condition, and sets `left = 0` again. The loop never terminates.
+
+The fix is usually:
+
+```text
+left = mid + 1
+```
+
+because that guarantees the left boundary moves forward when the answer is to the right of `mid`.
+
+[rtx_off | Run 11/12 | task=quantization | repeat=3 | finish=length | correct=False | 104.97s | 1982 tok]
+----------------------------------------------------------------------------------------
+<EMPTY ANSWER — exhausted 2048-token budget inside reasoning trace>
+
+[rtx_off | Run 12/12 | task=reasoning | repeat=3 | finish=stop | correct=True | 7.95s | 140 tok]
+----------------------------------------------------------------------------------------
+The final price is **$120**.
+
+Calculation:
+- Increase by 25%: \(120 \times 1.25 = 150\)
+- Decrease by 20%: \(150 \times 0.80 = 120\)
+
+========================================================================================
+ANSWERS: rtx_on
+========================================================================================
+
+[rtx_on | Run 1/12 | task=algorithm | repeat=1 | finish=stop | correct=True | 94.74s | 857 tok]
+----------------------------------------------------------------------------------------
+Here is a recursive implementation of merge sort in Python:
+
+```python
+def merge_sort(arr):
+    """
+    Sorts a list using the merge sort algorithm.
+    Returns a new sorted list.
+    """
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    return merge(left, right)
+
+
+def merge(left, right):
+    """
+    Merges two sorted lists into one sorted list.
+    """
+    result = []
+    i = 0
+    j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    # Append any remaining elements
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
+
+
+# Example usage
+numbers = [38, 27, 43, 3, 9, 82, 10]
+sorted_numbers = merge_sort(numbers)
+print(sorted_numbers)
+```
+
+Output:
+
+```text
+[3, 9, 10, 27, 38, 43, 82]
+```
+
+## How It Works
+
+Merge sort uses the **divide and conquer** strategy:
+
+1. **Divide** the list into two halves.
+2. **Conquer** by recursively sorting each half.
+3. **Combine** the two sorted halves by merging them into one sorted list.
+
+The base case is a list of length `0` or `1`, which is already sorted.
+
+## Complexity Analysis
+
+Let `n` be the number of elements in the list.
+
+### Time Complexity
+
+```text
+O(n log n)
+```
+
+This is true for the **best**, **average**, and **worst** cases.
+
+Why?
+
+- At each level of recursion, the list is split into two halves.
+- The depth of the recursion tree is `log n`.
+- At each level, the merge step processes all `n` elements exactly once.
+- So total work is:
+
+```text
+n × log n
+```
+
+Therefore:
+
+```text
+Time complexity = O(n log n)
+```
+
+### Space Complexity
+
+```text
+O(n)
+```
+
+Merge sort needs extra space to store the merged arrays.
+
+At each level of recursion, the merged results use space proportional to the input size. Since the maximum number of elements stored at any time is proportional to `n`, the extra space is:
+
+```text
+O(n)
+```
+
+This means merge sort is not in-place.
+
+### Stability
+
+Merge sort is **stable**.
+
+That means if two elements have the same value, their original relative order is preserved. This happens because the merge step uses:
+
+```python
+if left[i] <= right[j]:
+```
+
+rather than:
+
+```python
+if left[i] < right[j]:
+```
+
+## Summary
+
+| Property | Complexity |
+|---|---|
+| Best-case time | `O(n log n)` |
+| Average-case time | `O(n log n)` |
+| Worst-case time | `O(n log n)` |
+| Space complexity | `O(n)` |
+| Stable? | Yes |
+| In-place? | No |
+
+Merge sort is a reliable sorting algorithm because its performance does not degrade in the worst case.
+
+[rtx_on | Run 2/12 | task=debugging | repeat=1 | finish=length | correct=False | 282.91s | 1976 tok]
+----------------------------------------------------------------------------------------
+<EMPTY ANSWER — exhausted 2048-token budget inside reasoning trace>
+
+[rtx_on | Run 3/12 | task=quantization | repeat=1 | finish=stop | correct=True | 143.78s | 1088 tok]
+----------------------------------------------------------------------------------------
+Five ternary values, each taking one of three values — `0`, `1`, or `2` — have only
+
+\[
+3^5 = 243
+\]
+
+possible combinations.
+
+A byte has
+
+\[
+2^8 = 256
+\]
+
+possible values.
+
+Since \(243 < 256\), every possible combination of five ternary values can be assigned a unique 8-bit code.
+
+A simple way to do this is base-3 encoding. Suppose the five ternary values are:
+
+\[
+t_4, t_3, t_2, t_1, t_0
+\]
+
+where each \(t_i \in \{0,1,2\}\). Encode them as:
+
+\[
+N = t_4 \cdot 3^4 + t_3 \cdot 3^3 + t_2 \cdot 3^2 + t_1 \cdot 3 + t_0
+\]
+
+The largest possible value is:
+
+\[
+2 \cdot 81 + 2 \cdot 27 + 2 \cdot 9 + 2 \cdot 3 + 2 = 242
+\]
+
+so \(N\) fits in 8 bits.
+
+Example:
+
+\[
+[1, 0, 2, 1, 1]
+\]
+
+encodes to:
+
+\[
+1 \cdot 81 + 0 \cdot 27 + 2 \cdot 9 + 1 \cdot 3 + 1 = 103
+\]
+
+The byte value `103` represents those five ternary values. To decode, repeatedly divide by 3 and take the remainder.
+
+[rtx_on | Run 4/12 | task=reasoning | repeat=1 | finish=stop | correct=True | 17.56s | 161 tok]
+----------------------------------------------------------------------------------------
+The price first increases by 25%:
+
+\[
+120 \times 1.25 = 150
+\]
+
+Then it decreases by 20%:
+
+\[
+150 \times 0.80 = 120
+\]
+
+So, the final price is **$120**.
+
+[rtx_on | Run 5/12 | task=algorithm | repeat=2 | finish=stop | correct=True | 64.58s | 612 tok]
+----------------------------------------------------------------------------------------
+Here is a standard recursive merge sort implementation in Python:
+
+```python
+def merge_sort(arr):
+    # Base case: arrays of length 0 or 1 are already sorted
+    if len(arr) <= 1:
+        return arr
+
+    # Split the array into two halves
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    # Merge the two sorted halves
+    return merge(left, right)
+
+
+def merge(left, right):
+    merged = []
+    i = 0
+    j = 0
+
+    # Compare elements from both halves and append the smaller one
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+
+    # Append any remaining elements
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+
+    return merged
+```
+
+Example usage:
+
+```python
+numbers = [38, 27, 43, 3, 9, 82, 10]
+sorted_numbers = merge_sort(numbers)
+print(sorted_numbers)
+```
+
+Output:
+
+```python
+[3, 9, 10, 27, 38, 43, 82]
+```
+
+## Complexity
+
+Merge sort has the following complexity:
+
+| Case | Time Complexity |
+|---|---|
+| Best | `O(n log n)` |
+| Average | `O(n log n)` |
+| Worst | `O(n log n)` |
+
+### Why `O(n log n)`?
+
+At each level of recursion, the array is split into two halves. This takes logarithmic time in terms of depth:
+
+```text
+log2(n)
+```
+
+At each level, merging all elements takes linear time:
+
+```text
+O(n)
+```
+
+Since there are `log n` levels, the total time is:
+
+```text
+O(n log n)
+```
+
+## Space Complexity
+
+Merge sort uses:
+
+```text
+O(n)
+```
+
+extra space because it creates new lists during the splitting and merging steps.
+
+## Other Properties
+
+- **Stable**: Equal elements preserve their original relative order.
+- **Deterministic**: Performance is consistent for all inputs.
+- **Good for large datasets**, but uses more memory than in-place algorithms like heapsort.
+
+[rtx_on | Run 6/12 | task=debugging | repeat=2 | finish=stop | correct=True | 137.49s | 950 tok]
+----------------------------------------------------------------------------------------
+In binary search, `mid` is usually computed with integer division:
+
+```python
+mid = (left + right) // 2
+```
+
+The problem with updating `left = mid` is that `mid` may be equal to `left`, so `left` never moves forward.
+
+For example, with an inclusive search range:
+
+```python
+left = 0
+right = 1
+mid = (0 + 1) // 2 = 0
+```
+
+If the target is not at `mid`, and you do:
+
+```python
+left = mid
+```
+
+then:
+
+```python
+left = 0
+right = 1
+```
+
+which is exactly the same as before. The loop repeats forever.
+
+This can also happen when:
+
+```python
+left == right
+mid = left
+left = mid
+```
+
+So the search range never shrinks.
+
+To avoid this, when you discard the left half including `mid`, you should move past it:
+
+```python
+left = mid + 1
+```
+
+This guarantees that the search range shrinks every iteration.
+
+[rtx_on | Run 7/12 | task=quantization | repeat=2 | finish=stop | correct=True | 191.79s | 1489 tok]
+----------------------------------------------------------------------------------------
+A “ternary value” (or **trit**) has three possible states, usually:
+
+```text
+0, 1, 2
+```
+
+Five such values can have:
+
+```text
+3 × 3 × 3 × 3 × 3 = 3⁵ = 243
+```
+
+possible combinations.
+
+A byte has 8 bits, which can represent:
+
+```text
+2⁸ = 256
+```
+
+different values.
+
+Since `243 < 256`, all possible combinations of five ternary values can be packed into one byte.
+
+## Method: encode them as a base-3 number
+
+Suppose the five ternary values are:
+
+```text
+t1, t2, t3, t4, t5
+```
+
+where each `ti` is `0`, `1`, or `2`.
+
+Encode them as one integer:
+
+```text
+N = t1·3⁴ + t2·3³ + t3·3² + t4·3 + t5
+```
+
+Because the largest possible value is:
+
+```text
+2·3⁴ + 2·3³ + 2·3² + 2·3 + 2 = 242
+```
+
+the result always fits in an 8-bit byte.
+
+## Example
+
+Five trits:
+
+```text
+2, 0, 1, 2, 1
+```
+
+Encode:
+
+```text
+N = 2·3⁴ + 0·3³ + 1·3² + 2·3 + 1
+  = 2·81 + 0·27 + 1·9 + 2·3 + 1
+  = 162 + 0 + 9 + 6 + 1
+  = 178
+```
+
+So the byte stores:
+
+```text
+178
+```
+
+which in binary is:
+
+```text
+10110010
+```
+
+## Decoding
+
+To recover the five ternary values, repeatedly divide by 3:
+
+```text
+178 ÷ 3 = 59 remainder 1
+ 59 ÷ 3 = 19 remainder 2
+ 19 ÷ 3 =  6 remainder 1
+  6 ÷ 3 =  2 remainder 0
+  2 ÷ 3 =  0 remainder 2
+```
+
+Reading remainders in reverse gives:
+
+```text
+2, 0, 1, 2, 1
+```
+
+So the five ternary values are recovered.
+
+## Summary
+
+Five ternary values can be represented in one byte by treating them as a base-3 number. There are only `243` possible combinations, and one byte can store up to `256`, so one byte is sufficient.
+
+[rtx_on | Run 8/12 | task=reasoning | repeat=2 | finish=stop | correct=True | 13.34s | 135 tok]
+----------------------------------------------------------------------------------------
+The final price is **$120**.
+
+- After a 25% increase:  
+  $120 \times 1.25 = 150$
+- After a 20% decrease:  
+  $150 \times 0.80 = 120$
+
+[rtx_on | Run 9/12 | task=algorithm | repeat=3 | finish=stop | correct=True | 71.36s | 653 tok]
+----------------------------------------------------------------------------------------
+Here is a standard recursive merge sort implementation in Python:
+
+```python
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    return merge(left, right)
+
+
+def merge(left, right):
+    result = []
+    i = j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    return result
+```
+
+Example usage:
+
+```python
+print(merge_sort([38, 27, 43, 3, 9, 82, 10]))
+# Output: [3, 9, 10, 27, 38, 43, 82]
+```
+
+### How It Works
+
+Merge sort uses a divide-and-conquer approach:
+
+1. **Divide** the list into two halves.
+2. **Conquer** by recursively sorting each half.
+3. **Merge** the two sorted halves into one sorted list.
+
+The `merge` function combines two sorted lists into a single sorted list in linear time.
+
+### Complexity
+
+#### Time Complexity
+
+Merge sort always runs in:
+
+```text
+O(n log n)
+```
+
+This is true for best, average, and worst cases.
+
+Why:
+
+- At each level of recursion, the list is split into two halves.
+- The number of levels is:
+
+```text
+log n
+```
+
+- At each level, merging all elements takes:
+
+```text
+O(n)
+```
+
+So the total time is:
+
+```text
+O(n) × O(log n) = O(n log n)
+```
+
+#### Space Complexity
+
+Merge sort uses:
+
+```text
+O(n)
+```
+
+extra space because the `merge` operation creates a new list containing all elements.
+
+The recursion stack uses:
+
+```text
+O(log n)
+```
+
+space, but the dominant memory usage is the extra list, so the overall space complexity is:
+
+```text
+O(n)
+```
+
+### Key Properties
+
+- **Stable**: Equal elements retain their original relative order.
+- **Predictable performance**: Always `O(n log n)` time.
+- **Not in-place**: Requires extra memory for merging.
+
+[rtx_on | Run 10/12 | task=debugging | repeat=3 | finish=stop | correct=True | 297.66s | 1973 tok]
+----------------------------------------------------------------------------------------
+In binary search, each iteration must **strictly shrink** the search interval.
+
+If you use the usual floor midpoint:
+
+```python
+mid = left + (right - left) // 2
+```
+
+then when the interval has only two elements, `mid` equals `left`:
+
+```python
+left = 0, right = 1
+mid = 0 + (1 - 0) // 2 = 0
+```
+
+So if the search logic then does:
+
+```python
+left = mid
+```
+
+the left boundary does not move. The interval stays `[0, 1]`, the same `mid` is computed again, and the loop repeats forever.
+
+Example:
+
+```python
+arr = [1, 3]
+target = 3
+
+left = 0
+right = 1
+
+mid = 0          # arr[mid] = 1
+if arr[mid] < target:
+    left = mid   # left stays 0
+
+# Next iteration:
+left = 0
+right = 1
+mid = 0          # same thing again
+```
+
+The search never makes progress.
+
+The fix is usually:
+
+```python
+left = mid + 1
+```
+
+because if the target is greater than `arr[mid]`, the target must be in the range starting after `mid`, so excluding `mid` from the left side is necessary.
+
+[rtx_on | Run 11/12 | task=quantization | repeat=3 | finish=stop | correct=True | 183.70s | 1419 tok]
+----------------------------------------------------------------------------------------
+Five ternary values can fit in one byte because a byte has 256 possible values, and five ternary values have only 243 possible combinations.
+
+- A ternary value has 3 possibilities: `0`, `1`, `2`
+- Five ternary values have:
+
+```text
+3^5 = 243 possible combinations
+```
+
+Since:
+
+```text
+243 < 256
+```
+
+they can all be encoded into an 8-bit byte.
+
+One way to do this is to treat the five ternary values as a base-3 number.
+
+For ternary values:
+
+```text
+t4 t3 t2 t1 t0
+```
+
+where each `ti` is `0`, `1`, or `2`, compute:
+
+```text
+N = t4*3^4 + t3*3^3 + t2*3^2 + t1*3 + t0
+```
+
+Then store `N` in a byte.
+
+Example:
+
+```text
+Ternary values: 1 0 2 1 1
+```
+
+Compute:
+
+```text
+N = 1*81 + 0*27 + 2*9 + 1*3 + 1
+  = 81 + 0 + 18 + 3 + 1
+  = 103
+```
+
+So the byte value is:
+
+```text
+103 decimal = 0x67
+```
+
+To decode, convert the byte value back to base 3, producing the original five ternary values.
+
+There will be 13 unused byte values, from 243 to 255, which can be left unused or reserved for errors or special codes.
+
+[rtx_on | Run 12/12 | task=reasoning | repeat=3 | finish=stop | correct=True | 17.09s | 154 tok]
+----------------------------------------------------------------------------------------
+The final price is **$120**.
+
+Calculation:  
+$120 × 1.25 = $150$  
+$150 × 0.80 = $120$

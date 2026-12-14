@@ -1,0 +1,413 @@
+================================================================================
+BONSAI TERNARY COMPANION LAB — HOW IT WORKS & BENCHMARK REPORT
+================================================================================
+Generated:    2026-12-13
+Workspace:    /home/home/Deep Learning Implementations/bonsai-ternary-lab
+Environment:  Ubuntu 26.04 (x86_64)
+CPU:          AMD Ryzen 7 5800H (8 cores / 16 threads)
+RAM:          30 GiB total (~27 GiB available during GPU benchmark)
+GPU:          NVIDIA GeForce RTX 3060 Laptop GPU (6,144 MiB VRAM, 55 W cap)
+              Driver 595.112.07 | CUDA 13.2 (compute capability 8.6)
+LLM Runtime:  PrismML llama.cpp prism-b12368-cefef7c (Linux CUDA 12.8 build)
+LLM Model:    models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf (6.23 GB / 5.80 GiB)
+Python Env:   .venv (Python 3.12.16, numpy 2.5.5, torch 2.15.0+cpu,
+              matplotlib 3.11.2, openai 3.68.0)
+
+================================================================================
+1. EXECUTIVE SUMMARY
+================================================================================
+This repository is a hands-on companion lab for Ternary Bonsai 2.5 (27B),
+demonstrating how 1.58-bit ternary neural networks compress ~54 GB FP16 models
+down to ~5.93 GB (~1.76 bits/weight) while preserving strong accuracy.
+
+The lab has two parts:
+  (A) Self-Contained CPU Demonstrations & Unit Tests (EXECUTED & BENCHMARKED)
+      - test_lab.py              : 3/3 unit tests PASSED (0.026 s)
+      - ternary_quantization.py  : Group-wise ternary quantization + least-squares scale
+      - packing.py               : 5-trits-per-byte base-3 packing (10x vs FP16 raw)
+      - rotation.py              : Orthogonal Hadamard rotation for outlier smoothing
+      - ternary_layer.py +
+        train_classifier.py      : Straight-Through Estimator (STE) ternary training
+
+  (B) Live 27B LLM Inference Benchmark on RTX 3060 Mobile 6 GB (EXECUTED!)
+      - chat.py / benchmark.py / plot_results.py
+      - Served Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf locally via PrismML's
+        CUDA llama-server on http://127.0.0.1:8080/v1 (context=2048, budget=2048).
+      - Ran full 12-run benchmarks for BOTH Speculative OFF (`rtx_off`) and
+        built-in MTP Speculative ON (`rtx_on`), reviewed all 24 responses, and
+        generated results/latency.png + results/task_success.png.
+
+Key Measured Highlights — Live RTX 3060 6 GB (27B Ternary Bonsai 2.5 PTQ1_0-mtp):
+  - rtx_off (Speculative OFF, 60/65 GPU layers, 5,574 MiB VRAM):
+      * Warmed end-to-end throughput: 17.69 tok/s median (peak 18.88 tok/s!)
+      * Median latency (successful):  58.27 s | Median TTFT: 1.352 s
+      * Strict task success:          10/12 (83.3%) — 10/10 correct when completed;
+                                      2 runs hit 2,048-token cap during xhigh thinking
+  - rtx_on  (MTP Speculative ON, 52/66 GPU layers, 5,600 MiB VRAM):
+      * End-to-end throughput:        8.39 tok/s median (peak 10.12 tok/s)
+      * Median latency (successful):  94.74 s | Median TTFT: 1.940 s
+      * MTP draft acceptance:         49.8% overall (6,884 / 13,836 tokens),
+                                      mean accepted length = 2.49 tokens/step
+      * Strict task success:          11/12 (91.7%) — 11/11 correct when completed;
+                                      1 run hit 2,048-token cap during xhigh thinking
+  - Key 6 GB VRAM Finding:
+      On a 6 GB GPU, enabling MTP consumes ~700 MiB VRAM and pushes 8 extra
+      transformer layers onto CPU RAM (60/65 -> 52/66 GPU layers). Even with a
+      strong 2.49-token mean acceptance length, those 8 CPU-offloaded layers
+      slowed net throughput by ~2.1x (17.69 -> 8.39 tok/s). Keeping maximum
+      layers in VRAM (`rtx_off`) is the clear speed winner on 6 GB laptops!
+  - Overall Model Accuracy:
+      21 / 21 (100%) accuracy on every run that finished within the 2,048-token
+      budget across both conditions (all 6/6 reasoning runs answered $120).
+
+Key Measured Highlights — CPU Lab Micro-Benchmarks (AMD Ryzen 7 5800H):
+  - Unit tests:                   3/3 PASS in 0.026 s
+  - Quantization (1024x1024):     3.780 ms (277.44 M weights/s), MSE 0.002109,
+                                  cosine similarity 0.88833, 1.75 bits/weight
+                                  (9.14x smaller than FP16, 18.29x vs FP32)
+  - Base-3 Packing (1M weights):  8.579 ms pack (116.57 M w/s),
+                                  2.505 ms unpack (399.21 M w/s),
+                                  1.60 bits/weight raw (10.00x smaller than FP16),
+                                  exact lossless round-trip = True
+  - Hadamard Rotation:            Reduces MSE by 20.95% on repo demo (8.0 outlier),
+                                  and up to 93.52% on 1024x1024 weights with 1%
+                                  5.0-magnitude outliers (neutral -0.39% on pure Gaussian)
+  - Ternary Classifier (STE):     92.68% test accuracy vs 98.34% FP32 baseline
+                                  (94.2% of FP32 accuracy retained with 3 weight
+                                  states; Layer 0 learned 58.20% zero sparsity)
+
+================================================================================
+2. ARCHITECTURE & HOW EACH COMPONENT WORKS
+================================================================================
+
+2.1 Why "1.58-Bit" Ternary Weights?
+------------------------------------
+A ternary weight ("trit") takes one of three states: {-1, 0, +1}.
+  - Information-theoretic lower bound: log2(3) = 1.585 bits/weight.
+  - Because hardware stores bytes (8 bits = 256 states) and 3^5 = 243 <= 256,
+    5 ternary weights fit losslessly inside 1 byte:
+      8 bits / 5 weights = 1.60 bits/weight (raw ternary data).
+  - Real weights also need floating-point scale factors to restore magnitude.
+    With 1 FP16 scale (2 bytes = 16 bits) per group of 128 weights:
+      Group storage = ceil(128 / 5) + 2 = 26 + 2 = 28 bytes
+      Effective density = (28 * 8) / 128 = 1.75 bits/weight
+    This closely explains Bonsai 2.5 PTQ1_0's reported ~1.76 bits/weight
+    (~5.93 GB vs ~53.8 GB FP16, a ~9.1x reduction).
+
+2.2 Group-Wise Ternary Quantization (ternary_quantization.py)
+-------------------------------------------------------------
+How it works step-by-step:
+  1. Flatten weights and zero-pad to a multiple of group_size (default 128).
+  2. Reshape into groups of shape (num_groups, group_size).
+  3. Compute initial per-group absmean scale: s0 = max(mean(|G|), 1e-8).
+  4. Map weights to trits: T = clip(round(G / s0), -1, +1) in {-1, 0, +1}.
+  5. Refine each group's scale via closed-form least squares:
+       s_opt = sum(G * T) / sum(T^2)   (stored as FP16)
+     This minimizes ||G - s * T||_2^2 for the chosen ternary assignments.
+  6. Reconstruct approximate weights: W_approx = T * s_opt.
+
+2.3 Base-3 Bit Packing (packing.py)
+-----------------------------------
+How it works step-by-step:
+  1. Validate all inputs are strictly in {-1, 0, +1}.
+  2. Shift range from {-1, 0, +1} to base-3 digits {0, 1, 2} via (values + 1).
+  3. Pad to a multiple of 5 and reshape into rows of 5 digits [d0, d1, d2, d3, d4].
+  4. Encode each group into one uint8 byte in [0, 242]:
+       byte = d0*1 + d1*3 + d2*9 + d3*27 + d4*81
+  5. Unpacking reverses the encoding using integer division and modulo 3:
+       d_k = (byte // 3^k) % 3,   weight_k = d_k - 1
+     Then slices back to original_length.
+
+2.4 Orthogonal Hadamard Rotation (rotation.py)
+----------------------------------------------
+Why it helps:
+  A single large outlier (e.g., [8.0, 0.1, -0.2, 0.1]) inflates the group scale,
+  crushing all small entries toward 0 when quantized.
+How it works:
+  Given an orthogonal Hadamard matrix H (where H @ H^T = I):
+    - Matrix multiplication is invariant before quantization:
+        W x = (W H) (H^T x)
+    - Multiplying W by H spreads outlier energy evenly across coordinates
+      (e.g. [8.0, 0.1, -0.2, 0.1] @ H_4 -> [4.0, 3.8, 4.1, 4.1]).
+    - Quantizing the rotated weights produces a much cleaner fit.
+    - At inference, activations are rotated by H^T (or weights unrotated by H^T).
+    - Note: Rotation helps strongly when outliers exist; on pure isotropic
+      Gaussian weights it is approximately neutral.
+
+2.5 Training Discrete Weights with Straight-Through Estimator (ternary_layer.py)
+--------------------------------------------------------------------------------
+The challenge:
+  round() has zero derivative almost everywhere, blocking normal backprop.
+How TernaryLinear solves it:
+  1. Maintain full-precision "shadow" weights self.weight (nn.Parameter).
+  2. In forward(), compute quantized weights under torch.no_grad():
+       scale = mean(|W|, dim=1, keepdim=True).clamp_min(1e-8)
+       quantized = clamp(round(W / scale), -1, 1) * scale
+  3. Apply the Straight-Through Estimator (STE) trick:
+       effective_weight = self.weight + (quantized - self.weight).detach()
+     - Forward value:  equals `quantized` exactly.
+     - Backward grad:  d(effective_weight)/d(self.weight) = 1 (identity).
+  4. Run F.linear(x, effective_weight, self.bias).
+  Note: This is an educational PyTorch fake-quantization demo; it demonstrates
+  learning under ternary forward constraints, not compressed training memory
+  or custom low-bit inference kernels.
+
+================================================================================
+3. DIRECT EXECUTION OUTPUTS (REPO SCRIPTS)
+================================================================================
+
+3.1 Unit Tests (`python -m unittest -v test_lab`)
+-------------------------------------------------
+  test_gradient (test_lab.Tests.test_gradient)         ... ok
+  test_packing (test_lab.Tests.test_packing)           ... ok
+  test_quantization (test_lab.Tests.test_quantization) ... ok
+  Result: Ran 3 tests in 0.026s — OK
+
+3.2 `python ternary_quantization.py`
+------------------------------------
+  Original shape:         (1024, 1024)
+  Unique ternary values:  [-1  0  1]
+  MSE:                    0.002110633533447981
+  FP16 reference bytes:   2,097,152 bytes (2.00 MiB)
+  Scale bytes (FP16):     16,384 bytes (16.00 KiB)
+
+3.3 `python packing.py`
+-----------------------
+  FP16 reference:         2,000,000 bytes
+  Packed ternary:         200,000 bytes
+  Exact round-trip:       True
+
+3.4 `python rotation.py`
+------------------------
+  Original weights:       [[ 8.0,  0.1, -0.2,  0.1],
+                           [ 0.2,  0.1, -0.1,  0.3]]
+  Rotated weights (W@H):  [[ 4.0000005,  3.8000002,  4.1,   4.1000004],
+                           [ 0.25,      -0.15,       0.05,  0.25     ]]
+  Direct MSE:             0.010937503
+  Rotated MSE:            0.008645834  (20.95% MSE reduction)
+
+3.5 `python train_classifier.py`
+--------------------------------
+  Epoch  20 | Loss: 0.589141
+  Epoch  40 | Loss: 0.428506
+  Epoch  60 | Loss: 0.292713
+  Epoch  80 | Loss: 0.228291
+  Epoch 100 | Loss: 0.193698
+  Test accuracy: 0.9267578125 (92.68%)
+
+================================================================================
+4. DETAILED MICRO-BENCHMARKS (MEASURED ON AMD RYZEN 7 5800H)
+================================================================================
+
+4.1 Ternary Quantization Scaling (group_size=128, median of 5 runs after warmup)
+--------------------------------------------------------------------------------
+Shape       | Weights    | Latency  | Throughput  | MSE      | Rel L2 | Cos Sim | Packed+Scale | Eff bpw | vs FP16 | vs FP32
+------------+------------+----------+-------------+----------+--------+---------+--------------+---------+---------+--------
+256x256     |     65,536 |   0.24 ms| 270.30 M/s  | 0.002131 | 0.4603 | 0.88775 |    14,336 B  |  1.750  |  9.14x  | 18.29x
+1024x1024   |  1,048,576 |   3.78 ms| 277.44 M/s  | 0.002109 | 0.4592 | 0.88833 |   229,376 B  |  1.750  |  9.14x  | 18.29x
+2048x2048   |  4,194,304 |  21.43 ms| 195.71 M/s  | 0.002102 | 0.4586 | 0.88862 |   917,504 B  |  1.750  |  9.14x  | 18.29x
+4096x4096   | 16,777,216 | 120.35 ms| 139.41 M/s  | 0.002103 | 0.4587 | 0.88867 | 3,670,016 B  |  1.750  |  9.14x  | 18.29x
+
+Weight state distribution on N(0, 0.1) (1024x1024):
+  -1: 34.55%  |  0: 30.88% (natural sparsity)  |  +1: 34.57%
+Note: Throughput drops above 1024x1024 as working sets exceed L3 cache (16 MB
+on Ryzen 7 5800H) and become main-memory-bandwidth bound.
+
+4.2 Group Size Trade-Off Sweep (1024x1024 Gaussian weights)
+-----------------------------------------------------------
+Group Size | Latency | MSE      | Cosine Sim | Scale Bytes | Effective Bits/Weight
+-----------+---------+----------+------------+-------------+----------------------
+16         | 7.94 ms | 0.001911 | 0.89906    |   131,072 B | 3.000 bpw
+32         | 5.14 ms | 0.002018 | 0.89310    |    65,536 B | 2.250 bpw
+64         | 3.70 ms | 0.002070 | 0.89014    |    32,768 B | 1.875 bpw
+128 (*)    | 3.89 ms | 0.002097 | 0.88866    |    16,384 B | 1.750 bpw
+256        | 3.13 ms | 0.002110 | 0.88789    |     8,192 B | 1.688 bpw
+512        | 3.20 ms | 0.002117 | 0.88750    |     4,096 B | 1.641 bpw
+
+(*) group_size=128 is the Bonsai sweet spot: increasing from 16 to 128 cuts
+    bits/weight from 3.000 to 1.750 (-41.7% storage) for only a 0.0104 drop
+    in cosine similarity (0.899 -> 0.889), while going past 128 yields tiny
+    storage gains.
+
+4.3 Base-3 Packing & Unpacking Throughput (median of 5 runs after warmup)
+-------------------------------------------------------------------------
+Weights    | FP16 Size  | Packed Size | Raw bpw | Ratio  | Pack Time (Rate)     | Unpack Time (Rate)   | Lossless
+-----------+------------+-------------+---------+--------+----------------------+----------------------+---------
+   100,000 |   200,000 B|    20,000 B |  1.600  | 10.00x |   0.82 ms (122.4 M/s)|  0.26 ms (380.5 M/s) | True
+ 1,000,000 | 2,000,000 B|   200,000 B |  1.600  | 10.00x |   8.58 ms (116.6 M/s)|  2.51 ms (399.2 M/s) | True
+10,000,000 |20,000,000 B| 2,000,000 B |  1.600  | 10.00x | 110.42 ms ( 90.6 M/s)| 35.63 ms (280.7 M/s) | True
+
+Observation: Unpacking is 3.1x–3.4x faster than packing in NumPy because
+packing validates membership across all elements and runs an int16 reduction,
+whereas unpacking performs simple vectorized integer div/mod. In real LLM
+serving, packing is done once offline while unpacking runs at inference time.
+
+4.4 Hadamard Rotation Impact (Repo Demo + Blockwise H_64 Stress Test on 1024x1024)
+----------------------------------------------------------------------------------
+Scenario                               | Direct MSE | Rotated MSE | MSE Reduction | Time (rot+q+inv)
+---------------------------------------+------------+-------------+---------------+-----------------
+Repo demo (2x4, single 8.0 outlier)    | 0.010938   | 0.008646    |  +20.95%      | <0.1 ms
+1024x1024 Pure Gaussian N(0, 0.1)      | 0.002073   | 0.002081    |   -0.39%      |  5.85 ms
+1024x1024 + 0.5% outliers (mag 1.0)    | 0.005802   | 0.002761    |  +52.40%      |  7.49 ms
+1024x1024 + 0.5% outliers (mag 3.0)    | 0.040546   | 0.004430    |  +89.08%      |  8.71 ms
+1024x1024 + 1.0% outliers (mag 5.0)    | 0.211551   | 0.013703    |  +93.52%      |  9.27 ms
+
+Observation: Real LLM weight matrices contain heavy-tailed outlier channels.
+Without rotation, those outliers blow up quantization MSE by 100x (0.002 -> 0.212).
+Blockwise Hadamard rotation cuts that outlier error by 52%–93.5%.
+
+4.5 Ternary STE Classifier vs. FP32 Baseline (4096x16 dataset, 16->64->2 MLP, 100 epochs)
+-----------------------------------------------------------------------------------------
+Metric                          | TernaryLinear (STE) | FP32 nn.Linear Baseline | Comparison
+--------------------------------+---------------------+-------------------------+----------------
+Loss @ Epoch 20                 | 0.589141            | 0.450124                | +0.1390 higher
+Loss @ Epoch 40                 | 0.428506            | 0.239772                | +0.1887 higher
+Loss @ Epoch 60                 | 0.292713            | 0.131873                | +0.1608 higher
+Loss @ Epoch 80                 | 0.228291            | 0.088434                | +0.1399 higher
+Loss @ Epoch 100                | 0.193698            | 0.067621                | +0.1261 higher
+Test Accuracy (1024 samples)    | 92.68% (0.926758)   | 98.34% (0.983398)       | 94.2% retained
+Train Time (100 epochs, CPU)    | 83.91 ms            | 74.19 ms                | 1.13x slower
+Eval Latency (1024 samples, med)| 0.1439 ms           | 0.0598 ms               | 2.41x slower
+
+Learned Ternary Weight Distribution after Training:
+  - Layer 0 (16 -> 64, 1,024 weights): -1: 19.34% |  0: 58.20% | +1: 22.46%
+  - Layer 2 (64 ->  2,   128 weights): -1: 44.53% |  0: 10.16% | +1: 45.31%
+
+Insight: Only 3 of the 16 input features drive the label (x0 + 0.7*x1 - 0.4*x2 > 0).
+TernaryLinear naturally pruned 58.2% of Layer 0 weights to exact zero. The slower
+eval latency in PyTorch occurs because TernaryLinear re-quantizes FP32 shadow
+weights on the fly without fused low-bit kernels.
+
+================================================================================
+5. LIVE 27B LLM BENCHMARK HARNESS (benchmark.py / chat.py / plot_results.py)
+================================================================================
+
+5.1 How the Live Benchmark Script Works
+---------------------------------------
+`benchmark.py` connects via the OpenAI Python SDK to a local server
+(default: http://127.0.0.1:8080/v1, configurable via LOCAL_LLM_URL):
+  1. Auto-detects the served model via `client.models.list()`.
+  2. Sends a short warmup completion ("Say ready.", max_tokens=64).
+  3. Runs 4 standardized prompts x `--repeats` (default 3 = 12 runs total):
+       - algorithm    : Implement merge sort in Python and explain complexity.
+       - debugging    : Why `left = mid` in binary search causes infinite loops.
+       - quantization : How five ternary values fit in one byte.
+       - reasoning    : $120 + 25% then - 20% -> expected final price = $120.
+  4. Streams each response (`temperature=1.0, top_p=0.95, top_k=20, min_p=0.05`,
+     `max_tokens=--budget`) and records into `results/<label>.json`:
+       - elapsed_seconds (total end-to-end latency)
+       - first_output_seconds (time to first streamed token, incl. reasoning)
+       - first_answer_seconds (time to first visible answer token)
+       - completion_tokens, reasoning_characters, finish_reason, answer, error
+       - correct: null (intentionally left for manual human verification)
+  5. `plot_results.py` reads one or more `results/*.json` files, filters strictly
+     to runs where `correct is True` AND `finish_reason == "stop"`, and exports:
+       - results/latency.png       (median latency of correct completed runs)
+       - results/task_success.png  (% task reliability, only if fully reviewed)
+
+5.2 Published Developer Reference Scores (Source: PrismML / article.md)
+-----------------------------------------------------------------------
+NOTE: The figures below are PrismML's published reference benchmarks quoted in
+`article.md`, NOT independently measured on this machine.
+
+  Model / Metric         | Bonsai 2 | Bonsai 2.5 (27B) | FP16 Reference (27B)
+  -----------------------+----------+------------------+---------------------
+  Weight Storage (PTQ1_0)| ~5.93 GB | ~5.93 GB (1.76b) | ~53.8 GB (16b)
+  SWE-bench Verified     |   60.8   |      75.6        |        80.6
+  DeepSWE v1.1           |    0.0   |      27.0        |        30.1
+  Terminal-Bench 2.1     |   52.8   |      60.1        |        70.8
+  Tool Calling (5-avg)   |    --    |      77.2        |        77.7
+
+  Developer-Reported Speeds (specific builds/configs):
+    - Apple M4 Pro (llama.cpp):         ~29.2 tok/s
+    - Apple M5 Pro (llama.cpp):         ~30.2 tok/s
+    - NVIDIA RTX 4090 (MTP + kernels): ~204.0 tok/s
+
+5.3 LIVE MEASURED RTX 3060 MOBILE 6 GB BENCHMARK RESULTS (EXECUTED!)
+--------------------------------------------------------------------
+Hardware & Launch Configuration:
+  - GPU:        NVIDIA GeForce RTX 3060 Laptop GPU (6,144 MiB VRAM, 55 W TDP)
+  - CPU / RAM:  AMD Ryzen 7 5800H (8C/16T), 30 GiB DDR4 (~27 GiB free)
+  - Driver:     NVIDIA 595.112.07 | CUDA 13.2
+  - Runtime:    PrismML llama.cpp prism-b12368-cefef7c (Linux CUDA 12.8 build)
+  - Checkpoint: models/Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf (6.23 GB / 5.80 GiB)
+  - Flags:      -c 2048 -np 1 -fa on --fit on --fit-target 256 --fit-ctx 2048
+                --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.05
+                (rtx_on adds: --spec-type draft-mtp --spec-draft-n-max 3 --spec-draft-p-min 0.1)
+  - Launcher:   ./run_bonsai_rtx3060.sh
+  - Artifacts:  results/rtx_off.json, results/rtx_on.json,
+                results/latency.png, results/task_success.png
+
+Initial Smoke Test (`python chat.py`, before VRAM optimization):
+  - Default `--fit` with `n_slots=4`: 4,766 / 6,144 MiB VRAM (~1.4 GiB unused)
+  - Output: 1,045 completion tokens in 185.65 s (finish_reason=stop, ~5.92 tok/s)
+  - Tuning to `-np 1 --fit-target 256` packed 60/65 layers into 5,574 MiB VRAM
+    and jumped decode throughput from 5.92 tok/s up to 18.88 tok/s (3.2x gain!).
+
+Side-by-Side Comparison: `rtx_off` vs. `rtx_on` (4 prompts x 3 repeats = 12 runs each)
+--------------------------------------------------------------------------------------
+Metric                          | rtx_off (Spec OFF)       | rtx_on (MTP Spec ON)
+--------------------------------+--------------------------+--------------------------
+GPU Layers Offloaded            | 60 / 65 layers on GPU    | 52 / 66 layers on GPU
+Peak GPU VRAM Used              | 5,574 / 6,144 MiB        | 5,600 / 6,144 MiB
+GPU Temp / Power (under load)   | ~58 C / ~38.5 W          | ~60 C / ~39.2 W
+Total 12-Run Wall Time          | 834.56 s (13m 55s)       | 1,516.00 s (25m 16s)
+Median Latency (successful)     | 58.27 s                  | 94.74 s  (1.63x slower)
+Mean Latency (all 12 runs)      | 69.55 s                  | 126.33 s (1.82x slower)
+Median TTFT (first_output)      | 1.352 s                  | 1.940 s
+Median Time to Final Answer     | 8.49 s                   | 16.49 s
+E2E Throughput (min/med/max)    | 8.65 / 17.69 / 18.88 t/s | 6.63 / 8.39 / 10.12 t/s
+Runtime Errors                  | 0 / 12                   | 0 / 12
+Budget Truncations (length)     | 2 / 12 (quantization x2) | 1 / 12 (debugging x1)
+Correct When Completed (stop)   | 10 / 10 (100%)           | 11 / 11 (100%)
+Strict Task Success (stop+ok)   | 10 / 12 (83.3%)          | 11 / 12 (91.7%)
+
+Per-Task Breakdown — `rtx_off` (Speculative OFF, 60/65 GPU Layers):
+Task         | Pass | Med Latency | Med Tokens | Med E2E Speed | Notes
+-------------+------+-------------+------------+---------------+-----------------------------
+algorithm    | 3/3  |    49.26 s  |        688 |  14.19 tok/s  | All 3 valid Python merge sort + O(n log n)/O(n)
+debugging    | 3/3  |    99.79 s  |      1,245 |  18.51 tok/s  | All 3 correctly explain floor-div infinite loop
+quantization | 1/3  |   104.97 s  |      1,982 |  18.48 tok/s  | 2/3 hit 2048-tok cap in xhigh thinking; 1/3 full base-3
+reasoning    | 3/3  |     8.10 s  |        140 |  17.62 tok/s  | All 3 answered $120 cleanly ($120->150->120)
+
+Per-Task Breakdown — `rtx_on` (MTP Speculative ON, 52/66 GPU Layers):
+Task         | Pass | Med Latency | Med Tokens | Med E2E Speed | Notes
+-------------+------+-------------+------------+---------------+-----------------------------
+algorithm    | 3/3  |    71.36 s  |        653 |   9.15 tok/s  | All 3 valid Python merge sort + O(n log n)/O(n)
+debugging    | 2/3  |   282.91 s  |      1,973 |   6.91 tok/s  | 1/3 hit 2048-tok cap in xhigh thinking; 2/3 complete
+quantization | 3/3  |   183.70 s  |      1,419 |   7.72 tok/s  | All 3 complete base-3 (3^5=243 < 256) derivations
+reasoning    | 3/3  |    17.09 s  |        154 |   9.17 tok/s  | All 3 answered $120 cleanly ($120->150->120)
+
+MTP Speculative Decoding Telemetry (from `rtx_on` llama-server logs):
+  - Total draft steps:             4,612 (13,836 tokens drafted, 6,884 accepted)
+  - Overall token acceptance:      49.8% (pos 1: 68.4%, pos 2: 47.3%, pos 3: 33.6%)
+  - Mean accepted length/step:     2.49 tokens (up to 3.44 on reasoning / 81.2% acc,
+                                   3.02 on algorithm / 67.4% acc, 2.16 on debugging / 38.8% acc)
+
+Key Engineering Takeaways for Running Bonsai 2.5 27B on RTX 3060 6 GB:
+  1. A 27-billion-parameter model genuinely runs at ~18–19 tok/s on a 55 W 6 GB
+     laptop RTX 3060! With `-np 1 --fit-target 256`, 60 of 65 layers fit directly
+     in VRAM (5.57 GiB), proving 1.76-bit ternary quantization makes 27B-class
+     local coding/reasoning practical on consumer 6 GB laptops.
+  2. VRAM headroom matters more than MTP on 6 GB GPUs: enabling MTP took ~700 MiB
+     VRAM, evicting 8 layers to CPU RAM (60 -> 52 GPU layers). Even with a healthy
+     49.8% draft acceptance (2.49 tok/step), the extra CPU layers cut median speed
+     from 17.69 tok/s down to 8.39 tok/s. Use `BONSAI_SPECULATIVE=0` on 6 GB VRAM
+     (MTP pays off on 8–24 GB GPUs where all layers + MTP fit in VRAM together).
+  3. Watch the default `xhigh` reasoning budget: every single answer that finished
+     before hitting the 2,048-token ceiling was 100% accurate (21/21), while all 3
+     failures across 24 runs were `finish_reason: length` truncations caused by
+     long `<think>` traces. For daily use, increase `--budget` (e.g. 4096–8192) or
+     lower reasoning effort to `medium`.
+
+How to Re-Run Anytime:
+  - Terminal 1 (fastest 6 GB config):
+      BONSAI_SPECULATIVE=0 BONSAI_CTX=2048 ./run_bonsai_rtx3060.sh
+  - Terminal 2:
+      source .venv/bin/activate
+      python chat.py
+      python plot_results.py results/rtx_off.json results/rtx_on.json
+
+================================================================================
+END OF REPORT
+================================================================================
