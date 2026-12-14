@@ -1,0 +1,60 @@
+
+ native
+degraded success 30 / 30
+seconds 0.0003
+cer 1.0
+field_recall 0.0
+peak_sampled_process_rss_mb N/A
+peak_sampled_device_vram_mib N/A
+digital success 30 / 30
+seconds 0.0012
+cer 0.0
+field_recall 1.0
+peak_sampled_process_rss_mb N/A
+peak_sampled_device_vram_mib N/A
+scan success 30 / 30
+seconds 0.0004
+cer 1.0
+field_recall 0.0
+peak_sampled_process_rss_mb N/A
+peak_sampled_device_vram_mib N/A
+
+ ocria
+degraded success 30 / 30
+seconds 1.2708
+cer 0.0696
+field_recall 1.0
+peak_sampled_process_rss_mb 363.2949
+peak_sampled_device_vram_mib N/A
+digital success 30 / 30
+seconds 1.1077
+cer 0.1043
+field_recall 1.0
+peak_sampled_process_rss_mb 341.9805
+peak_sampled_device_vram_mib N/A
+scan success 30 / 30
+seconds 1.1926
+cer 0.0696
+field_recall 1.0
+peak_sampled_process_rss_mb 345.5996
+peak_sampled_device_vram_mib N/A
+
+ paddle
+degraded success 30 / 30
+seconds 28.0237
+cer 6.4696
+field_recall 0.3333
+peak_sampled_process_rss_mb 7766.6699
+peak_sampled_device_vram_mib 3840.0
+digital success 30 / 30
+seconds 28.2173
+cer 6.4696
+field_recall 0.3333
+peak_sampled_process_rss_mb 7883.8398
+peak_sampled_device_vram_mib 3824.0
+scan success 30 / 30
+seconds 28.0238
+cer 6.4696
+field_recall 0.3333
+peak_sampled_process_rss_mb 7814.9277
+peak_sampled_device_vram_mib 3824.0

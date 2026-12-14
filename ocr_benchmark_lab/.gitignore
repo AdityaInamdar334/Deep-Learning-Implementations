@@ -1,0 +1,15 @@
+# Virtual environments
+.venv/
+.venv-paddle/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Temporary / smoke test outputs
+smoke_results/
+
+# OS / editor files
+.DS_Store
