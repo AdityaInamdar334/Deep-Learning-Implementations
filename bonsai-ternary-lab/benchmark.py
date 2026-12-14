@@ -113,6 +113,7 @@ def main():
             first_output = None
             first_answer = None
             usage = None
+            timings = None
             finish_reason = None
             answer = []
             reasoning = []
@@ -146,6 +147,11 @@ def main():
                 for chunk in stream:
                     if chunk.usage:
                         usage = chunk.usage
+                    chunk_timings = getattr(chunk, "timings", None) or (
+                        chunk.model_extra.get("timings") if getattr(chunk, "model_extra", None) else None
+                    )
+                    if chunk_timings:
+                        timings = chunk_timings
                     if not chunk.choices:
                         continue
                     choice = chunk.choices[0]
@@ -187,6 +193,11 @@ def main():
                         usage.completion_tokens
                         if usage else None
                     ),
+                    "prompt_tokens": (
+                        usage.prompt_tokens
+                        if usage else None
+                    ),
+                    "timings": timings,
                     "correct": None
                 })
             except Exception as exc:

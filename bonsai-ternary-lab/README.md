@@ -11,7 +11,31 @@ Full plain-text CPU demo report: [`results/results.txt`](./results/results.txt)
 
 ---
 
-## Verified Results — Apple M5 Pro (CPU + Metal MPS, No Model Download Required)
+## Live 27B Ternary Inference — Apple M5 Pro 64 GB (`PTQ1_0-mtp`, Metal, Context 2,048)
+
+Executed on `PrismML/llama.cpp` (`version 0.7.0-dev, build 12368, commit cefef7c9d`, Metal, `-ngl 99 -fa on -c 2048`) with `Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf` (`5.80 GiB` on disk) across 4 prompts × 3 repeats = 12 runs per mode:
+
+| Metric | `mac_off` (MTP Disabled) | `mac_on` (MTP Enabled) | Delta |
+| :--- | ---: | ---: | ---: |
+| **Peak `llama-server` RSS** | 7.25 GiB (`11.3%`) | 8.65 GiB (`13.5%`) | `+1.40 GiB` |
+| **System swap used** | `0.00 MB` | `0.00 MB` | Zero swap |
+| **Median prompt processing** | **34.13 tok/s** | 32.11 tok/s | `-5.9%` |
+| **Median decode throughput** | 15.03 tok/s | **16.42 tok/s** | **`+9.2%` (`1.09×`)** |
+| **Peak decode throughput** | 15.30 tok/s | **18.10 tok/s** | **`+18.3%` (`1.18×`)** |
+| **Median TTFT (first token)** | **721.8 ms** | 751.6 ms | `+29.8 ms` |
+| **MTP draft acceptance rate** | — | **`5,353 / 6,165` (`86.8%`)** | `93–96%` on code/math |
+| **Total 12-run wall time** | `16m 34s` | **`14m 47s`** | **`-10.8%`** |
+| **Completed within `2,048` ctx** | 8 / 12 (`66.7%`) | **9 / 12 (`75.0%`)** | `17 / 17` (`100%`) correct |
+
+> **Key observations:** Every response that finished within the `2,048`-token context cap (`17/17`) was verified accurate (`reasoning = $120` `6/6`, `merge_sort` `6/6`, base-3 packing `4/4`, binary-search debugging `1/1`). All 7 incomplete runs hit `finish_reason = length` during chain-of-thought reasoning under the tight `2,048`-token cap chosen to match a 6 GB VRAM laptop GPU.
+
+![M5 Pro 27B latency comparison (MTP off vs on)](results/latency.png)
+
+![M5 Pro 27B task completion (MTP off vs on)](results/task_success.png)
+
+---
+
+## Verified CPU & MPS Math Demo Results — Apple M5 Pro (No Model Download Required)
 
 | Experiment | Script | Verified Result |
 | :--- | :--- | :--- |
@@ -61,7 +85,7 @@ Repeat on RTX with `--label rtx_off` and actual hardware/format. For MTP compari
 python3 plot_results.py results/mac_off.json results/rtx_off.json
 ```
 
-No live 27B results are supplied. Record failures, not just successful runs. The script measures end-to-end latency and streamed usage, not isolated decode throughput.
+Apple M5 Pro (`64 GB`, Metal) live 27B results (`mac_off` and `mac_on`) are recorded above; RTX 3060 live results are pending. Record failures, not just successful runs. The script measures end-to-end latency, streamed usage, and `llama.cpp` server `timings` (including `draft_n` / `draft_n_accepted`).
 
 ## Agent Follow-Up
 

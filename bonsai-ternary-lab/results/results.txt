@@ -1,54 +1,112 @@
-BONSAI TERNARY COMPANION LAB — APPLE M5 PRO (CPU + MPS) RESULTS
-===============================================================
+BONSAI TERNARY COMPANION LAB — FULL APPLE M5 PRO BENCHMARK REPORT
+=================================================================
 Hardware: Apple M5 Pro, 64 GB unified memory, macOS arm64
-Stack:    Python 3.13.13, NumPy, PyTorch 2.12.1 (CPU + Metal MPS)
-Tests:    3/3 passing (test_lab.py, 0.085s: test_gradient, test_packing, test_quantization)
+Python:   3.13.13, NumPy, PyTorch 2.12.1 (CPU + Metal MPS)
+Tests:    3/3 passing (test_lab.py, 0.020s: test_gradient, test_packing, test_quantization)
 
----------------------------------------------------------------
-1. TERNARY QUANTIZATION (ternary_quantization.py)
----------------------------------------------------------------
-  Matrix shape:           (1024, 1024)
-  Unique ternary values:  [-1, 0, 1]
-  Quantization MSE:       0.0021106335
-  FP16 reference bytes:   2,097,152 bytes (2.00 MiB)
-  Per-group scale bytes:     16,384 bytes (16.0 KiB)
+=================================================================
+PART 1: LIVE 27B TERNARY INFERENCE (MTP DISABLED vs. MTP ENABLED)
+=================================================================
+Model:    prism-ml/Ternary-Bonsai-2.5-27B-GGUF (Ternary-Bonsai-2.5-27B-PTQ1_0-mtp.gguf)
+File:     5.80 GiB on disk (64 transformer layers + 1 built-in MTP draft head)
+Runtime:  PrismML llama.cpp fork — version 0.7.0-dev (build 12368, commit cefef7c9d)
+          built with AppleClang 21.0.0.21000101 for Darwin arm64 (Metal)
+Flags:    -ngl 99 -fa on -c 2048 --host 127.0.0.1 --port 8080
+          mac_off: --spec-type none
+          mac_on:  --spec-type draft-mtp --spec-draft-n-max 1 --spec-draft-p-min 0.6
+Protocol: 4 prompts (algorithm, debugging, quantization, reasoning) x 3 repeats = 12 runs/mode
+          max_tokens=2048, temperature=1.0, top_p=0.95, top_k=20, min_p=0.05 (1 warmup excluded)
 
----------------------------------------------------------------
-2. 5-WEIGHT-PER-BYTE PACKING (packing.py)
----------------------------------------------------------------
-  FP16 reference:         2,000,000 bytes
-  Packed ternary:           200,000 bytes (10.0x compression, 1.60 bits/weight)
-  Exact round-trip:       True
+-----------------------------------------------------------------
+HEADLINE COMPARISON: mac_off (MTP OFF) vs. mac_on (MTP ON)
+-----------------------------------------------------------------
+  Metric                        | mac_off (MTP OFF) | mac_on (MTP ON)   | Delta
+  ------------------------------+-------------------+-------------------+------------------
+  GPU-offloaded layers          | All (-ngl 99)     | All (-ngl 99)     | Matched
+  Peak llama-server RSS         | 7.25 GiB (11.3%)  | 8.65 GiB (13.5%)  | +1.40 GiB (MTP)
+  System swap used              | 0.00 MB           | 0.00 MB           | Zero swap
+  Median prompt processing      | 34.13 tok/s       | 32.11 tok/s       | -5.9% (MTP pass)
+  Median decode speed           | 15.03 tok/s       | 16.42 tok/s       | +9.2% (1.09x)
+  Peak decode speed (reasoning) | 15.30 tok/s       | 18.10 tok/s       | +18.3% (1.18x)
+  Median TTFT (first token)     | 721.8 ms          | 751.6 ms          | +29.8 ms
+  Median first answer token     | 20.87 s           | 15.47 s           | -25.9%
+  MTP draft acceptance rate     | N/A (0/0)         | 5,353 / 6,165     | 86.8% accepted
+  Total 12-run wall time        | 16m 34s           | 14m 47s           | -10.8% faster
+  Completed within 2048 ctx     | 8 / 12 (66.7%)    | 9 / 12 (75.0%)    | +1 completed
+  Correct among completed       | 8 / 8 (100.0%)    | 9 / 9 (100.0%)    | 17/17 (100.0%)
+  Hit 2048-token length cap     | 4 / 12            | 3 / 12            | Thinking overflow
 
----------------------------------------------------------------
-3. ORTHOGONAL ROTATION OUTLIER MITIGATION (rotation.py)
----------------------------------------------------------------
-  Original row 0:         [8.0, 0.1, -0.2, 0.1]
-  Rotated row 0:          [4.0000, 3.8000, 4.1000, 4.1000]
-  Direct ternary MSE:     0.010937503
-  Rotated ternary MSE:    0.008645834  (-21.0% error reduction)
+  Key Takeaways:
+  1. Memory vs. checkpoint size: A 5.80 GiB checkpoint required ~7.25 GiB RSS
+     (MTP off) and ~8.65 GiB RSS (MTP on) at n_slots=4, c=2048 — directly
+     explaining why a 6 GB VRAM laptop GPU must offload some layers or use n_slots=1.
+  2. MTP on Apple Silicon Metal: Achieved 86.8% draft acceptance (93-96% on
+     algorithm/reasoning) and a +9.2% median decode gain (15.03 -> 16.42 tok/s,
+     up to 18.1 tok/s), matching PrismML's published ~1.1x Metal expectation.
+  3. Reasoning & coding quality: 100% (17/17) of runs that finished within the
+     2,048-token budget were accurate (reasoning=$120 6/6, merge_sort 6/6,
+     base-3 packing 4/4, binary-search debugging 1/1). All 7 failures across
+     both modes were thinking-token budget overflows (finish_reason=length)
+     imposed by the strict 2,048-token context cap.
 
----------------------------------------------------------------
-4. STE TERNARY CLASSIFIER — M5 PRO CPU vs. M5 PRO MPS (train_classifier.py)
-   Identical CPU-seeded dataset (3,072 train / 1,024 test) & initial weights (seed 42)
----------------------------------------------------------------
-  Config      | Ep 20    | Ep 40    | Ep 60    | Ep 80    | Ep 100   | Train Time  | Correct   | Test Acc
-  ------------+----------+----------+----------+----------+----------+-------------+-----------+---------
-  M5 Pro CPU  | 0.589141 | 0.428356 | 0.291021 | 0.231006 | 0.194811 |    59.93 ms | 959/1024  |  93.65%
-  M5 Pro MPS  | 0.589141 | 0.428506 | 0.292712 | 0.229055 | 0.192403 | 1,737.49 ms | 955/1024  |  93.26%
+-----------------------------------------------------------------
+PER-TRIAL BREAKDOWN — mac_off (MTP DISABLED)
+-----------------------------------------------------------------
+  Rep | Task         | Finish | Wall (s) | Tokens | PP tok/s | TG tok/s | Correct
+  ----+--------------+--------+----------+--------+----------+----------+--------
+   1  | algorithm    | stop   |   80.81  |  1170  |   28.7   |   14.6   | True
+   1  | debugging    | length |  137.19  |  1979  |   34.6   |   14.5   | False
+   1  | quantization | length |  139.91  |  1982  |   35.3   |   14.2   | False
+   1  | reasoning    | stop   |    8.68  |   118  |   58.0   |   14.8   | True
+   2  | algorithm    | stop   |   36.47  |   542  |   29.2   |   15.1   | True
+   2  | debugging    | length |  132.30  |  1979  |   40.3   |   15.0   | False
+   2  | quantization | stop   |  116.79  |  1745  |   36.2   |   15.0   | True
+   2  | reasoning    | stop   |    9.84  |   147  |   17.9   |   15.3   | True
+   3  | algorithm    | stop   |   84.98  |  1272  |   29.6   |   15.1   | True
+   3  | debugging    | length |  132.45  |  1979  |   40.3   |   15.0   | False
+   3  | quantization | stop   |   99.00  |  1480  |   33.7   |   15.1   | True
+   3  | reasoning    | stop   |    9.16  |   137  |   19.8   |   15.3   | True
 
-  Cross-Device Takeaways:
-  - For a tiny 16->64->2 MLP (~1.2K params), Metal kernel-launch overhead
-    across 100 Adam/STE steps makes MPS ~29x slower than M5 Pro CPU
-    (1,737.49 ms vs 59.93 ms).
-  - Both start at identical epoch-20 loss (0.589141) and diverge slightly by
-    epoch 40 (0.428356 vs 0.428506) because discrete ternary rounding
-    boundaries amplify tiny FP32 backend differences (959/1024 vs 955/1024).
+-----------------------------------------------------------------
+PER-TRIAL BREAKDOWN — mac_on (MTP ENABLED)
+-----------------------------------------------------------------
+  Rep | Task         | Finish | Wall (s) | Tokens | PP tok/s | TG tok/s | Draft Acc        | Correct
+  ----+--------------+--------+----------+--------+----------+----------+------------------+--------
+   1  | algorithm    | stop   |   35.75  |   607  |   27.6   |   17.3   | 278/295 (94.2%)  | True
+   1  | debugging    | length |  129.79  |  1979  |   38.4   |   15.3   | 684/855 (80.0%)  | False
+   1  | quantization | length |  127.88  |  1982  |   31.1   |   15.6   | 712/822 (86.6%)  | False
+   1  | reasoning    | stop   |    6.94  |   112  |   55.8   |   18.1   |  53/55  (96.4%)  | True
+   2  | algorithm    | stop   |   46.22  |   764  |   28.2   |   16.8   | 341/370 (92.2%)  | True
+   2  | debugging    | length |  127.27  |  1978  |   35.9   |   15.6   | 703/868 (81.0%)  | False
+   2  | quantization | stop   |  116.71  |  1873  |   36.4   |   16.1   | 731/833 (87.8%)  | True
+   2  | reasoning    | stop   |   10.83  |   182  |   22.6   |   17.1   |  82/86  (95.3%)  | True
+   3  | algorithm    | stop   |   74.99  |  1241  |   28.6   |   16.7   | 550/590 (93.2%)  | True
+   3  | debugging    | stop   |   95.79  |  1491  |   33.1   |   15.7   | 554/642 (86.3%)  | True
+   3  | quantization | stop   |  102.46  |  1599  |   34.7   |   15.7   | 618/700 (88.3%)  | True
+   3  | reasoning    | stop   |    5.76  |    98  |   24.5   |   17.5   |  47/49  (95.9%)  | True
 
----------------------------------------------------------------
-CROSS-PLATFORM MATRIX STATUS
----------------------------------------------------------------
-  - M5 Pro CPU:     Completed (59.93 ms, 93.65%, 959/1024)
-  - M5 Pro MPS:     Completed (1,737.49 ms, 93.26%, 955/1024)
-  - RTX Laptop CPU: Pending   (run: python train_classifier.py --device cpu)
-  - RTX 3060 CUDA:  Pending   (run: python train_classifier.py --device cuda)
+=================================================================
+PART 2: TERNARY MATH DEMOS & STE CLASSIFIER (M5 PRO CPU vs. MPS)
+=================================================================
+  1. Ternary quantization (1024x1024): MSE = 0.002111, FP16 = 2,097,152 B, scales = 16,384 B
+  2. Base-3 packing (5 weights/byte):  2,000,000 B -> 200,000 B (10.0x, exact round-trip = True)
+  3. Orthogonal rotation:              MSE 0.010938 -> 0.008646 (-21.0% error reduction)
+  4. STE classifier (100 epochs, seed 42, identical CPU-seeded init):
+     - M5 Pro CPU:    59.93 ms | Loss 0.5891 -> 0.1948 | 959/1024 (93.65%)
+     - M5 Pro MPS: 1,737.49 ms | Loss 0.5891 -> 0.1924 | 955/1024 (93.26%)
+
+=================================================================
+CROSS-PLATFORM BENCHMARK MATRIX STATUS
+=================================================================
+  - M5 Pro 64 GB (MTP OFF):      COMPLETED (15.03 tok/s, 8/12 stop, 8/8 correct, 7.25 GiB RSS)
+  - M5 Pro 64 GB (MTP ON):       COMPLETED (16.42 tok/s, 9/12 stop, 9/9 correct, 8.65 GiB RSS, 86.8% draft acc)
+  - RTX 3060 6 GB (MTP OFF/ON):  PENDING   (run on RTX laptop with matching PTQ1_0-mtp & c=2048)
+
+SAVED ARTIFACTS:
+  - bonsai-ternary-lab/results/mac_off.json
+  - bonsai-ternary-lab/results/mac_on.json
+  - bonsai-ternary-lab/results/mac_off_server.log
+  - bonsai-ternary-lab/results/mac_on_server.log
+  - bonsai-ternary-lab/results/latency.png
+  - bonsai-ternary-lab/results/task_success.png
+  - bonsai-ternary-lab/results/results.txt
