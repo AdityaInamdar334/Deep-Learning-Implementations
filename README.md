@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-130-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-131-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -69,6 +69,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Nanbeige Local Agent Companion Lab](./nanbeige-local-agent) | Live Apple M5 Pro (`llama-server`, Metal) benchmark of `Nanbeige4.3-3B-GGUF:Q6_K` across 5 tool-calling tasks × 3 repeats (`15/15` grounded tool runs, `3/15` strict-JSON passes at `9.64s` median vs `12/15` markdown-fenced JSON failures), full article, plots, `LoopedTransformer` demo, and `6/6` tests. |
 | [Mini Research-Agent Lab](./research_agent_lab) | Mini-Frontier-Lab-inspired controlled hyperparameter search over a 108-config grid on RTX 3060 6 GB (3 paired seeds, `qwen2.5:3b` via Ollama): `local` (`2.3289`) and `explore` (`2.3326`) beat `random` (`2.3430`) and `agent` (`2.3549`, `72.7%` fallback rate), with full logs, plot, and `3/3` tests. |
 | [CPU vs GPU Document Parsing Lab](./ocr_benchmark_lab) | Cold-process single-PDF benchmark (`270/270` runs on 30 synthetic invoices × 3 repeats, Ryzen 7 5800H & RTX 3060 6 GB): `ocria-nano` CPU (`1.11–1.27 s`, `~350 MB` RSS) vs CPU-staged `PaddleOCR-VL v1.8` GPU (`28.02–28.22 s`, `3.82 GiB` VRAM, OOM & CUDA hang fixes); both reach `0.0000` clean CER and `360/360` exact table rows. |
+| [LightOnOCR-3 vs OCRia vs PaddleOCR-VL Lab](./lighton_ocr_lab) | Warm & cold OCR VLM benchmark (`450/450` runs on RTX 3060 6 GB across 30 parity invoices + 24 hard PDFs): `LightOnOCR-3-1B` (`2.72–3.06 GiB` VRAM, `5.5–16.3 s`) & `PaddleOCR-VL v1.8` (`4.0–4.1 GiB`, `3.35–11.1 s`) hold `100%` recall on noisy receipts where CPU `ocria-nano` drops to `57.1%`, while `LightOnOCR-3-1B-grounding` leads mixed math/code/7.5pt fine print (`88.9%` vs Paddle `66.7%`). |
 
 ### Model architectures and representation learning
 
@@ -292,6 +293,7 @@ Deep-Learning-Implementations/
 ├── latent-lab/
 ├── lean4_proofs_to_programs_lab/
 ├── least-privilege-agent-lab/
+├── lighton_ocr_lab/
 ├── linear_algebra_visual_lab/
 ├── linear-factor-lab/
 ├── llm-batching-goodput-figures/

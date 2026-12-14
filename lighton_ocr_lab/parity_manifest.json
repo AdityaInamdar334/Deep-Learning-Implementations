@@ -1,0 +1,452 @@
+[
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/00_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1000\nService Amount\nStorage 874.00\nCompute 404.00\nSupport 786.00\nNetwork 921.00\nTotal 2985.00",
+    "fields": [
+      "Invoice reference INV-1000",
+      "Storage 874.00",
+      "Compute 404.00",
+      "Support 786.00",
+      "Network 921.00",
+      "Total 2985.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/00_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1000\nService Amount\nStorage 874.00\nCompute 404.00\nSupport 786.00\nNetwork 921.00\nTotal 2985.00",
+    "fields": [
+      "Invoice reference INV-1000",
+      "Storage 874.00",
+      "Compute 404.00",
+      "Support 786.00",
+      "Network 921.00",
+      "Total 2985.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/00_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1000\nService Amount\nStorage 874.00\nCompute 404.00\nSupport 786.00\nNetwork 921.00\nTotal 2985.00",
+    "fields": [
+      "Invoice reference INV-1000",
+      "Storage 874.00",
+      "Compute 404.00",
+      "Support 786.00",
+      "Network 921.00",
+      "Total 2985.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/01_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1001\nService Amount\nStorage 147.00\nCompute 592.00\nSupport 877.00\nNetwork 831.00\nTotal 2447.00",
+    "fields": [
+      "Invoice reference INV-1001",
+      "Storage 147.00",
+      "Compute 592.00",
+      "Support 877.00",
+      "Network 831.00",
+      "Total 2447.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/01_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1001\nService Amount\nStorage 147.00\nCompute 592.00\nSupport 877.00\nNetwork 831.00\nTotal 2447.00",
+    "fields": [
+      "Invoice reference INV-1001",
+      "Storage 147.00",
+      "Compute 592.00",
+      "Support 877.00",
+      "Network 831.00",
+      "Total 2447.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/01_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1001\nService Amount\nStorage 147.00\nCompute 592.00\nSupport 877.00\nNetwork 831.00\nTotal 2447.00",
+    "fields": [
+      "Invoice reference INV-1001",
+      "Storage 147.00",
+      "Compute 592.00",
+      "Support 877.00",
+      "Network 831.00",
+      "Total 2447.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/02_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1002\nService Amount\nStorage 988.00\nCompute 893.00\nSupport 980.00\nNetwork 879.00\nTotal 3740.00",
+    "fields": [
+      "Invoice reference INV-1002",
+      "Storage 988.00",
+      "Compute 893.00",
+      "Support 980.00",
+      "Network 879.00",
+      "Total 3740.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/02_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1002\nService Amount\nStorage 988.00\nCompute 893.00\nSupport 980.00\nNetwork 879.00\nTotal 3740.00",
+    "fields": [
+      "Invoice reference INV-1002",
+      "Storage 988.00",
+      "Compute 893.00",
+      "Support 980.00",
+      "Network 879.00",
+      "Total 3740.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/02_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1002\nService Amount\nStorage 988.00\nCompute 893.00\nSupport 980.00\nNetwork 879.00\nTotal 3740.00",
+    "fields": [
+      "Invoice reference INV-1002",
+      "Storage 988.00",
+      "Compute 893.00",
+      "Support 980.00",
+      "Network 879.00",
+      "Total 3740.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/03_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1003\nService Amount\nStorage 253.00\nCompute 616.00\nSupport 567.00\nNetwork 143.00\nTotal 1579.00",
+    "fields": [
+      "Invoice reference INV-1003",
+      "Storage 253.00",
+      "Compute 616.00",
+      "Support 567.00",
+      "Network 143.00",
+      "Total 1579.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/03_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1003\nService Amount\nStorage 253.00\nCompute 616.00\nSupport 567.00\nNetwork 143.00\nTotal 1579.00",
+    "fields": [
+      "Invoice reference INV-1003",
+      "Storage 253.00",
+      "Compute 616.00",
+      "Support 567.00",
+      "Network 143.00",
+      "Total 1579.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/03_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1003\nService Amount\nStorage 253.00\nCompute 616.00\nSupport 567.00\nNetwork 143.00\nTotal 1579.00",
+    "fields": [
+      "Invoice reference INV-1003",
+      "Storage 253.00",
+      "Compute 616.00",
+      "Support 567.00",
+      "Network 143.00",
+      "Total 1579.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/04_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1004\nService Amount\nStorage 251.00\nCompute 320.00\nSupport 115.00\nNetwork 748.00\nTotal 1434.00",
+    "fields": [
+      "Invoice reference INV-1004",
+      "Storage 251.00",
+      "Compute 320.00",
+      "Support 115.00",
+      "Network 748.00",
+      "Total 1434.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/04_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1004\nService Amount\nStorage 251.00\nCompute 320.00\nSupport 115.00\nNetwork 748.00\nTotal 1434.00",
+    "fields": [
+      "Invoice reference INV-1004",
+      "Storage 251.00",
+      "Compute 320.00",
+      "Support 115.00",
+      "Network 748.00",
+      "Total 1434.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/04_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1004\nService Amount\nStorage 251.00\nCompute 320.00\nSupport 115.00\nNetwork 748.00\nTotal 1434.00",
+    "fields": [
+      "Invoice reference INV-1004",
+      "Storage 251.00",
+      "Compute 320.00",
+      "Support 115.00",
+      "Network 748.00",
+      "Total 1434.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/05_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1005\nService Amount\nStorage 647.00\nCompute 271.00\nSupport 769.00\nNetwork 377.00\nTotal 2064.00",
+    "fields": [
+      "Invoice reference INV-1005",
+      "Storage 647.00",
+      "Compute 271.00",
+      "Support 769.00",
+      "Network 377.00",
+      "Total 2064.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/05_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1005\nService Amount\nStorage 647.00\nCompute 271.00\nSupport 769.00\nNetwork 377.00\nTotal 2064.00",
+    "fields": [
+      "Invoice reference INV-1005",
+      "Storage 647.00",
+      "Compute 271.00",
+      "Support 769.00",
+      "Network 377.00",
+      "Total 2064.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/05_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1005\nService Amount\nStorage 647.00\nCompute 271.00\nSupport 769.00\nNetwork 377.00\nTotal 2064.00",
+    "fields": [
+      "Invoice reference INV-1005",
+      "Storage 647.00",
+      "Compute 271.00",
+      "Support 769.00",
+      "Network 377.00",
+      "Total 2064.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/06_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1006\nService Amount\nStorage 822.00\nCompute 597.00\nSupport 851.00\nNetwork 92.00\nTotal 2362.00",
+    "fields": [
+      "Invoice reference INV-1006",
+      "Storage 822.00",
+      "Compute 597.00",
+      "Support 851.00",
+      "Network 92.00",
+      "Total 2362.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/06_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1006\nService Amount\nStorage 822.00\nCompute 597.00\nSupport 851.00\nNetwork 92.00\nTotal 2362.00",
+    "fields": [
+      "Invoice reference INV-1006",
+      "Storage 822.00",
+      "Compute 597.00",
+      "Support 851.00",
+      "Network 92.00",
+      "Total 2362.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/06_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1006\nService Amount\nStorage 822.00\nCompute 597.00\nSupport 851.00\nNetwork 92.00\nTotal 2362.00",
+    "fields": [
+      "Invoice reference INV-1006",
+      "Storage 822.00",
+      "Compute 597.00",
+      "Support 851.00",
+      "Network 92.00",
+      "Total 2362.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/07_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1007\nService Amount\nStorage 341.00\nCompute 980.00\nSupport 164.00\nNetwork 414.00\nTotal 1899.00",
+    "fields": [
+      "Invoice reference INV-1007",
+      "Storage 341.00",
+      "Compute 980.00",
+      "Support 164.00",
+      "Network 414.00",
+      "Total 1899.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/07_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1007\nService Amount\nStorage 341.00\nCompute 980.00\nSupport 164.00\nNetwork 414.00\nTotal 1899.00",
+    "fields": [
+      "Invoice reference INV-1007",
+      "Storage 341.00",
+      "Compute 980.00",
+      "Support 164.00",
+      "Network 414.00",
+      "Total 1899.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/07_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1007\nService Amount\nStorage 341.00\nCompute 980.00\nSupport 164.00\nNetwork 414.00\nTotal 1899.00",
+    "fields": [
+      "Invoice reference INV-1007",
+      "Storage 341.00",
+      "Compute 980.00",
+      "Support 164.00",
+      "Network 414.00",
+      "Total 1899.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/08_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1008\nService Amount\nStorage 242.00\nCompute 389.00\nSupport 995.00\nNetwork 394.00\nTotal 2020.00",
+    "fields": [
+      "Invoice reference INV-1008",
+      "Storage 242.00",
+      "Compute 389.00",
+      "Support 995.00",
+      "Network 394.00",
+      "Total 2020.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/08_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1008\nService Amount\nStorage 242.00\nCompute 389.00\nSupport 995.00\nNetwork 394.00\nTotal 2020.00",
+    "fields": [
+      "Invoice reference INV-1008",
+      "Storage 242.00",
+      "Compute 389.00",
+      "Support 995.00",
+      "Network 394.00",
+      "Total 2020.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/08_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1008\nService Amount\nStorage 242.00\nCompute 389.00\nSupport 995.00\nNetwork 394.00\nTotal 2020.00",
+    "fields": [
+      "Invoice reference INV-1008",
+      "Storage 242.00",
+      "Compute 389.00",
+      "Support 995.00",
+      "Network 394.00",
+      "Total 2020.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/09_digital.pdf",
+    "kind": "digital",
+    "reference": "Invoice reference INV-1009\nService Amount\nStorage 484.00\nCompute 637.00\nSupport 392.00\nNetwork 283.00\nTotal 1796.00",
+    "fields": [
+      "Invoice reference INV-1009",
+      "Storage 484.00",
+      "Compute 637.00",
+      "Support 392.00",
+      "Network 283.00",
+      "Total 1796.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/09_scan.pdf",
+    "kind": "scan",
+    "reference": "Invoice reference INV-1009\nService Amount\nStorage 484.00\nCompute 637.00\nSupport 392.00\nNetwork 283.00\nTotal 1796.00",
+    "fields": [
+      "Invoice reference INV-1009",
+      "Storage 484.00",
+      "Compute 637.00",
+      "Support 392.00",
+      "Network 283.00",
+      "Total 1796.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  },
+  {
+    "file": "/home/home/Deep Learning Implementations/ocr_benchmark_lab/dataset/09_degraded.pdf",
+    "kind": "degraded",
+    "reference": "Invoice reference INV-1009\nService Amount\nStorage 484.00\nCompute 637.00\nSupport 392.00\nNetwork 283.00\nTotal 1796.00",
+    "fields": [
+      "Invoice reference INV-1009",
+      "Storage 484.00",
+      "Compute 637.00",
+      "Support 392.00",
+      "Network 283.00",
+      "Total 1796.00"
+    ],
+    "pages": 1,
+    "suite": "parity"
+  }
+]

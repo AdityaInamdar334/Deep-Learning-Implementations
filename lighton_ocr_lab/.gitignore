@@ -1,0 +1,16 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Smoke test outputs & local model caches
+smoke_results/
+*.safetensors
+*.bin
+
+# OS files
+.DS_Store

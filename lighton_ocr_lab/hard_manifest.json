@@ -1,0 +1,416 @@
+[
+  {
+    "file": "hard_dataset/00_two_column.pdf",
+    "kind": "two_column",
+    "suite": "hard",
+    "reference": "Quarterly Operations Brief Q1 2024 Report ID OPS-2000\n1. Revenue and Margin Summary\nTotal quarterly revenue reached $194.4M, representing a gross margin of 25.9%. Enterprise cloud contracts accounted for the primary expansion across North America. Active engineering headcount ended at 588. Operating discipline reduced unit compute costs while sustaining uptime targets.\n2. Capital Outlook and Risk\nPlanned capital expenditure is $60.0M, focused on edge inference capacity and regional storage redundancy upgrades. Annualized customer churn held at 2.6%. Committed contract backlog stands at $149M, providing strong visibility into next year. Foreign exchange hedging remains active.",
+    "fields": [
+      "OPS-2000",
+      "$194.4M",
+      "25.9%",
+      "headcount ended at 588",
+      "$60.0M",
+      "2.6%",
+      "$149M"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/00_dense_table.pdf",
+    "kind": "dense_table",
+    "suite": "hard",
+    "reference": "FY2024 Regional Revenue Breakdown Table FIN-3000\nRegion Q1 ($M) Q2 ($M) Q3 ($M) Q4 ($M) YoY\nNorth America 15.8 28.9 (16.7) 23.9 -0.4%\nEurope 13.0 48.5 25.9 13.3 +0.5%\nAsia Pacific 50.2 28.0 82.8 36.9 +14.3%\nLatin America 41.1 20.4 48.1 68.9 +7.1%\nMiddle East 65.3 22.1 23.6 22.8 +7.2%\nTotal 185.4 147.9 163.7 165.8 +13.1%\nNote: Parentheses indicate net adjustments. Audit Ref AUD-3100.",
+    "fields": [
+      "FIN-3000",
+      "AUD-3100",
+      "North America 15.8",
+      "(16.7)",
+      "Europe 13.0",
+      "Asia Pacific 50.2",
+      "Latin America 41.1",
+      "Middle East 65.3",
+      "Total 185.4",
+      "+13.1%"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/00_noisy_receipt.pdf",
+    "kind": "noisy_receipt",
+    "suite": "hard",
+    "reference": "NORTHSTAR HARDWARE #400\n418 INDUSTRIAL WAY SUITE B\nDATE 2026-11-10 14:20\nRECEIPT TXN-8800-K9\nITEM QTY TOTAL\nSKU-101 HEX BOLT PACK 5 $49.95\nSKU-205 EPOXY ADHESIVE 1 $16.20\nSKU-319 SANDING DISCS 4 $51.48\nSKU-442 WORK GLOVES L 1 $13.91\nSUBTOTAL $131.54\nTAX 8.25% $10.85\nTOTAL DUE $142.39\nAUTH CODE 731000",
+    "fields": [
+      "TXN-8800-K9",
+      "SKU-101",
+      "SKU-442",
+      "$131.54",
+      "$10.85",
+      "$142.39",
+      "731000"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/00_mixed_fineprint.pdf",
+    "kind": "mixed_fineprint",
+    "suite": "hard",
+    "reference": "Technical Specification SPEC-5000: Quantized Attention Kernel\n1. Complexity and Convergence: The fused block-sparse operator runs in O(n log n) time\nwith learning rate lr = 3e-4, stability constant eps = 1e-8, and L = 20 layers.\n2. Reference Formula: Loss(x, y) = -sum_k y_k * log(softmax(z_k)) + 0.01 * ||W||_2^2\n3. Configuration Snippet:\ndef configure_kernel(layers=20, eps=1e-8):\n    return dict(dtype='bfloat16', lr=3e-4, clip_norm=1.0)\nLEGAL NOTICE (Section 14.2(b)): Unauthorized redistribution outside approved evaluation clusters\nincurs liquidated damages of $36,000 per incident under Agreement REF-5500.\nAll benchmark metrics must report cold-start and warm steady-state latencies separately.",
+    "fields": [
+      "SPEC-5000",
+      "O(n log n)",
+      "lr = 3e-4",
+      "eps = 1e-8",
+      "||W||_2^2",
+      "layers=20",
+      "Section 14.2(b)",
+      "$36,000",
+      "REF-5500"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/01_two_column.pdf",
+    "kind": "two_column",
+    "suite": "hard",
+    "reference": "Quarterly Operations Brief Q2 2024 Report ID OPS-2001\n1. Revenue and Margin Summary\nTotal quarterly revenue reached $417.4M, representing a gross margin of 32.1%. Enterprise cloud contracts accounted for the primary expansion across North America. Active engineering headcount ended at 962. Operating discipline reduced unit compute costs while sustaining uptime targets.\n2. Capital Outlook and Risk\nPlanned capital expenditure is $74.0M, focused on edge inference capacity and regional storage redundancy upgrades. Annualized customer churn held at 2.5%. Committed contract backlog stands at $72M, providing strong visibility into next year. Foreign exchange hedging remains active.",
+    "fields": [
+      "OPS-2001",
+      "$417.4M",
+      "32.1%",
+      "headcount ended at 962",
+      "$74.0M",
+      "2.5%",
+      "$72M"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/01_dense_table.pdf",
+    "kind": "dense_table",
+    "suite": "hard",
+    "reference": "FY2025 Regional Revenue Breakdown Table FIN-3001\nRegion Q1 ($M) Q2 ($M) Q3 ($M) Q4 ($M) YoY\nNorth America 17.6 39.0 12.3 35.5 +16.1%\nEurope 69.6 51.0 (16.8) 49.4 +11.2%\nAsia Pacific 23.6 59.0 51.6 56.5 -2.2%\nLatin America 69.7 27.7 36.9 31.9 -0.4%\nMiddle East 27.0 74.5 67.2 14.5 +10.1%\nTotal 207.5 251.2 151.2 187.8 +3.1%\nNote: Parentheses indicate net adjustments. Audit Ref AUD-3101.",
+    "fields": [
+      "FIN-3001",
+      "AUD-3101",
+      "North America 17.6",
+      "Europe 69.6",
+      "(16.8)",
+      "Asia Pacific 23.6",
+      "Latin America 69.7",
+      "Middle East 27.0",
+      "Total 207.5",
+      "+3.1%"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/01_noisy_receipt.pdf",
+    "kind": "noisy_receipt",
+    "suite": "hard",
+    "reference": "NORTHSTAR HARDWARE #401\n418 INDUSTRIAL WAY SUITE B\nDATE 2026-11-11 14:21\nRECEIPT TXN-8801-K9\nITEM QTY TOTAL\nSKU-102 HEX BOLT PACK 4 $56.56\nSKU-206 EPOXY ADHESIVE 2 $34.06\nSKU-320 SANDING DISCS 2 $34.78\nSKU-443 WORK GLOVES L 2 $26.28\nSUBTOTAL $151.68\nTAX 8.25% $12.51\nTOTAL DUE $164.19\nAUTH CODE 731137",
+    "fields": [
+      "TXN-8801-K9",
+      "SKU-102",
+      "SKU-443",
+      "$151.68",
+      "$12.51",
+      "$164.19",
+      "731137"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/01_mixed_fineprint.pdf",
+    "kind": "mixed_fineprint",
+    "suite": "hard",
+    "reference": "Technical Specification SPEC-5001: Quantized Attention Kernel\n1. Complexity and Convergence: The fused block-sparse operator runs in O(n log n) time\nwith learning rate lr = 5e-4, stability constant eps = 1e-6, and L = 25 layers.\n2. Reference Formula: Loss(x, y) = -sum_k y_k * log(softmax(z_k)) + 0.01 * ||W||_2^2\n3. Configuration Snippet:\ndef configure_kernel(layers=25, eps=1e-6):\n    return dict(dtype='bfloat16', lr=5e-4, clip_norm=1.0)\nLEGAL NOTICE (Section 14.3(b)): Unauthorized redistribution outside approved evaluation clusters\nincurs liquidated damages of $60,000 per incident under Agreement REF-5501.\nAll benchmark metrics must report cold-start and warm steady-state latencies separately.",
+    "fields": [
+      "SPEC-5001",
+      "O(n log n)",
+      "lr = 5e-4",
+      "eps = 1e-6",
+      "||W||_2^2",
+      "layers=25",
+      "Section 14.3(b)",
+      "$60,000",
+      "REF-5501"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/02_two_column.pdf",
+    "kind": "two_column",
+    "suite": "hard",
+    "reference": "Quarterly Operations Brief Q3 2025 Report ID OPS-2002\n1. Revenue and Margin Summary\nTotal quarterly revenue reached $195.4M, representing a gross margin of 29.3%. Enterprise cloud contracts accounted for the primary expansion across North America. Active engineering headcount ended at 776. Operating discipline reduced unit compute costs while sustaining uptime targets.\n2. Capital Outlook and Risk\nPlanned capital expenditure is $25.0M, focused on edge inference capacity and regional storage redundancy upgrades. Annualized customer churn held at 3.2%. Committed contract backlog stands at $229M, providing strong visibility into next year. Foreign exchange hedging remains active.",
+    "fields": [
+      "OPS-2002",
+      "$195.4M",
+      "29.3%",
+      "headcount ended at 776",
+      "$25.0M",
+      "3.2%",
+      "$229M"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/02_dense_table.pdf",
+    "kind": "dense_table",
+    "suite": "hard",
+    "reference": "FY2026 Regional Revenue Breakdown Table FIN-3002\nRegion Q1 ($M) Q2 ($M) Q3 ($M) Q4 ($M) YoY\nNorth America 75.4 65.5 46.0 28.4 +13.5%\nEurope 92.5 47.5 82.6 15.0 +8.4%\nAsia Pacific 28.7 53.0 (11.4) 83.0 +20.0%\nLatin America 39.1 22.7 50.6 71.4 +14.6%\nMiddle East 15.0 32.6 33.1 51.1 +19.8%\nTotal 250.7 221.3 200.9 248.9 +5.6%\nNote: Parentheses indicate net adjustments. Audit Ref AUD-3102.",
+    "fields": [
+      "FIN-3002",
+      "AUD-3102",
+      "North America 75.4",
+      "Europe 92.5",
+      "Asia Pacific 28.7",
+      "(11.4)",
+      "Latin America 39.1",
+      "Middle East 15.0",
+      "Total 250.7",
+      "+5.6%"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/02_noisy_receipt.pdf",
+    "kind": "noisy_receipt",
+    "suite": "hard",
+    "reference": "NORTHSTAR HARDWARE #402\n418 INDUSTRIAL WAY SUITE B\nDATE 2026-11-12 14:22\nRECEIPT TXN-8802-K9\nITEM QTY TOTAL\nSKU-103 HEX BOLT PACK 5 $64.00\nSKU-207 EPOXY ADHESIVE 3 $44.49\nSKU-321 SANDING DISCS 2 $31.50\nSKU-444 WORK GLOVES L 2 $36.32\nSUBTOTAL $176.31\nTAX 8.25% $14.55\nTOTAL DUE $190.86\nAUTH CODE 731274",
+    "fields": [
+      "TXN-8802-K9",
+      "SKU-103",
+      "SKU-444",
+      "$176.31",
+      "$14.55",
+      "$190.86",
+      "731274"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/02_mixed_fineprint.pdf",
+    "kind": "mixed_fineprint",
+    "suite": "hard",
+    "reference": "Technical Specification SPEC-5002: Quantized Attention Kernel\n1. Complexity and Convergence: The fused block-sparse operator runs in O(n log n) time\nwith learning rate lr = 5e-4, stability constant eps = 1e-6, and L = 32 layers.\n2. Reference Formula: Loss(x, y) = -sum_k y_k * log(softmax(z_k)) + 0.01 * ||W||_2^2\n3. Configuration Snippet:\ndef configure_kernel(layers=32, eps=1e-6):\n    return dict(dtype='bfloat16', lr=5e-4, clip_norm=1.0)\nLEGAL NOTICE (Section 14.4(b)): Unauthorized redistribution outside approved evaluation clusters\nincurs liquidated damages of $78,000 per incident under Agreement REF-5502.\nAll benchmark metrics must report cold-start and warm steady-state latencies separately.",
+    "fields": [
+      "SPEC-5002",
+      "O(n log n)",
+      "lr = 5e-4",
+      "eps = 1e-6",
+      "||W||_2^2",
+      "layers=32",
+      "Section 14.4(b)",
+      "$78,000",
+      "REF-5502"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/03_two_column.pdf",
+    "kind": "two_column",
+    "suite": "hard",
+    "reference": "Quarterly Operations Brief Q4 2025 Report ID OPS-2003\n1. Revenue and Margin Summary\nTotal quarterly revenue reached $353.4M, representing a gross margin of 33.4%. Enterprise cloud contracts accounted for the primary expansion across North America. Active engineering headcount ended at 630. Operating discipline reduced unit compute costs while sustaining uptime targets.\n2. Capital Outlook and Risk\nPlanned capital expenditure is $59.0M, focused on edge inference capacity and regional storage redundancy upgrades. Annualized customer churn held at 1.5%. Committed contract backlog stands at $214M, providing strong visibility into next year. Foreign exchange hedging remains active.",
+    "fields": [
+      "OPS-2003",
+      "$353.4M",
+      "33.4%",
+      "headcount ended at 630",
+      "$59.0M",
+      "1.5%",
+      "$214M"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/03_dense_table.pdf",
+    "kind": "dense_table",
+    "suite": "hard",
+    "reference": "FY2024 Regional Revenue Breakdown Table FIN-3003\nRegion Q1 ($M) Q2 ($M) Q3 ($M) Q4 ($M) YoY\nNorth America 19.5 81.9 61.8 29.6 +17.0%\nEurope 61.4 80.7 62.8 72.0 +16.9%\nAsia Pacific 40.6 20.0 86.5 21.7 +9.4%\nLatin America 94.3 41.1 (6.4) 43.7 +16.0%\nMiddle East 36.7 18.1 61.4 33.5 -3.4%\nTotal 252.5 241.8 266.1 200.5 +2.3%\nNote: Parentheses indicate net adjustments. Audit Ref AUD-3103.",
+    "fields": [
+      "FIN-3003",
+      "AUD-3103",
+      "North America 19.5",
+      "Europe 61.4",
+      "Asia Pacific 40.6",
+      "Latin America 94.3",
+      "(6.4)",
+      "Middle East 36.7",
+      "Total 252.5",
+      "+2.3%"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/03_noisy_receipt.pdf",
+    "kind": "noisy_receipt",
+    "suite": "hard",
+    "reference": "NORTHSTAR HARDWARE #403\n418 INDUSTRIAL WAY SUITE B\nDATE 2026-11-13 14:23\nRECEIPT TXN-8803-K9\nITEM QTY TOTAL\nSKU-104 HEX BOLT PACK 1 $8.20\nSKU-208 EPOXY ADHESIVE 3 $34.14\nSKU-322 SANDING DISCS 3 $38.40\nSKU-445 WORK GLOVES L 2 $27.68\nSUBTOTAL $108.42\nTAX 8.25% $8.94\nTOTAL DUE $117.36\nAUTH CODE 731411",
+    "fields": [
+      "TXN-8803-K9",
+      "SKU-104",
+      "SKU-445",
+      "$108.42",
+      "$8.94",
+      "$117.36",
+      "731411"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/03_mixed_fineprint.pdf",
+    "kind": "mixed_fineprint",
+    "suite": "hard",
+    "reference": "Technical Specification SPEC-5003: Quantized Attention Kernel\n1. Complexity and Convergence: The fused block-sparse operator runs in O(n log n) time\nwith learning rate lr = 2e-4, stability constant eps = 1e-8, and L = 22 layers.\n2. Reference Formula: Loss(x, y) = -sum_k y_k * log(softmax(z_k)) + 0.01 * ||W||_2^2\n3. Configuration Snippet:\ndef configure_kernel(layers=22, eps=1e-8):\n    return dict(dtype='bfloat16', lr=2e-4, clip_norm=1.0)\nLEGAL NOTICE (Section 14.5(b)): Unauthorized redistribution outside approved evaluation clusters\nincurs liquidated damages of $29,000 per incident under Agreement REF-5503.\nAll benchmark metrics must report cold-start and warm steady-state latencies separately.",
+    "fields": [
+      "SPEC-5003",
+      "O(n log n)",
+      "lr = 2e-4",
+      "eps = 1e-8",
+      "||W||_2^2",
+      "layers=22",
+      "Section 14.5(b)",
+      "$29,000",
+      "REF-5503"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/04_two_column.pdf",
+    "kind": "two_column",
+    "suite": "hard",
+    "reference": "Quarterly Operations Brief Q1 2026 Report ID OPS-2004\n1. Revenue and Margin Summary\nTotal quarterly revenue reached $130.4M, representing a gross margin of 32.4%. Enterprise cloud contracts accounted for the primary expansion across North America. Active engineering headcount ended at 643. Operating discipline reduced unit compute costs while sustaining uptime targets.\n2. Capital Outlook and Risk\nPlanned capital expenditure is $40.0M, focused on edge inference capacity and regional storage redundancy upgrades. Annualized customer churn held at 2.4%. Committed contract backlog stands at $92M, providing strong visibility into next year. Foreign exchange hedging remains active.",
+    "fields": [
+      "OPS-2004",
+      "$130.4M",
+      "32.4%",
+      "headcount ended at 643",
+      "$40.0M",
+      "2.4%",
+      "$92M"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/04_dense_table.pdf",
+    "kind": "dense_table",
+    "suite": "hard",
+    "reference": "FY2025 Regional Revenue Breakdown Table FIN-3004\nRegion Q1 ($M) Q2 ($M) Q3 ($M) Q4 ($M) YoY\nNorth America 44.9 19.1 60.5 23.0 +6.9%\nEurope 39.6 69.8 25.1 92.3 -7.0%\nAsia Pacific 17.6 68.0 93.7 83.5 +18.5%\nLatin America 24.6 28.4 36.4 31.7 -3.7%\nMiddle East 37.3 43.3 (16.3) 79.0 -4.9%\nTotal 164.0 228.6 199.4 309.5 +8.8%\nNote: Parentheses indicate net adjustments. Audit Ref AUD-3104.",
+    "fields": [
+      "FIN-3004",
+      "AUD-3104",
+      "North America 44.9",
+      "Europe 39.6",
+      "Asia Pacific 17.6",
+      "Latin America 24.6",
+      "Middle East 37.3",
+      "(16.3)",
+      "Total 164.0",
+      "+8.8%"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/04_noisy_receipt.pdf",
+    "kind": "noisy_receipt",
+    "suite": "hard",
+    "reference": "NORTHSTAR HARDWARE #404\n418 INDUSTRIAL WAY SUITE B\nDATE 2026-11-14 14:24\nRECEIPT TXN-8804-K9\nITEM QTY TOTAL\nSKU-105 HEX BOLT PACK 2 $15.38\nSKU-209 EPOXY ADHESIVE 3 $66.27\nSKU-323 SANDING DISCS 4 $26.68\nSKU-446 WORK GLOVES L 2 $30.82\nSUBTOTAL $139.15\nTAX 8.25% $11.48\nTOTAL DUE $150.63\nAUTH CODE 731548",
+    "fields": [
+      "TXN-8804-K9",
+      "SKU-105",
+      "SKU-446",
+      "$139.15",
+      "$11.48",
+      "$150.63",
+      "731548"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/04_mixed_fineprint.pdf",
+    "kind": "mixed_fineprint",
+    "suite": "hard",
+    "reference": "Technical Specification SPEC-5004: Quantized Attention Kernel\n1. Complexity and Convergence: The fused block-sparse operator runs in O(n log n) time\nwith learning rate lr = 1e-4, stability constant eps = 1e-7, and L = 12 layers.\n2. Reference Formula: Loss(x, y) = -sum_k y_k * log(softmax(z_k)) + 0.01 * ||W||_2^2\n3. Configuration Snippet:\ndef configure_kernel(layers=12, eps=1e-7):\n    return dict(dtype='bfloat16', lr=1e-4, clip_norm=1.0)\nLEGAL NOTICE (Section 14.6(b)): Unauthorized redistribution outside approved evaluation clusters\nincurs liquidated damages of $91,000 per incident under Agreement REF-5504.\nAll benchmark metrics must report cold-start and warm steady-state latencies separately.",
+    "fields": [
+      "SPEC-5004",
+      "O(n log n)",
+      "lr = 1e-4",
+      "eps = 1e-7",
+      "||W||_2^2",
+      "layers=12",
+      "Section 14.6(b)",
+      "$91,000",
+      "REF-5504"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/05_two_column.pdf",
+    "kind": "two_column",
+    "suite": "hard",
+    "reference": "Quarterly Operations Brief Q2 2026 Report ID OPS-2005\n1. Revenue and Margin Summary\nTotal quarterly revenue reached $422.4M, representing a gross margin of 24.1%. Enterprise cloud contracts accounted for the primary expansion across North America. Active engineering headcount ended at 521. Operating discipline reduced unit compute costs while sustaining uptime targets.\n2. Capital Outlook and Risk\nPlanned capital expenditure is $75.0M, focused on edge inference capacity and regional storage redundancy upgrades. Annualized customer churn held at 1.2%. Committed contract backlog stands at $194M, providing strong visibility into next year. Foreign exchange hedging remains active.",
+    "fields": [
+      "OPS-2005",
+      "$422.4M",
+      "24.1%",
+      "headcount ended at 521",
+      "$75.0M",
+      "1.2%",
+      "$194M"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/05_dense_table.pdf",
+    "kind": "dense_table",
+    "suite": "hard",
+    "reference": "FY2026 Regional Revenue Breakdown Table FIN-3005\nRegion Q1 ($M) Q2 ($M) Q3 ($M) Q4 ($M) YoY\nNorth America 48.1 72.1 (16.2) 53.2 -1.8%\nEurope 93.0 55.0 20.2 73.3 -1.7%\nAsia Pacific 92.8 68.7 28.9 91.9 +1.4%\nLatin America 91.1 12.5 36.7 64.0 -0.1%\nMiddle East 39.8 20.6 62.3 82.3 +0.9%\nTotal 364.8 228.9 131.9 364.7 +10.7%\nNote: Parentheses indicate net adjustments. Audit Ref AUD-3105.",
+    "fields": [
+      "FIN-3005",
+      "AUD-3105",
+      "North America 48.1",
+      "(16.2)",
+      "Europe 93.0",
+      "Asia Pacific 92.8",
+      "Latin America 91.1",
+      "Middle East 39.8",
+      "Total 364.8",
+      "+10.7%"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/05_noisy_receipt.pdf",
+    "kind": "noisy_receipt",
+    "suite": "hard",
+    "reference": "NORTHSTAR HARDWARE #405\n418 INDUSTRIAL WAY SUITE B\nDATE 2026-11-15 14:25\nRECEIPT TXN-8805-K9\nITEM QTY TOTAL\nSKU-106 HEX BOLT PACK 2 $26.70\nSKU-210 EPOXY ADHESIVE 2 $36.98\nSKU-324 SANDING DISCS 3 $36.72\nSKU-447 WORK GLOVES L 1 $14.33\nSUBTOTAL $114.73\nTAX 8.25% $9.47\nTOTAL DUE $124.20\nAUTH CODE 731685",
+    "fields": [
+      "TXN-8805-K9",
+      "SKU-106",
+      "SKU-447",
+      "$114.73",
+      "$9.47",
+      "$124.20",
+      "731685"
+    ],
+    "pages": 1
+  },
+  {
+    "file": "hard_dataset/05_mixed_fineprint.pdf",
+    "kind": "mixed_fineprint",
+    "suite": "hard",
+    "reference": "Technical Specification SPEC-5005: Quantized Attention Kernel\n1. Complexity and Convergence: The fused block-sparse operator runs in O(n log n) time\nwith learning rate lr = 1e-4, stability constant eps = 1e-6, and L = 26 layers.\n2. Reference Formula: Loss(x, y) = -sum_k y_k * log(softmax(z_k)) + 0.01 * ||W||_2^2\n3. Configuration Snippet:\ndef configure_kernel(layers=26, eps=1e-6):\n    return dict(dtype='bfloat16', lr=1e-4, clip_norm=1.0)\nLEGAL NOTICE (Section 14.7(b)): Unauthorized redistribution outside approved evaluation clusters\nincurs liquidated damages of $37,000 per incident under Agreement REF-5505.\nAll benchmark metrics must report cold-start and warm steady-state latencies separately.",
+    "fields": [
+      "SPEC-5005",
+      "O(n log n)",
+      "lr = 1e-4",
+      "eps = 1e-6",
+      "||W||_2^2",
+      "layers=26",
+      "Section 14.7(b)",
+      "$37,000",
+      "REF-5505"
+    ],
+    "pages": 1
+  }
+]
