@@ -1,0 +1,9 @@
+<doctag><section_header_level_1><loc_40><loc_25><loc_386><loc_35>Technical Specification SPEC-5001: Quantized Attention Kernel</section_header_level_1>
+<unordered_list><list_item><loc_40><loc_48><loc_395><loc_68>1. Complexity and Convergence: The fused block-sparse operator runs in O(n log n) time with learning rate lr = 5e-4, stability constant eps = 1e-6, and L = 25 layers.</list_item>
+<list_item><loc_40><loc_75><loc_379><loc_83>2. Reference Formula: Loss(x, y) = -sum_k y_k * log(softmax(z_k)) + 0.01 * ||W||_2^2</list_item>
+<list_item><loc_40><loc_89><loc_140><loc_97>3. Configuration Snippet:</list_item>
+</unordered_list>
+<code><loc_40><loc_102><loc_459><loc_131><_Python_>def configure_kernel(layers=25, eps=1e-6):
+    return dict(dtype='bfloat16', lr=5e-4, clip_norm=1.0)
+</code>
+</doctag>

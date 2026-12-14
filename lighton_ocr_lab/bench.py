@@ -244,7 +244,7 @@ def run_warm(args, rows: list[dict], out_dir: Path):
             ]
 
         _, total_elapsed, peak_rss_mb, peak_gpu_mib = run_monitored_subprocess(
-            cmd, dict(os.environ), measure_gpu=True, timeout_s=max(600, len(jobs) * 90)
+            cmd, dict(os.environ), measure_gpu=True, timeout_s=max(900, len(jobs) * 200)
         )
         raw_results = json.loads(Path(out_json).read_text())
 
