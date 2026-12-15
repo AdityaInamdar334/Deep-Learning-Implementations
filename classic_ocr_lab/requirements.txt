@@ -1,0 +1,9 @@
+rapidocr
+onnxruntime
+easyocr
+torch
+torchvision
+pillow
+pypdfium2
+rapidfuzz
+psutil

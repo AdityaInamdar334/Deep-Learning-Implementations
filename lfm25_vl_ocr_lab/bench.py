@@ -1,0 +1,214 @@
+import argparse
+import json
+import os
+import re
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import psutil
+from rapidfuzz.distance import Levenshtein
+
+
+def raw_norm(s: str) -> str:
+    return " ".join(re.sub(r"[|*#`]", " ", s).split()).casefold()
+
+
+def clean_norm(s: str) -> str:
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", s)
+    t = re.sub(r"```[a-zA-Z0-9_+-]*", " ", t)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"[|*#`]", " ", t)
+    t = re.sub(r"(?:^|\s)-{3,}(?=\s|$)", " ", t)
+    return " ".join(t.split()).casefold()
+
+
+def score_text(row: dict, text: str) -> dict:
+    r_ref = raw_norm(row["reference"])
+    r_pred = raw_norm(text)
+    c_ref = clean_norm(row["reference"])
+    c_pred = clean_norm(text)
+    return {
+        "raw_cer": Levenshtein.distance(r_ref, r_pred) / len(r_ref),
+        "raw_field_recall": sum(raw_norm(f) in r_pred for f in row["fields"]) / len(row["fields"]),
+        "clean_cer": Levenshtein.distance(c_ref, c_pred) / len(c_ref),
+        "clean_field_recall": sum(clean_norm(f) in c_pred for f in row["fields"]) / len(row["fields"]),
+        "output_chars": len(text),
+    }
+
+
+def load_manifest(suite: str) -> list[dict]:
+    if suite == "parity":
+        src = Path("../ocr_benchmark_lab/manifest.json")
+        base = src.parent.resolve()
+        rows = json.loads(src.read_text())
+        for r in rows:
+            r["file"] = str((base / r["file"]).resolve())
+        return rows
+    src = Path("../lighton_ocr_lab/hard_manifest.json")
+    base = src.parent.resolve()
+    rows = json.loads(src.read_text())
+    for r in rows:
+        p = Path(r["file"])
+        r["file"] = str(p if p.is_absolute() else (base / p).resolve())
+    return rows
+
+
+def run_monitored_subprocess(cmd: list[str], env: dict, timeout_s: int = 300):
+    start = time.perf_counter()
+    peak_rss = 0
+    gpu_peak = None
+    with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+        proc = subprocess.Popen(cmd, stdout=stdout, stderr=stderr, env=env)
+        root = psutil.Process(proc.pid)
+        while proc.poll() is None:
+            if time.perf_counter() - start > timeout_s:
+                proc.kill()
+                proc.wait()
+                raise RuntimeError(f"Timeout after {timeout_s}s")
+            try:
+                rss = 0
+                for child in [root, *root.children(recursive=True)]:
+                    try:
+                        rss += child.memory_info().rss
+                    except psutil.Error:
+                        pass
+                peak_rss = max(peak_rss, rss)
+            except psutil.Error:
+                pass
+            try:
+                q = subprocess.check_output(
+                    ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits", "-i", "0"],
+                    text=True,
+                    timeout=3,
+                )
+                gpu_peak = max(gpu_peak or 0, int(q.strip()))
+            except (OSError, ValueError, subprocess.SubprocessError):
+                pass
+            time.sleep(0.15)
+        stdout.seek(0)
+        stderr.seek(0)
+        raw_out = stdout.read().decode(errors="replace")
+        raw_err = stderr.read().decode(errors="replace")
+        elapsed = time.perf_counter() - start
+        if proc.returncode:
+            raise RuntimeError(raw_err[-3000:] or raw_out[-3000:])
+    return raw_out, elapsed, (peak_rss / (1024 ** 2) if peak_rss else None), gpu_peak
+
+
+def run_cold(args, rows: list[dict], out_dir: Path):
+    metrics_path = out_dir / "metrics.jsonl"
+    for row in rows:
+        for repeat in range(args.repeats):
+            rec = {
+                "suite": args.suite,
+                "mode": "cold",
+                "backend": "lfm2.5-vl-3b-nf4",
+                "file": row["file"],
+                "kind": row["kind"],
+                "repeat": repeat,
+            }
+            try:
+                with tempfile.TemporaryDirectory() as tmp:
+                    out_json = str(Path(tmp) / "res.json")
+                    cmd = [args.python, "lfm25_worker.py", "--pdf", row["file"], "--out-json", out_json]
+                    _, elapsed, rss_mb, gpu_peak = run_monitored_subprocess(cmd, dict(os.environ), timeout_s=180)
+                    data = json.loads(Path(out_json).read_text())
+                    text = data["text"]
+                    rec.update(
+                        seconds=elapsed,
+                        load_seconds=data.get("load_seconds"),
+                        infer_seconds=data.get("seconds"),
+                        output_tokens=data.get("output_tokens"),
+                        tokens_per_sec=data.get("tokens_per_sec"),
+                        peak_sampled_process_rss_mb=rss_mb,
+                        peak_torch_vram_mib=data.get("peak_torch_vram_mib"),
+                        peak_sampled_device_vram_mib=max(
+                            [v for v in [gpu_peak, data.get("peak_device_vram_mib")] if v is not None],
+                            default=None,
+                        ),
+                    )
+                rec.update(score_text(row, text), status="ok")
+                (out_dir / f"{Path(row['file']).stem}_{repeat}.md").write_text(text)
+            except Exception as e:
+                rec.update(status="error", error=str(e))
+            with metrics_path.open("a") as f:
+                f.write(json.dumps(rec) + "\n")
+            print(rec, flush=True)
+
+
+def run_warm(args, rows: list[dict], out_dir: Path):
+    row_by_file = {r["file"]: r for r in rows}
+    jobs = [
+        {"file": row["file"], "repeat": repeat, "out_md": str(out_dir / f"{Path(row['file']).stem}_{repeat}.md")}
+        for row in rows
+        for repeat in range(args.repeats)
+    ]
+    metrics_path = out_dir / "metrics.jsonl"
+    with tempfile.TemporaryDirectory() as tmp:
+        batch_json = str(Path(tmp) / "jobs.json")
+        out_json = str(Path(tmp) / "results.json")
+        Path(batch_json).write_text(json.dumps(jobs))
+        cmd = [args.python, "lfm25_worker.py", "--batch-json", batch_json, "--out-json", out_json]
+        _, _, peak_rss_mb, peak_gpu_mib = run_monitored_subprocess(
+            cmd, dict(os.environ), timeout_s=max(600, len(jobs) * 90)
+        )
+        raw_results = json.loads(Path(out_json).read_text())
+
+    for item in raw_results:
+        row = row_by_file[item["file"]]
+        rec = {
+            "suite": args.suite,
+            "mode": "warm",
+            "backend": "lfm2.5-vl-3b-nf4",
+            "file": item["file"],
+            "kind": row["kind"],
+            "repeat": item["repeat"],
+            "status": item["status"],
+            "batch_peak_rss_mb": peak_rss_mb,
+            "batch_peak_device_vram_mib": peak_gpu_mib,
+        }
+        if item["status"] == "ok":
+            text = (out_dir / f"{Path(item['file']).stem}_{item['repeat']}.md").read_text()
+            rec.update(
+                seconds=item["seconds"],
+                load_seconds=item.get("load_seconds"),
+                output_tokens=item.get("output_tokens"),
+                tokens_per_sec=item.get("tokens_per_sec"),
+                peak_torch_vram_mib=item.get("peak_torch_vram_mib"),
+                peak_sampled_device_vram_mib=item.get("peak_device_vram_mib") or peak_gpu_mib,
+                peak_sampled_process_rss_mb=peak_rss_mb,
+            )
+            rec.update(score_text(row, text))
+        else:
+            rec["error"] = item.get("error", "unknown error")
+        with metrics_path.open("a") as f:
+            f.write(json.dumps(rec) + "\n")
+        print(rec, flush=True)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--suite", choices=["parity", "hard"], required=True)
+    p.add_argument("--mode", choices=["cold", "warm"], required=True)
+    p.add_argument("--limit", type=int)
+    p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--python", default=".venv/bin/python")
+    p.add_argument("--out-root", default="results")
+    args = p.parse_args()
+
+    rows = load_manifest(args.suite)
+    if args.limit:
+        rows = rows[: args.limit]
+
+    out_dir = Path(args.out_root) / args.suite / args.mode / "lfm2.5-vl-3b-nf4"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if args.mode == "cold":
+        run_cold(args, rows, out_dir)
+    else:
+        run_warm(args, rows, out_dir)
+
+
+if __name__ == "__main__":
+    main()

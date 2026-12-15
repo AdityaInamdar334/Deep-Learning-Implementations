@@ -1,0 +1,11 @@
+NORTHSTAR HARDWARE #403
+
+418 INDUSTRIAL WAY SUITE B
+
+DATE 2026-11-13 14:23
+
+RECEIPT TXN-8803-K9
+
+<table><tr><td>ITEM QTY TOTAL</td></tr><tr><td>SKU-104 HEX BOLT PACK 1$8.20</td></tr><tr><td>SKU-208 EPOXY ADHESIVE 3$34.14</td></tr><tr><td>SKU-322 SANDING DISCS 3$38.40</td></tr><tr><td>SKU-445 WORK GLOVES L 2$27.68</td></tr><tr><td>SUBTOTAL$108.42</td></tr><tr><td>TAX 8.25%$8.94</td></tr><tr><td>TOTAL DUE$117.36</td></tr></table>
+
+AUTH CODE 731411
