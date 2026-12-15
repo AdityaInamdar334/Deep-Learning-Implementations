@@ -1,0 +1,1 @@
+Invoice reterence INV- 1001 Service Amount Storage 147.00 592.00 Compute 877.00 Support 831.00 Network Total 2447.00

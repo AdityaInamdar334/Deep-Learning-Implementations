@@ -1,0 +1,1 @@
+Invoice re terence IN V- 1003 Service Amount Storage 253.00 616.00 Compute 567.00 Support 143.00 Network Total 1579.00

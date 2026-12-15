@@ -1,0 +1,5 @@
+1. Complexity and Convergence: The fused block-sparse operator runs in $ \mathrm{O}(n \log n) $ time with learning rate $ \mathrm{l} r = 1 \mathrm{e}-4 $, stability constant $ \mathrm{e} \mathrm{p} s = 1 \mathrm{e}-6 $, and $ \mathrm{L} = { 2 6 } $ layers.
+2. Reference Formula: $ \operatorname{L o s t} ( x, y ) = - \operatorname{s u m}_{k} y_{k} * \operatorname{l o g} ( \operatorname{s o f t m a x} ( z_{k} ) ) + 0.01 * \left| \left| W \right| \right| _ { 2 ^ { 2 } } $
+3. Configuration Snippet:
+$ \operatorname{def} \ \operatorname{c o n f i g u t e}_ \operatorname{k e n o r l} ( l a y e r s= 2 6, \ \mathrm{e} p s=1 \mathrm{e}-6): $
+$ \operatorname{r e t u r n} \ \operatorname{d i c t} ( \mathrm{d t y p e}= ' \mathbf{b f l o u t 1 6} ', \ \operatorname{l} r=1 \mathrm{e}-4, \ \operatorname{c l i p}_ \ \operatorname{n o r m}=1.0) $
