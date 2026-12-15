@@ -1,0 +1,5 @@
+# **Invoice reference INV-1002**
+
+<table><tr><th>Service</th><th>Amount</th></tr><tr><td>Storage</td><td>988.00</td></tr><tr><td>Compute</td><td>893.00</td></tr><tr><td>Support</td><td>980.00</td></tr><tr><td>Network</td><td>879.00</td></tr></table>
+
+Total 3740.00

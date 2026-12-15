@@ -1,0 +1,11 @@
+torch
+torchvision
+transformers>=5.14.1,<5.20
+timm
+beautifulsoup4
+accelerate
+pillow
+pypdfium2
+rapidfuzz
+psutil
+huggingface-hub>=1.24.0,<2

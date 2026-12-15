@@ -1,0 +1,9 @@
+torch
+torchvision
+transformers>=5.0.0
+accelerate
+pillow
+pypdfium2
+rapidfuzz
+psutil
+huggingface-hub

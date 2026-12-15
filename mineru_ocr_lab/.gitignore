@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+smoke_results/
+*.pt
+*.bin
+*.safetensors
+*.gguf
+.DS_Store
