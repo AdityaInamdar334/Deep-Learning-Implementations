@@ -1,0 +1,14 @@
+torch
+torchvision
+transformers==4.46.3
+tokenizers==0.20.3
+bitsandbytes
+accelerate
+einops
+addict
+easydict
+pillow
+pypdfium2
+rapidfuzz
+psutil
+huggingface-hub

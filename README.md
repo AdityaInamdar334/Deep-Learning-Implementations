@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-133-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-134-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -72,6 +72,7 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [LightOnOCR-3 vs OCRia vs PaddleOCR-VL Lab](./lighton_ocr_lab) | Warm & cold OCR VLM benchmark (`464/464` runs on RTX 3060 6 GB across 30 parity invoices + 24 hard PDFs): `LightOnOCR-3-1B` (`2.72–3.06 GiB` VRAM, `5.5–16.3 s`) & `PaddleOCR-VL v1.8` (`4.0–4.1 GiB`, `3.35–11.1 s`) hold `100%` recall on noisy receipts where CPU `ocria-nano` drops to `57.1%`, while `LightOnOCR-3-0.8B` (`2.38 GiB` VRAM) hits `100%` recall across every category (`0.0058` fine-print CER) but exposes Qwen3.5 Gated DeltaNet's `causal_conv1d` decode bottleneck in `transformers` (`3.0–3.6 tok/s`). |
 | [GLM-OCR (0.9B) Benchmark Lab](./glm_ocr_lab) | MIT-licensed `zai-org/GLM-OCR` (`0.9B`, `3.49 GiB` VRAM, `240/240` runs on RTX 3060 6 GB): fastest cold GPU VLM (`11.06 s`) and warm noisy-receipt (`3.99 s`, `15.0 ppm`, `0.0000` CER) / dense-table (`6.19 s`, `0.0000` CER) parser, plus `30/30` exact zero-shot structured JSON invoice extraction (`4.25 s/page`), while highlighting standalone full-page title-banner skips without `PP-DocLayoutV3`. |
 | [IBM Granite-Docling V2-500M vs 258M Lab](./granite_docling_lab) | Apache-2.0 generational OCR shootout (`246/246` runs on RTX 3060 6 GB with `docling-core` DocLang/DocTags): `granite-docling-v2-500m` wins the 6 GB GPU leaderboard at just `1.67 GiB` VRAM, `29–32 ppm` warm parity (`1.87–2.07 s`), `100%` valid DocLang XML (`192/192`), `0.0000` CER on two-column/table/receipt, and `0.0072` CER on fine print (`54x` lower than `258M` v1, eliminating v1's 30% degraded-scan repetition loops). |
+| [DeepSeek-OCR-2 (4-Bit NF4) Benchmark Lab](./deepseek_ocr_lab) | 4-bit `bitsandbytes` NF4 benchmark of `deepseek-ai/DeepSeek-OCR-2` (3B MoE, `6.78 GB` BF16 → `4.75 GiB` device VRAM, `216/216` runs on RTX 3060 6 GB): `Free OCR.` hits `4.05 s/page` (`14.8 ppm`, `0.0000` CER) on parity invoices and `100%` recall on two-column (`7.77 s`), dense tables (`13.38 s`), and noisy receipts (`7.95 s`), while comparing grounded Markdown's header/footer omission and `2.3x` receipt latency overhead. |
 
 ### Model architectures and representation learning
 
