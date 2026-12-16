@@ -1,0 +1,11 @@
+torch
+torchvision
+transformers>=5.27.0
+accelerate
+ziglang
+num2words
+pypdfium2
+pillow
+psutil
+rapidfuzz
+huggingface_hub
