@@ -1,0 +1,3 @@
+REF:  THEN AS ARCHY STOOD IN THE DARK LITERALLY AGHAST WITH ASTONISHMENT HE HEARD THE FAINT RUSTLING ONCE MORE AND AGAIN ALL WAS SILENT
+PRED: Then there's Archie stood in the dark, literally a gasp of astonishment. He heard the faint wrestling once more and again all of a sudden.
+WER=0.43478 CER=0.20155 ENT_REC=0.4 RTF=0.03917 TS_DRIFT_MS=None

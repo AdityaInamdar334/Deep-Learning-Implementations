@@ -5,6 +5,7 @@ accelerate>=1.0
 bitsandbytes>=0.45
 peft>=0.15
 mistral-common[audio]>=1.8
+sentencepiece>=0.2
 faster-whisper>=1.2
 onnx-asr>=0.13
 onnxruntime-gpu>=1.20

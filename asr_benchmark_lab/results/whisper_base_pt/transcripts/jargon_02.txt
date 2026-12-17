@@ -1,0 +1,3 @@
+REF:  Okay, uh, so on the AR side of things, I think we disclose at the capital markets day that an ATM basis, uh, operational workflows, billings were around 30 million, won three and that is subsidized substantially increase in the fourth quarter as you would expect.
+PRED: So on the AR side of things, I think we disclosed at the capital markets today that an ATM base is operational workflows, buildings were around 30 million, one three, and that has substantially increased in the forest water, as you would expect.
+WER=0.28261 CER=0.15058 ENT_REC=0.75 RTF=0.02373 TS_DRIFT_MS=None

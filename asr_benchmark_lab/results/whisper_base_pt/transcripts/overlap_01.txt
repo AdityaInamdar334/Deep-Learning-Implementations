@@ -1,0 +1,3 @@
+REF:  THERE WAS SOMETHING IN HIS AIR AND MANNER THAT BETRAYED TO THE SCOUT THE UTTER CONFUSION OF THE STATE OF HIS MIND
+PRED: There was something in his air in the matter that betrayed to the scout, the utter confusion of the state of his mind.
+WER=0.13636 CER=0.06195 ENT_REC=0.75 RTF=0.03682 TS_DRIFT_MS=None

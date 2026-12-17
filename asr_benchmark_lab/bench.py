@@ -23,12 +23,16 @@ ALL_BACKENDS = [
     "whisper_v3_turbo_pt",
     "faster_whisper_v3_turbo",
     "faster_whisper_v3_turbo_vad",
+    "faster_whisper_large_v3_vad",
     "parakeet_tdt_06b_v3",
     "moonshine_base",
     "qwen3_asr_17b",
     "whisper_large_v3_pt",
     "whisper_medium_pt",
+    "whisper_small_pt",
+    "whisper_base_pt",
     "distil_whisper_v3_5",
+    "distil_whisper_medium_en",
     "qwen3_asr_06b",
     "canary_1b_v2",
     "wav2vec2_large_960h",
@@ -40,6 +44,7 @@ ALL_BACKENDS = [
     "moonshine_tiny",
     "granite_speech_33_2b",
     "voxtral_mini_3b",
+    "seamless_m4t_v2_large",
 ]
 
 

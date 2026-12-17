@@ -1,0 +1,3 @@
+REF:  RODOLFO AND HIS COMPANIONS WITH THEIR FACES MUFFLED IN THEIR CLOAKS STARED RUDELY AND INSOLENTLY AT THE MOTHER THE DAUGHTER AND THE SERVANT MAID
+PRED: Rudolfo and his companions, with their faces muffled in their cloaks, stared rudely and insolently at the mother, the daughter and the servant made.
+WER=0.08333 CER=0.02083 ENT_REC=0.875 RTF=0.03576 TS_DRIFT_MS=None

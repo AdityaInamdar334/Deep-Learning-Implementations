@@ -1,0 +1,3 @@
+REF:  And, and I would expect, uh, clearly that overall we continue to improve our NRR, uh, for the full year, which was li- like 98%.
+PRED: And I would expect to continue to improve our NRR for the full year, which was like at 98%.
+WER=0.33333 CER=0.26277 ENT_REC=0.66667 RTF=0.06279 TS_DRIFT_MS=None

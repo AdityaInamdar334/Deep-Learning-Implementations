@@ -1,0 +1,3 @@
+REF:  CONGRATULATIONS WERE POURED IN UPON THE PRINCESS EVERYWHERE DURING HER JOURNEY
+PRED: Congratulations were poured in upon the princess everywhere during her journey.
+WER=0.0 CER=0.0 ENT_REC=1.0 RTF=0.0312 TS_DRIFT_MS=None

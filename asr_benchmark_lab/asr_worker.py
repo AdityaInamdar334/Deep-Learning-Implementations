@@ -157,6 +157,7 @@ def silence_aware_chunks(wav: np.ndarray, min_s: float = 16.0, max_s: float = 26
 class WhisperTurboPTBackend:
     name = "whisper_v3_turbo_pt"
     model_id = "openai/whisper-large-v3-turbo"
+    is_english_only = False
 
     def __init__(self) -> None:
         from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline
@@ -180,10 +181,9 @@ class WhisperTurboPTBackend:
 
     def transcribe(self, wav_path: str) -> dict[str, Any]:
         wav, dur = load_wav_16k(wav_path)
-        kwargs: dict[str, Any] = {
-            "return_timestamps": True,
-            "generate_kwargs": {"language": "english", "task": "transcribe"},
-        }
+        kwargs: dict[str, Any] = {"return_timestamps": True}
+        if not self.is_english_only:
+            kwargs["generate_kwargs"] = {"language": "english", "task": "transcribe"}
         if dur > 29.0:
             kwargs["chunk_length_s"] = 30
             kwargs["stride_length_s"] = (4, 2)
@@ -900,16 +900,89 @@ class VoxtralMini3BBackend:
         return {"text": " ".join(texts).strip(), "words": None, "segments": segments}
 
 
+class FasterWhisperLargeV3VADBackend(FasterWhisperTurboVADBackend):
+    name = "faster_whisper_large_v3_vad"
+    model_id = "Systran/faster-whisper-large-v3"
+
+
+class DistilWhisperMediumEnBackend(WhisperTurboPTBackend):
+    name = "distil_whisper_medium_en"
+    model_id = "distil-whisper/distil-medium.en"
+    is_english_only = True
+
+
+class WhisperSmallPTBackend(WhisperTurboPTBackend):
+    name = "whisper_small_pt"
+    model_id = "openai/whisper-small"
+
+
+class WhisperBasePTBackend(WhisperTurboPTBackend):
+    name = "whisper_base_pt"
+    model_id = "openai/whisper-base"
+
+
+class SeamlessM4Tv2LargeBackend:
+    name = "seamless_m4t_v2_large"
+    model_id = "facebook/seamless-m4t-v2-large"
+
+    def __init__(self) -> None:
+        from transformers import AutoProcessor, SeamlessM4Tv2ForSpeechToText
+
+        self.processor = AutoProcessor.from_pretrained(self.model_id)
+        self.model = SeamlessM4Tv2ForSpeechToText.from_pretrained(
+            self.model_id,
+            dtype=torch.float16,
+            low_cpu_mem_usage=True,
+        ).to("cuda")
+        self.model.eval()
+
+    def _run_chunk(self, chunk: np.ndarray) -> str:
+        dur = len(chunk) / SR
+        inputs = self.processor(audio=chunk, sampling_rate=SR, return_tensors="pt")
+        inputs = {
+            k: v.to("cuda", dtype=torch.float16 if v.is_floating_point() else v.dtype)
+            for k, v in inputs.items()
+        }
+        max_tok = max(64, min(512, int(dur * 7.0) + 64))
+        with torch.inference_mode():
+            out_ids = self.model.generate(
+                **inputs,
+                tgt_lang="eng",
+                num_beams=1,
+                do_sample=False,
+                max_new_tokens=max_tok,
+            )
+        return self.processor.decode(out_ids[0], skip_special_tokens=True).strip()
+
+    def transcribe(self, wav_path: str) -> dict[str, Any]:
+        wav, dur = load_wav_16k(wav_path)
+        if dur <= 30.0:
+            return {"text": self._run_chunk(wav), "words": None, "segments": None}
+        chunks = silence_aware_chunks(wav, min_s=18.0, max_s=28.0)
+        texts: list[str] = []
+        segments: list[dict[str, Any]] = []
+        for st, en, cwav in chunks:
+            t = self._run_chunk(cwav)
+            if t:
+                texts.append(t)
+            segments.append({"text": t, "start": round(st, 4), "end": round(en, 4)})
+        return {"text": " ".join(texts).strip(), "words": None, "segments": segments}
+
+
 BACKENDS = {
     "whisper_v3_turbo_pt": WhisperTurboPTBackend,
     "faster_whisper_v3_turbo": FasterWhisperTurboBackend,
     "faster_whisper_v3_turbo_vad": FasterWhisperTurboVADBackend,
+    "faster_whisper_large_v3_vad": FasterWhisperLargeV3VADBackend,
     "parakeet_tdt_06b_v3": ParakeetTDTBackend,
     "moonshine_base": MoonshineBaseBackend,
     "qwen3_asr_17b": Qwen3ASRBackend,
     "whisper_large_v3_pt": WhisperLargeV3PTBackend,
     "whisper_medium_pt": WhisperMediumPTBackend,
+    "whisper_small_pt": WhisperSmallPTBackend,
+    "whisper_base_pt": WhisperBasePTBackend,
     "distil_whisper_v3_5": DistilWhisperV35Backend,
+    "distil_whisper_medium_en": DistilWhisperMediumEnBackend,
     "qwen3_asr_06b": Qwen3ASR06BBackend,
     "canary_1b_v2": Canary1Bv2Backend,
     "wav2vec2_large_960h": Wav2Vec2LargeCTCBackend,
@@ -921,6 +994,7 @@ BACKENDS = {
     "moonshine_tiny": MoonshineTinyBackend,
     "granite_speech_33_2b": GraniteSpeech2BBackend,
     "voxtral_mini_3b": VoxtralMini3BBackend,
+    "seamless_m4t_v2_large": SeamlessM4Tv2LargeBackend,
 }
 
 
