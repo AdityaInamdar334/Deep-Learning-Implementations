@@ -746,7 +746,8 @@ class GraniteSpeech2BBackend:
             for k, v in inputs.items()
         }
         prompt_len = inputs["input_ids"].shape[1]
-        max_tok = max(64, min(768, int(dur * 7.0) + 64))
+        # Voxtral Realtime emits 12.5 Hz frame-synchronous streaming tokens (~12.5 tok/s)
+        max_tok = max(128, min(1024, int(dur * 15.0) + 128))
         with torch.inference_mode():
             out_ids = self.model.generate(**inputs, max_new_tokens=max_tok, do_sample=False, num_beams=1)
         return self.processor.tokenizer.decode(out_ids[0, prompt_len:], skip_special_tokens=True).strip()
@@ -876,7 +877,8 @@ class VoxtralMini3BBackend:
         )
         inputs = inputs.to("cuda", dtype=torch.bfloat16)
         prompt_len = inputs["input_ids"].shape[1]
-        max_tok = max(64, min(768, int(dur * 7.0) + 64))
+        # Voxtral Realtime emits 12.5 Hz frame-synchronous streaming tokens (~12.5 tok/s)
+        max_tok = max(128, min(1024, int(dur * 15.0) + 128))
         with torch.inference_mode():
             out_ids = self.model.generate(**inputs, max_new_tokens=max_tok, do_sample=False)
         return self.processor.batch_decode(out_ids[:, prompt_len:], skip_special_tokens=True)[0].strip()
@@ -969,6 +971,140 @@ class SeamlessM4Tv2LargeBackend:
         return {"text": " ".join(texts).strip(), "words": None, "segments": segments}
 
 
+class WhisperTinyPTBackend(WhisperTurboPTBackend):
+    name = "whisper_tiny_pt"
+    model_id = "openai/whisper-tiny"
+
+
+class Wav2Vec2BaseCTCBackend(Wav2Vec2LargeCTCBackend):
+    name = "wav2vec2_base_960h"
+    model_id = "facebook/wav2vec2-base-960h"
+
+
+class MMS1BAllCTCBackend(Wav2Vec2LargeCTCBackend):
+    name = "mms_1b_all"
+    model_id = "facebook/mms-1b-all"
+
+    def __init__(self) -> None:
+        from transformers import AutoProcessor, Wav2Vec2ForCTC
+
+        self.processor = AutoProcessor.from_pretrained(self.model_id, target_lang="eng")
+        self.model = Wav2Vec2ForCTC.from_pretrained(
+            self.model_id,
+            target_lang="eng",
+            ignore_mismatched_sizes=True,
+            dtype=torch.float16,
+            low_cpu_mem_usage=True,
+        ).to("cuda")
+        self.model.eval()
+        self.blank_id = self.processor.tokenizer.pad_token_id
+        self.delim_id = self.processor.tokenizer.word_delimiter_token_id
+
+
+class FunASRNanoBackend:
+    name = "fun_asr_nano_2512"
+    model_id = "FunAudioLLM/Fun-ASR-Nano-2512-hf"
+
+    def __init__(self) -> None:
+        from transformers import AutoProcessor, FunAsrNanoForConditionalGeneration
+
+        self.processor = AutoProcessor.from_pretrained(self.model_id)
+        self.model = FunAsrNanoForConditionalGeneration.from_pretrained(
+            self.model_id,
+            dtype=torch.bfloat16,
+            attn_implementation="sdpa",
+            low_cpu_mem_usage=True,
+        ).to("cuda")
+        self.model.eval()
+
+    def _run_chunk(self, chunk: np.ndarray) -> str:
+        dur = len(chunk) / SR
+        messages = [{"role": "user", "content": [{"type": "audio", "audio": chunk}]}]
+        inputs = self.processor.apply_chat_template(
+            messages,
+            add_generation_prompt=True,
+            tokenize=True,
+            return_dict=True,
+            return_tensors="pt",
+        )
+        inputs = {
+            k: v.to("cuda", dtype=torch.bfloat16 if v.is_floating_point() else v.dtype)
+            for k, v in inputs.items()
+        }
+        prompt_len = inputs["input_ids"].shape[1]
+        # Voxtral Realtime emits 12.5 Hz frame-synchronous streaming tokens (~12.5 tok/s)
+        max_tok = max(128, min(1024, int(dur * 15.0) + 128))
+        with torch.inference_mode():
+            out_ids = self.model.generate(**inputs, max_new_tokens=max_tok, do_sample=False)
+        return self.processor.batch_decode(out_ids[:, prompt_len:], skip_special_tokens=True)[0].strip()
+
+    def transcribe(self, wav_path: str) -> dict[str, Any]:
+        wav, dur = load_wav_16k(wav_path)
+        if dur <= 35.0:
+            return {"text": self._run_chunk(wav), "words": None, "segments": None}
+        chunks = silence_aware_chunks(wav, min_s=18.0, max_s=28.0)
+        texts: list[str] = []
+        segments: list[dict[str, Any]] = []
+        for st, en, cwav in chunks:
+            t = self._run_chunk(cwav)
+            if t:
+                texts.append(t)
+            segments.append({"text": t, "start": round(st, 4), "end": round(en, 4)})
+        return {"text": " ".join(texts).strip(), "words": None, "segments": segments}
+
+
+class VoxtralMini4BRealtimeBackend:
+    name = "voxtral_mini_4b_rt"
+    model_id = "mistralai/Voxtral-Mini-4B-Realtime-2602"
+
+    def __init__(self) -> None:
+        from transformers import AutoProcessor, BitsAndBytesConfig, VoxtralRealtimeForConditionalGeneration
+
+        self.processor = AutoProcessor.from_pretrained(self.model_id)
+        bnb_cfg = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=torch.bfloat16,
+        )
+        self.model = VoxtralRealtimeForConditionalGeneration.from_pretrained(
+            self.model_id,
+            quantization_config=bnb_cfg,
+            dtype=torch.bfloat16,
+            device_map={"": 0},
+        )
+        self.model.eval()
+
+    def _run_chunk(self, chunk: np.ndarray) -> str:
+        dur = len(chunk) / SR
+        inputs = self.processor(audio=chunk, return_tensors="pt")
+        inputs = {
+            k: v.to("cuda", dtype=torch.bfloat16 if v.is_floating_point() else v.dtype)
+            for k, v in inputs.items()
+        }
+        # Voxtral Realtime emits 12.5 Hz frame-synchronous streaming tokens (~12.5 tok/s)
+        max_tok = max(128, min(1024, int(dur * 15.0) + 128))
+        with torch.inference_mode():
+            out_ids = self.model.generate(**inputs, max_new_tokens=max_tok, do_sample=False)
+        prompt_len = inputs["input_ids"].shape[1] if "input_ids" in inputs else 0
+        gen_ids = out_ids[:, prompt_len:] if out_ids.shape[1] > prompt_len else out_ids
+        return self.processor.batch_decode(gen_ids, skip_special_tokens=True)[0].strip()
+
+    def transcribe(self, wav_path: str) -> dict[str, Any]:
+        wav, dur = load_wav_16k(wav_path)
+        if dur <= 35.0:
+            return {"text": self._run_chunk(wav), "words": None, "segments": None}
+        chunks = silence_aware_chunks(wav, min_s=18.0, max_s=28.0)
+        texts: list[str] = []
+        segments: list[dict[str, Any]] = []
+        for st, en, cwav in chunks:
+            t = self._run_chunk(cwav)
+            if t:
+                texts.append(t)
+            segments.append({"text": t, "start": round(st, 4), "end": round(en, 4)})
+        return {"text": " ".join(texts).strip(), "words": None, "segments": segments}
+
+
 BACKENDS = {
     "whisper_v3_turbo_pt": WhisperTurboPTBackend,
     "faster_whisper_v3_turbo": FasterWhisperTurboBackend,
@@ -981,11 +1117,14 @@ BACKENDS = {
     "whisper_medium_pt": WhisperMediumPTBackend,
     "whisper_small_pt": WhisperSmallPTBackend,
     "whisper_base_pt": WhisperBasePTBackend,
+    "whisper_tiny_pt": WhisperTinyPTBackend,
     "distil_whisper_v3_5": DistilWhisperV35Backend,
     "distil_whisper_medium_en": DistilWhisperMediumEnBackend,
     "qwen3_asr_06b": Qwen3ASR06BBackend,
     "canary_1b_v2": Canary1Bv2Backend,
     "wav2vec2_large_960h": Wav2Vec2LargeCTCBackend,
+    "wav2vec2_base_960h": Wav2Vec2BaseCTCBackend,
+    "mms_1b_all": MMS1BAllCTCBackend,
     "hubert_large_960h": HubertLargeCTCBackend,
     "wav2vec2_conformer_rope": Wav2Vec2ConformerRoPECTCBackend,
     "parakeet_ctc_06b": ParakeetCTC06BBackend,
@@ -994,6 +1133,8 @@ BACKENDS = {
     "moonshine_tiny": MoonshineTinyBackend,
     "granite_speech_33_2b": GraniteSpeech2BBackend,
     "voxtral_mini_3b": VoxtralMini3BBackend,
+    "voxtral_mini_4b_rt": VoxtralMini4BRealtimeBackend,
+    "fun_asr_nano_2512": FunASRNanoBackend,
     "seamless_m4t_v2_large": SeamlessM4Tv2LargeBackend,
 }
 

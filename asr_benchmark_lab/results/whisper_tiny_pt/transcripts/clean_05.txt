@@ -1,0 +1,3 @@
+REF:  BUT THE WINDOWS ARE PATCHED WITH WOODEN PANES AND THE DOOR I THINK IS LIKE THE GATE IT IS NEVER OPENED
+PRED: But the windows are patched with wooden pains, and the door, I think, is like the gate. It isn't ever opened.
+WER=0.14286 CER=0.04902 ENT_REC=1.0 RTF=0.02411 TS_DRIFT_MS=None

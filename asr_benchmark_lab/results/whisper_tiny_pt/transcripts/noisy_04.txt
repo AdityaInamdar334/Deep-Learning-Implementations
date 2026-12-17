@@ -1,0 +1,3 @@
+REF:  OLD MISTER DINSMORE HAD ACCEPTED A PRESSING INVITATION FROM HIS GRANDDAUGHTER AND HER HUSBAND TO JOIN THE PARTY AND WITH THE ADDITION OF SERVANTS IT WAS A LARGE ONE
+PRED: All of those chickens are at acceptably pressing in the patient's grand daughter and your husband would join in part in the fall. And with the admission of servants, there was a large one here in the fall.
+WER=0.82759 CER=0.51829 ENT_REC=0.25 RTF=0.02898 TS_DRIFT_MS=None

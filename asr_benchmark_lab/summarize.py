@@ -26,14 +26,17 @@ CATEGORIES = [
 BACKEND_LABELS = {
     "qwen3_asr_17b": "Qwen3-ASR-1.7B (Audio-LLM BF16)",
     "qwen3_asr_06b": "Qwen3-ASR-0.6B (Audio-LLM BF16)",
+    "fun_asr_nano_2512": "Fun-ASR-Nano-2512 (SenseVoice+Qwen3)",
     "granite_speech_33_2b": "Granite-Speech-3.3-2B (Audio-LLM NF4)",
-    "voxtral_mini_3b": "Voxtral-Mini-3B (4.7B Audio-LLM NF4)",
+    "voxtral_mini_4b_rt": "Voxtral-Mini-4B-Realtime (2602 NF4)",
+    "voxtral_mini_3b": "Voxtral-Mini-3B (2507 Audio-LLM NF4)",
     "seamless_m4t_v2_large": "SeamlessM4T-v2-Large (w2v-BERT2 FP16)",
     "whisper_large_v3_pt": "Whisper-Large-v3 (1.55B PyTorch FP16)",
     "faster_whisper_large_v3_vad": "Faster-Whisper-Large-v3 (CT2 INT8+VAD)",
     "whisper_medium_pt": "Whisper-Medium (769M 24+24 FP16)",
     "whisper_small_pt": "Whisper-Small (244M 12+12 FP16)",
     "whisper_base_pt": "Whisper-Base (74M 6+6 FP16)",
+    "whisper_tiny_pt": "Whisper-Tiny (39M 4+4 FP16)",
     "whisper_v3_turbo_pt": "Whisper-v3-Turbo (809M PyTorch FP16)",
     "distil_whisper_v3_5": "Distil-Whisper-v3.5 (756M PyTorch FP16)",
     "distil_whisper_medium_en": "Distil-Whisper-Medium.en (394M FP16)",
@@ -46,9 +49,11 @@ BACKEND_LABELS = {
     "parakeet_ctc_06b": "Parakeet-CTC-0.6B (CTC CUDA ONNX)",
     "moonshine_base": "Moonshine-Base (61.5M FP16)",
     "moonshine_tiny": "Moonshine-Tiny (27.1M FP16)",
+    "mms_1b_all": "MMS-1B-All (1.0B 1100-Lang CTC FP16)",
     "wav2vec2_conformer_rope": "Wav2Vec2-Conformer-RoPE (618M CTC)",
     "hubert_large_960h": "HuBERT-Large-960h (316M CTC FP16)",
     "wav2vec2_large_960h": "Wav2Vec2-Large-960h (317M CTC FP16)",
+    "wav2vec2_base_960h": "Wav2Vec2-Base-960h (95M CTC FP16)",
 }
 
 

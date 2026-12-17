@@ -1,0 +1,3 @@
+REF:  THE TRUTH IS I COULD NOT ENDURE TO BE MISSUS BRIDE IN A PUBLIC WEDDING TO BE MADE THE HAPPIEST PERSON ON EARTH
+PRED: Truth is, I could not endure to be in this as a bride in a public wedding, be made the happiest person that comes.
+WER=0.34783 CER=0.22727 ENT_REC=0.83333 RTF=0.02401 TS_DRIFT_MS=None

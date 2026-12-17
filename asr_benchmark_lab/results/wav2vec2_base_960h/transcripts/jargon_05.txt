@@ -1,0 +1,3 @@
+REF:  Uh, and during 2020 we still recognize roughly 46 million of previous perpetual license sales, uh, and obviously this figure now came down to only around 2.6 million 2021.
+PRED: AND DURING TWENTY TWEN TEA WE STIL RECOGNIZED ROUGHLY FORTY SIX MILION OF PREVIOUS PERPETUALIZIN SALS AND OBVIOUSLY THIS FIGANAL CAME DOWN TO ONLY ROUND TO POINT SIX MILION TWENTY TWENTY ONE
+WER=0.64516 CER=0.34831 ENT_REC=0.375 RTF=0.00132 TS_DRIFT_MS=None

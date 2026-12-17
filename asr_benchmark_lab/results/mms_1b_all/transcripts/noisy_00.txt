@@ -1,0 +1,3 @@
+REF:  THEN AS ARCHY STOOD IN THE DARK LITERALLY AGHAST WITH ASTONISHMENT HE HEARD THE FAINT RUSTLING ONCE MORE AND AGAIN ALL WAS SILENT
+PRED: then as archi stod in the dark literaly aghast with astonishment he heared the faint rustling once more and again al was silent
+WER=0.21739 CER=0.03876 ENT_REC=0.8 RTF=0.00689 TS_DRIFT_MS=None

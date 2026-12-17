@@ -1,0 +1,3 @@
+REF:  The quality performance of the net retention rate showed, uh, as I said, a strong improvement in the fourth quarter coming up 205% and therefore pushing the overall net retention rate for the full year to 98%.
+PRED: THE QUANTY PERFORMANCE OF THE ATERERTAINTION RADE SHOWED A AS A SAD A STRONG IMPROVEMENT IN THE FOURTH QUARTER COMING UP TO HUNDRED FIVE PER CENT AND THEREFORE PUSHING THE OBORNET PRETENTION RATE FOR THE FULIER TO NINETY EIGHT PER CENT
+WER=0.475 CER=0.17904 ENT_REC=0.625 RTF=0.00133 TS_DRIFT_MS=None
