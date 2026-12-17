@@ -1,0 +1,3 @@
+REF:  BEHOLD A SHIP WAS MAKING FOR THE ISLAND THROUGH THE DASHING SEA AND CLASHING WAVES
+PRED: Behold, the ship was making for the island, through the dashing sea and flashing waves.
+WER=0.13333 CER=0.04878 ENT_REC=0.8 RTF=0.1853 TS_DRIFT_MS=None

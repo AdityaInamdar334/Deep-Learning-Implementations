@@ -1,0 +1,3 @@
+REF:  WHY DID HE CREATE THE DEFORMED AND HELPLESS WHY DID HE CREATE THE CRIMINAL THE IDIOTIC THE INSANE
+PRED: Why did he create the reform than health? Why did he create the criminal, the idiotic, the insane?
+WER=0.16667 CER=0.10309 ENT_REC=0.66667 RTF=0.01061 TS_DRIFT_MS=None

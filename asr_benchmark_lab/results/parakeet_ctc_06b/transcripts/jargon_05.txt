@@ -1,0 +1,3 @@
+REF:  Uh, and during 2020 we still recognize roughly 46 million of previous perpetual license sales, uh, and obviously this figure now came down to only around 2.6 million 2021.
+PRED: and during twenty twenty we still recognised roughly forty six million of previous perpetual license sales and obviously this figure now came down to only around two point six million twenty twenty one
+WER=0.29032 CER=0.24719 ENT_REC=0.5 RTF=0.00622 TS_DRIFT_MS=None

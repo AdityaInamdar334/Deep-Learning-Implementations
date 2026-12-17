@@ -1,0 +1,3 @@
+REF:  BY THE VIRTUE OF GOD WHY DO NOT YOU SING PANNIERS FAREWELL VINTAGE IS DONE
+PRED: By the virtue of God, why do not you sing? Annears, farewell, vintage is done.
+WER=0.06667 CER=0.04054 ENT_REC=0.75 RTF=0.01361 TS_DRIFT_MS=None

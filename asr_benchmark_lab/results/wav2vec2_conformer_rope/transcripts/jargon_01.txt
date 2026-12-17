@@ -1,0 +1,3 @@
+REF:  And, and I would expect, uh, clearly that overall we continue to improve our NRR, uh, for the full year, which was li- like 98%.
+PRED: AND I WOULD EXPECT ER CLEARLY THAT OVER AL WE CONTINUED TO IMPROVE OUR N R R ER FORTEFOLIA WHICH WAS LIKED AT NINETY EIGHT PER CENT
+WER=0.55556 CER=0.21168 ENT_REC=0.66667 RTF=0.00538 TS_DRIFT_MS=None

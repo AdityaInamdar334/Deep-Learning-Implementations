@@ -1,0 +1,3 @@
+REF:  WHY DID HE CREATE THE DEFORMED AND HELPLESS WHY DID HE CREATE THE CRIMINAL THE IDIOTIC THE INSANE
+PRED: Why? Why? It predators and falls and has? Why? Related predators. It is the opposite. It is insane.
+WER=0.77778 CER=0.56701 ENT_REC=0.16667 RTF=0.02034 TS_DRIFT_MS=None

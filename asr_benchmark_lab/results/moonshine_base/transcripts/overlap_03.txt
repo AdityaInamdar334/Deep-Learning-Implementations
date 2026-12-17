@@ -1,0 +1,3 @@
+REF:  IT'LL BE NO USE THEIR PUTTING THEIR HEADS DOWN AND SAYING COME UP AGAIN DEAR
+PRED: It'll be no use when they're putting their heads down and saying, "Come up again, dear."
+WER=0.2 CER=0.11842 ENT_REC=1.0 RTF=0.03605 TS_DRIFT_MS=None

@@ -1,0 +1,3 @@
+REF:  This underpins our success in billing a leading enterprise business that is delivering strong and sustainable growth.
+PRED: This underpins our success in building a leading enterprise business that is delivering strong and sustainable growth.
+WER=0.05882 CER=0.01724 ENT_REC=0.875 RTF=0.06788 TS_DRIFT_MS=None

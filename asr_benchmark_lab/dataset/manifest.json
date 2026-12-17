@@ -1,0 +1,775 @@
+[
+  {
+    "id": "clean_00",
+    "category": "clean_read",
+    "file": "dataset/clean_00.wav",
+    "duration_s": 5.025,
+    "reference": "CONGRATULATIONS WERE POURED IN UPON THE PRINCESS EVERYWHERE DURING HER JOURNEY",
+    "key_terms": [
+      "CONGRATULATIONS",
+      "POURED",
+      "PRINCESS",
+      "EVERYWHERE",
+      "DURING",
+      "JOURNEY"
+    ],
+    "source": "openslr/librispeech_asr:clean/test:6930-75918-0002",
+    "speaker_id": "6930"
+  },
+  {
+    "id": "clean_01",
+    "category": "clean_read",
+    "file": "dataset/clean_01.wav",
+    "duration_s": 7.835,
+    "reference": "NOTWITHSTANDING THE HIGH RESOLUTION OF HAWKEYE HE FULLY COMPREHENDED ALL THE DIFFICULTIES AND DANGER HE WAS ABOUT TO INCUR",
+    "key_terms": [
+      "NOTWITHSTANDING",
+      "RESOLUTION",
+      "HAWKEYE",
+      "COMPREHENDED",
+      "DIFFICULTIES",
+      "DANGER"
+    ],
+    "source": "openslr/librispeech_asr:clean/test:1320-122617-0000",
+    "speaker_id": "1320"
+  },
+  {
+    "id": "clean_02",
+    "category": "clean_read",
+    "file": "dataset/clean_02.wav",
+    "duration_s": 8.91,
+    "reference": "RODOLFO AND HIS COMPANIONS WITH THEIR FACES MUFFLED IN THEIR CLOAKS STARED RUDELY AND INSOLENTLY AT THE MOTHER THE DAUGHTER AND THE SERVANT MAID",
+    "key_terms": [
+      "RODOLFO",
+      "COMPANIONS",
+      "MUFFLED",
+      "CLOAKS",
+      "STARED",
+      "RUDELY",
+      "INSOLENTLY",
+      "MOTHER"
+    ],
+    "source": "openslr/librispeech_asr:clean/test:5639-40744-0002",
+    "speaker_id": "5639"
+  },
+  {
+    "id": "clean_03",
+    "category": "clean_read",
+    "file": "dataset/clean_03.wav",
+    "duration_s": 8.315,
+    "reference": "HOW CHEERFULLY HE SEEMS TO GRIN HOW NEATLY SPREAD HIS CLAWS AND WELCOME LITTLE FISHES IN WITH GENTLY SMILING JAWS",
+    "key_terms": [
+      "CHEERFULLY",
+      "NEATLY",
+      "SPREAD",
+      "WELCOME",
+      "LITTLE",
+      "FISHES",
+      "GENTLY",
+      "SMILING"
+    ],
+    "source": "openslr/librispeech_asr:clean/test:260-123440-0010",
+    "speaker_id": "260"
+  },
+  {
+    "id": "clean_04",
+    "category": "clean_read",
+    "file": "dataset/clean_04.wav",
+    "duration_s": 8.3,
+    "reference": "THAT SUMMER'S EMIGRATION HOWEVER BEING MAINLY FROM THE FREE STATES GREATLY CHANGED THE RELATIVE STRENGTH OF THE TWO PARTIES",
+    "key_terms": [
+      "SUMMER'S",
+      "EMIGRATION",
+      "HOWEVER",
+      "MAINLY",
+      "STATES",
+      "GREATLY",
+      "CHANGED",
+      "RELATIVE"
+    ],
+    "source": "openslr/librispeech_asr:clean/test:7729-102255-0002",
+    "speaker_id": "7729"
+  },
+  {
+    "id": "clean_05",
+    "category": "clean_read",
+    "file": "dataset/clean_05.wav",
+    "duration_s": 8.03,
+    "reference": "BUT THE WINDOWS ARE PATCHED WITH WOODEN PANES AND THE DOOR I THINK IS LIKE THE GATE IT IS NEVER OPENED",
+    "key_terms": [
+      "WINDOWS",
+      "PATCHED",
+      "WOODEN",
+      "OPENED"
+    ],
+    "source": "openslr/librispeech_asr:clean/test:2094-142345-0001",
+    "speaker_id": "2094"
+  },
+  {
+    "id": "noisy_00",
+    "category": "noisy_5db",
+    "file": "dataset/noisy_00.wav",
+    "duration_s": 7.69,
+    "reference": "THEN AS ARCHY STOOD IN THE DARK LITERALLY AGHAST WITH ASTONISHMENT HE HEARD THE FAINT RUSTLING ONCE MORE AND AGAIN ALL WAS SILENT",
+    "key_terms": [
+      "LITERALLY",
+      "AGHAST",
+      "ASTONISHMENT",
+      "RUSTLING",
+      "SILENT"
+    ],
+    "source": "openslr/librispeech_asr:other/test:7902-96591-0007+pink_babble_reverb_5db",
+    "speaker_id": "7902",
+    "snr_db": 5.0
+  },
+  {
+    "id": "noisy_01",
+    "category": "noisy_5db",
+    "file": "dataset/noisy_01.wav",
+    "duration_s": 5.91,
+    "reference": "BEHOLD A SHIP WAS MAKING FOR THE ISLAND THROUGH THE DASHING SEA AND CLASHING WAVES",
+    "key_terms": [
+      "BEHOLD",
+      "MAKING",
+      "ISLAND",
+      "DASHING",
+      "CLASHING"
+    ],
+    "source": "openslr/librispeech_asr:other/test:7018-75788-0001+pink_babble_reverb_5db",
+    "speaker_id": "7018",
+    "snr_db": 5.0
+  },
+  {
+    "id": "noisy_02",
+    "category": "noisy_5db",
+    "file": "dataset/noisy_02.wav",
+    "duration_s": 8.095,
+    "reference": "BY THE VIRTUE OF GOD WHY DO NOT YOU SING PANNIERS FAREWELL VINTAGE IS DONE",
+    "key_terms": [
+      "VIRTUE",
+      "PANNIERS",
+      "FAREWELL",
+      "VINTAGE"
+    ],
+    "source": "openslr/librispeech_asr:other/test:4198-12281-0003+pink_babble_reverb_5db",
+    "speaker_id": "4198",
+    "snr_db": 5.0
+  },
+  {
+    "id": "noisy_03",
+    "category": "noisy_5db",
+    "file": "dataset/noisy_03.wav",
+    "duration_s": 9.02,
+    "reference": "THE TRUTH IS I COULD NOT ENDURE TO BE MISSUS BRIDE IN A PUBLIC WEDDING TO BE MADE THE HAPPIEST PERSON ON EARTH",
+    "key_terms": [
+      "ENDURE",
+      "MISSUS",
+      "PUBLIC",
+      "WEDDING",
+      "HAPPIEST",
+      "PERSON"
+    ],
+    "source": "openslr/librispeech_asr:other/test:3080-5040-0005+pink_babble_reverb_5db",
+    "speaker_id": "3080",
+    "snr_db": 5.0
+  },
+  {
+    "id": "noisy_04",
+    "category": "noisy_5db",
+    "file": "dataset/noisy_04.wav",
+    "duration_s": 9.55,
+    "reference": "OLD MISTER DINSMORE HAD ACCEPTED A PRESSING INVITATION FROM HIS GRANDDAUGHTER AND HER HUSBAND TO JOIN THE PARTY AND WITH THE ADDITION OF SERVANTS IT WAS A LARGE ONE",
+    "key_terms": [
+      "MISTER",
+      "DINSMORE",
+      "ACCEPTED",
+      "PRESSING",
+      "INVITATION",
+      "GRANDDAUGHTER",
+      "HUSBAND",
+      "ADDITION"
+    ],
+    "source": "openslr/librispeech_asr:other/test:8280-266249-0000+pink_babble_reverb_5db",
+    "speaker_id": "8280",
+    "snr_db": 5.0
+  },
+  {
+    "id": "noisy_05",
+    "category": "noisy_5db",
+    "file": "dataset/noisy_05.wav",
+    "duration_s": 9.465,
+    "reference": "WHY DID HE CREATE THE DEFORMED AND HELPLESS WHY DID HE CREATE THE CRIMINAL THE IDIOTIC THE INSANE",
+    "key_terms": [
+      "CREATE",
+      "DEFORMED",
+      "HELPLESS",
+      "CRIMINAL",
+      "IDIOTIC",
+      "INSANE"
+    ],
+    "source": "openslr/librispeech_asr:other/test:5764-299665-0004+pink_babble_reverb_5db",
+    "speaker_id": "5764",
+    "snr_db": 5.0
+  },
+  {
+    "id": "tele_00",
+    "category": "telephone_8k",
+    "file": "dataset/tele_00.wav",
+    "duration_s": 5.025,
+    "reference": "CONGRATULATIONS WERE POURED IN UPON THE PRINCESS EVERYWHERE DURING HER JOURNEY",
+    "key_terms": [
+      "CONGRATULATIONS",
+      "POURED",
+      "PRINCESS",
+      "EVERYWHERE",
+      "DURING",
+      "JOURNEY"
+    ],
+    "source": "paired:clean_00+bp300_3400_8khz_ulaw",
+    "paired_clean_id": "clean_00",
+    "speaker_id": "6930"
+  },
+  {
+    "id": "tele_01",
+    "category": "telephone_8k",
+    "file": "dataset/tele_01.wav",
+    "duration_s": 7.835,
+    "reference": "NOTWITHSTANDING THE HIGH RESOLUTION OF HAWKEYE HE FULLY COMPREHENDED ALL THE DIFFICULTIES AND DANGER HE WAS ABOUT TO INCUR",
+    "key_terms": [
+      "NOTWITHSTANDING",
+      "RESOLUTION",
+      "HAWKEYE",
+      "COMPREHENDED",
+      "DIFFICULTIES",
+      "DANGER"
+    ],
+    "source": "paired:clean_01+bp300_3400_8khz_ulaw",
+    "paired_clean_id": "clean_01",
+    "speaker_id": "1320"
+  },
+  {
+    "id": "tele_02",
+    "category": "telephone_8k",
+    "file": "dataset/tele_02.wav",
+    "duration_s": 8.91,
+    "reference": "RODOLFO AND HIS COMPANIONS WITH THEIR FACES MUFFLED IN THEIR CLOAKS STARED RUDELY AND INSOLENTLY AT THE MOTHER THE DAUGHTER AND THE SERVANT MAID",
+    "key_terms": [
+      "RODOLFO",
+      "COMPANIONS",
+      "MUFFLED",
+      "CLOAKS",
+      "STARED",
+      "RUDELY",
+      "INSOLENTLY",
+      "MOTHER"
+    ],
+    "source": "paired:clean_02+bp300_3400_8khz_ulaw",
+    "paired_clean_id": "clean_02",
+    "speaker_id": "5639"
+  },
+  {
+    "id": "tele_03",
+    "category": "telephone_8k",
+    "file": "dataset/tele_03.wav",
+    "duration_s": 8.315,
+    "reference": "HOW CHEERFULLY HE SEEMS TO GRIN HOW NEATLY SPREAD HIS CLAWS AND WELCOME LITTLE FISHES IN WITH GENTLY SMILING JAWS",
+    "key_terms": [
+      "CHEERFULLY",
+      "NEATLY",
+      "SPREAD",
+      "WELCOME",
+      "LITTLE",
+      "FISHES",
+      "GENTLY",
+      "SMILING"
+    ],
+    "source": "paired:clean_03+bp300_3400_8khz_ulaw",
+    "paired_clean_id": "clean_03",
+    "speaker_id": "260"
+  },
+  {
+    "id": "overlap_00",
+    "category": "overlap_speech",
+    "file": "dataset/overlap_00.wav",
+    "duration_s": 11.065,
+    "reference": "SHE TAUGHT HER DAUGHTER THEN BY HER OWN AFFECTION FOR IT THAT LOVE FOR A COUNTRY WHERE THEY HAD BOTH BEEN HOSPITABLY RECEIVED AND WHERE A BRILLIANT FUTURE OPENED BEFORE THEM",
+    "key_terms": [
+      "TAUGHT",
+      "DAUGHTER",
+      "AFFECTION",
+      "COUNTRY",
+      "HOSPITABLY",
+      "RECEIVED",
+      "BRILLIANT",
+      "FUTURE"
+    ],
+    "source": "openslr/librispeech_asr:clean:6930-75918-0004+interferer:other:7902-96591-0002@7dB",
+    "speaker_id": "6930",
+    "interferer_id": "7902-96591-0002",
+    "sir_db": 7.0
+  },
+  {
+    "id": "overlap_01",
+    "category": "overlap_speech",
+    "file": "dataset/overlap_01.wav",
+    "duration_s": 6.285,
+    "reference": "THERE WAS SOMETHING IN HIS AIR AND MANNER THAT BETRAYED TO THE SCOUT THE UTTER CONFUSION OF THE STATE OF HIS MIND",
+    "key_terms": [
+      "SOMETHING",
+      "MANNER",
+      "BETRAYED",
+      "CONFUSION"
+    ],
+    "source": "openslr/librispeech_asr:clean:1320-122617-0003+interferer:other:7018-75788-0000@7dB",
+    "speaker_id": "1320",
+    "interferer_id": "7018-75788-0000",
+    "sir_db": 7.0
+  },
+  {
+    "id": "overlap_02",
+    "category": "overlap_speech",
+    "file": "dataset/overlap_02.wav",
+    "duration_s": 5.645,
+    "reference": "FINALLY THE ONE PARTY WENT OFF EXULTING AND THE OTHER WAS LEFT IN DESOLATION AND WOE",
+    "key_terms": [
+      "FINALLY",
+      "EXULTING",
+      "DESOLATION"
+    ],
+    "source": "openslr/librispeech_asr:clean:5639-40744-0005+interferer:other:4198-12281-0002@7dB",
+    "speaker_id": "5639",
+    "interferer_id": "4198-12281-0002",
+    "sir_db": 7.0
+  },
+  {
+    "id": "overlap_03",
+    "category": "overlap_speech",
+    "file": "dataset/overlap_03.wav",
+    "duration_s": 5.245,
+    "reference": "IT'LL BE NO USE THEIR PUTTING THEIR HEADS DOWN AND SAYING COME UP AGAIN DEAR",
+    "key_terms": [
+      "PUTTING",
+      "SAYING"
+    ],
+    "source": "openslr/librispeech_asr:clean:260-123440-0012+interferer:other:3080-5040-0000@7dB",
+    "speaker_id": "260",
+    "interferer_id": "3080-5040-0000",
+    "sir_db": 7.0
+  },
+  {
+    "id": "jargon_00",
+    "category": "earnings_jargon",
+    "file": "dataset/jargon_00.wav",
+    "duration_s": 12.6001,
+    "reference": "Uh, overall, clearly the business remains very scalable despite our strong push into adjacent markets, and the even stronger push into our enterprise business, is around 93%.",
+    "key_terms": [
+      "93",
+      "overall",
+      "clearly",
+      "business",
+      "remains",
+      "scalable",
+      "despite",
+      "strong"
+    ],
+    "source": "distil-whisper/earnings22:chunked/test:e22_4483589_253",
+    "speaker_id": "4483589"
+  },
+  {
+    "id": "jargon_01",
+    "category": "earnings_jargon",
+    "file": "dataset/jargon_01.wav",
+    "duration_s": 8.4601,
+    "reference": "And, and I would expect, uh, clearly that overall we continue to improve our NRR, uh, for the full year, which was li- like 98%.",
+    "key_terms": [
+      "98",
+      "expect",
+      "clearly",
+      "overall",
+      "continue",
+      "improve"
+    ],
+    "source": "distil-whisper/earnings22:chunked/test:e22_4483589_365",
+    "speaker_id": "4483589"
+  },
+  {
+    "id": "jargon_02",
+    "category": "earnings_jargon",
+    "file": "dataset/jargon_02.wav",
+    "duration_s": 17.9202,
+    "reference": "Okay, uh, so on the AR side of things, I think we disclose at the capital markets day that an ATM basis, uh, operational workflows, billings were around 30 million, won three and that is subsidized substantially increase in the fourth quarter as you would expect.",
+    "key_terms": [
+      "30",
+      "things",
+      "disclose",
+      "capital",
+      "markets",
+      "operational",
+      "workflows",
+      "billings"
+    ],
+    "source": "distil-whisper/earnings22:chunked/test:e22_4483589_701",
+    "speaker_id": "4483589"
+  },
+  {
+    "id": "jargon_03",
+    "category": "earnings_jargon",
+    "file": "dataset/jargon_03.wav",
+    "duration_s": 8.8801,
+    "reference": "This underpins our success in billing a leading enterprise business that is delivering strong and sustainable growth.",
+    "key_terms": [
+      "underpins",
+      "success",
+      "billing",
+      "leading",
+      "enterprise",
+      "business",
+      "delivering",
+      "strong"
+    ],
+    "source": "distil-whisper/earnings22:chunked/test:e22_4483589_55",
+    "speaker_id": "4483589"
+  },
+  {
+    "id": "jargon_04",
+    "category": "earnings_jargon",
+    "file": "dataset/jargon_04.wav",
+    "duration_s": 12.24,
+    "reference": "The quality performance of the net retention rate showed, uh, as I said, a strong improvement in the fourth quarter coming up 205% and therefore pushing the overall net retention rate for the full year to 98%.",
+    "key_terms": [
+      "205",
+      "98",
+      "quality",
+      "performance",
+      "retention",
+      "showed",
+      "strong",
+      "improvement"
+    ],
+    "source": "distil-whisper/earnings22:chunked/test:e22_4483589_226",
+    "speaker_id": "4483589"
+  },
+  {
+    "id": "jargon_05",
+    "category": "earnings_jargon",
+    "file": "dataset/jargon_05.wav",
+    "duration_s": 12.34,
+    "reference": "Uh, and during 2020 we still recognize roughly 46 million of previous perpetual license sales, uh, and obviously this figure now came down to only around 2.6 million 2021.",
+    "key_terms": [
+      "2020",
+      "46",
+      "2.6",
+      "2021",
+      "during",
+      "recognize",
+      "roughly",
+      "million"
+    ],
+    "source": "distil-whisper/earnings22:chunked/test:e22_4483589_194",
+    "speaker_id": "4483589"
+  },
+  {
+    "id": "long_00",
+    "category": "long_form_ts",
+    "file": "dataset/long_00.wav",
+    "duration_s": 70.0423,
+    "reference": "THIS HAS INDEED BEEN A HARASSING DAY CONTINUED THE YOUNG MAN HIS EYES FIXED UPON HIS FRIEND CAN THESE THINGS BE RETURNED DAVID BREATHING MORE FREELY AS THE TRUTH BEGAN TO DAWN UPON HIM RODOLFO ARRIVED AT HIS OWN HOUSE WITHOUT ANY IMPEDIMENT AND LEOCADIA'S PARENTS REACHED THEIRS HEART BROKEN AND DESPAIRING I WISH I HADN'T CRIED SO MUCH SAID ALICE AS SHE SWAM ABOUT TRYING TO FIND HER WAY OUT THIS WAS A FORMIDABLE ARRAY OF ADVANTAGES SLAVERY WAS PLAYING WITH LOADED DICE OF THE LYNCHINGS THE MOBS AND THE MURDERS IT WOULD BE IMPOSSIBLE EXCEPT IN A VERY EXTENDED WORK TO NOTE THE FREQUENT AND ATROCIOUS DETAILS SEVERAL CLOTHES HORSES A PILLION A SPINNING WHEEL AND AN OLD BOX WIDE OPEN AND STUFFED FULL OF COLOURED RAGS THAT'S THE WAY WITH YOU THAT'S THE ROAD YOU'D ALL LIKE TO GO HEADLONGS TO RUIN AND OFTEN HAS MY MOTHER SAID WHILE ON HER LAP I LAID MY HEAD SHE FEARED FOR TIME I WAS NOT MADE BUT FOR ETERNITY",
+    "key_terms": [
+      "INDEED",
+      "HARASSING",
+      "CONTINUED",
+      "FRIEND",
+      "THINGS",
+      "RETURNED",
+      "BREATHING",
+      "FREELY"
+    ],
+    "source": "openslr/librispeech_asr:clean/test:concat_9_utts",
+    "segments": [
+      {
+        "index": 0,
+        "utt_id": "6930-75918-0006",
+        "start_s": 0.5,
+        "end_s": 6.35,
+        "text": "THIS HAS INDEED BEEN A HARASSING DAY CONTINUED THE YOUNG MAN HIS EYES FIXED UPON HIS FRIEND"
+      },
+      {
+        "index": 1,
+        "utt_id": "1320-122617-0006",
+        "start_s": 7.2086,
+        "end_s": 12.8636,
+        "text": "CAN THESE THINGS BE RETURNED DAVID BREATHING MORE FREELY AS THE TRUTH BEGAN TO DAWN UPON HIM"
+      },
+      {
+        "index": 2,
+        "utt_id": "5639-40744-0006",
+        "start_s": 13.5436,
+        "end_s": 21.5886,
+        "text": "RODOLFO ARRIVED AT HIS OWN HOUSE WITHOUT ANY IMPEDIMENT AND LEOCADIA'S PARENTS REACHED THEIRS HEART BROKEN AND DESPAIRING"
+      },
+      {
+        "index": 3,
+        "utt_id": "260-123440-0015",
+        "start_s": 22.3837,
+        "end_s": 28.5837,
+        "text": "I WISH I HADN'T CRIED SO MUCH SAID ALICE AS SHE SWAM ABOUT TRYING TO FIND HER WAY OUT"
+      },
+      {
+        "index": 4,
+        "utt_id": "7729-102255-0005",
+        "start_s": 29.245,
+        "end_s": 34.425,
+        "text": "THIS WAS A FORMIDABLE ARRAY OF ADVANTAGES SLAVERY WAS PLAYING WITH LOADED DICE"
+      },
+      {
+        "index": 5,
+        "utt_id": "7729-102255-0010",
+        "start_s": 35.4917,
+        "end_s": 44.0317,
+        "text": "OF THE LYNCHINGS THE MOBS AND THE MURDERS IT WOULD BE IMPOSSIBLE EXCEPT IN A VERY EXTENDED WORK TO NOTE THE FREQUENT AND ATROCIOUS DETAILS"
+      },
+      {
+        "index": 6,
+        "utt_id": "2094-142345-0005",
+        "start_s": 44.779,
+        "end_s": 53.869,
+        "text": "SEVERAL CLOTHES HORSES A PILLION A SPINNING WHEEL AND AN OLD BOX WIDE OPEN AND STUFFED FULL OF COLOURED RAGS"
+      },
+      {
+        "index": 7,
+        "utt_id": "2094-142345-0021",
+        "start_s": 54.7645,
+        "end_s": 60.0995,
+        "text": "THAT'S THE WAY WITH YOU THAT'S THE ROAD YOU'D ALL LIKE TO GO HEADLONGS TO RUIN"
+      },
+      {
+        "index": 8,
+        "utt_id": "3575-170457-0000",
+        "start_s": 60.8713,
+        "end_s": 69.1013,
+        "text": "AND OFTEN HAS MY MOTHER SAID WHILE ON HER LAP I LAID MY HEAD SHE FEARED FOR TIME I WAS NOT MADE BUT FOR ETERNITY"
+      }
+    ]
+  },
+  {
+    "id": "long_01",
+    "category": "long_form_ts",
+    "file": "dataset/long_01.wav",
+    "duration_s": 67.1263,
+    "reference": "SURELY IT MUST BE BECAUSE WE ARE IN DANGER OF LOVING EACH OTHER TOO WELL OF LOSING SIGHT OF THE CREATOR IN IDOLATRY OF THE CREATURE SHE A TORY AND CLERGYMAN'S DAUGHTER WAS ALWAYS IN A MINORITY OF ONE IN OUR HOUSE OF VIOLENT DISSENT AND RADICALISM UPON THIS MADAME DEIGNED TO TURN HER EYES LANGUISHINGLY TOWARDS THE COMTE OBSERVING YES THE CHARACTER WHICH YOUR ROYAL HIGHNESS ASSUMED IS IN PERFECT HARMONY WITH YOUR OWN SHE THEN ROSE HUMMING THE AIR TO WHICH SHE WAS PRESENTLY GOING TO DANCE THE INFLUENCE WITH THE TIMAEUS HAS EXERCISED UPON POSTERITY IS DUE PARTLY TO A MISUNDERSTANDING THERE IS NO DANGER OF THE MODERN COMMENTATORS ON THE TIMAEUS FALLING INTO THE ABSURDITIES OF THE NEO PLATONISTS IN THE PRESENT DAY WE ARE WELL AWARE THAT AN ANCIENT PHILOSOPHER IS TO BE INTERPRETED FROM HIMSELF AND BY THE CONTEMPORARY HISTORY OF THOUGHT",
+    "key_terms": [
+      "SURELY",
+      "DANGER",
+      "LOVING",
+      "LOSING",
+      "CREATOR",
+      "IDOLATRY",
+      "CREATURE",
+      "CLERGYMAN'S"
+    ],
+    "source": "openslr/librispeech_asr:clean/test:concat_8_utts",
+    "segments": [
+      {
+        "index": 0,
+        "utt_id": "3575-170457-0003",
+        "start_s": 0.5,
+        "end_s": 8.095,
+        "text": "SURELY IT MUST BE BECAUSE WE ARE IN DANGER OF LOVING EACH OTHER TOO WELL OF LOSING SIGHT OF THE CREATOR IN IDOLATRY OF THE CREATURE"
+      },
+      {
+        "index": 1,
+        "utt_id": "3575-170457-0005",
+        "start_s": 8.9408,
+        "end_s": 16.2808,
+        "text": "SHE A TORY AND CLERGYMAN'S DAUGHTER WAS ALWAYS IN A MINORITY OF ONE IN OUR HOUSE OF VIOLENT DISSENT AND RADICALISM"
+      },
+      {
+        "index": 2,
+        "utt_id": "7127-75947-0001",
+        "start_s": 17.0174,
+        "end_s": 23.6574,
+        "text": "UPON THIS MADAME DEIGNED TO TURN HER EYES LANGUISHINGLY TOWARDS THE COMTE OBSERVING"
+      },
+      {
+        "index": 3,
+        "utt_id": "7127-75947-0003",
+        "start_s": 24.4103,
+        "end_s": 30.3903,
+        "text": "YES THE CHARACTER WHICH YOUR ROYAL HIGHNESS ASSUMED IS IN PERFECT HARMONY WITH YOUR OWN"
+      },
+      {
+        "index": 4,
+        "utt_id": "7127-75947-0007",
+        "start_s": 31.0861,
+        "end_s": 36.5461,
+        "text": "SHE THEN ROSE HUMMING THE AIR TO WHICH SHE WAS PRESENTLY GOING TO DANCE"
+      },
+      {
+        "index": 5,
+        "utt_id": "2961-960-0001",
+        "start_s": 37.498,
+        "end_s": 45.748,
+        "text": "THE INFLUENCE WITH THE TIMAEUS HAS EXERCISED UPON POSTERITY IS DUE PARTLY TO A MISUNDERSTANDING"
+      },
+      {
+        "index": 6,
+        "utt_id": "2961-960-0004",
+        "start_s": 46.5971,
+        "end_s": 54.8171,
+        "text": "THERE IS NO DANGER OF THE MODERN COMMENTATORS ON THE TIMAEUS FALLING INTO THE ABSURDITIES OF THE NEO PLATONISTS"
+      },
+      {
+        "index": 7,
+        "utt_id": "2961-960-0005",
+        "start_s": 55.8052,
+        "end_s": 66.1602,
+        "text": "IN THE PRESENT DAY WE ARE WELL AWARE THAT AN ANCIENT PHILOSOPHER IS TO BE INTERPRETED FROM HIMSELF AND BY THE CONTEMPORARY HISTORY OF THOUGHT"
+      }
+    ]
+  },
+  {
+    "id": "long_02",
+    "category": "long_form_ts",
+    "file": "dataset/long_02.wav",
+    "duration_s": 65.6736,
+    "reference": "COLD WATER CAME ON THIS IDEA DIRECTLY AS HE RECALLED THE FACT THAT THE DARKNESS WAS INTENSE AND CELIA COULD NOT HAVE SEEN HIM HEARING THIS I WAS SORE TROUBLED REMEMBERING WHAT I HAD BEFORE SUFFERED FROM THE APE KIND BY THE BELLY OF SANCT JAMES WHAT SHALL WE POOR DEVILS DRINK THE WHILE DO NOT TAKE IT ILL FOR I WOULD ENDURE IT IF I COULD RATHER THAN FAIL BUT IN EARNEST I DO NOT THINK IT WERE POSSIBLE FOR ME AS THEY WERE IN NO HASTE AND THE CONFINEMENT OF A RAILROAD CAR WOULD BE VERY IRKSOME TO THE YOUNGER CHILDREN IT HAD BEEN DECIDED TO MAKE THE JOURNEY BY WATER THERE ARE SOME NICE LOOKING PEOPLE ON BOARD REMARKED MISTER TRAVILLA IN AN UNDERTONE TO HIS WIFE IS HE RESPONSIBLE FOR ALL THE WARS THAT HAVE BEEN WAGED FOR ALL THE INNOCENT BLOOD THAT HAS BEEN SHED DID THIS GOD ALLOW THE CRUEL AND VILE TO DESTROY THE BRAVE AND VIRTUOUS",
+    "key_terms": [
+      "DIRECTLY",
+      "RECALLED",
+      "DARKNESS",
+      "INTENSE",
+      "HEARING",
+      "TROUBLED",
+      "REMEMBERING",
+      "BEFORE"
+    ],
+    "source": "openslr/librispeech_asr:other/test:concat_8_utts",
+    "segments": [
+      {
+        "index": 0,
+        "utt_id": "7902-96591-0010",
+        "start_s": 0.5,
+        "end_s": 7.31,
+        "text": "COLD WATER CAME ON THIS IDEA DIRECTLY AS HE RECALLED THE FACT THAT THE DARKNESS WAS INTENSE AND CELIA COULD NOT HAVE SEEN HIM"
+      },
+      {
+        "index": 1,
+        "utt_id": "7018-75788-0002",
+        "start_s": 8.1048,
+        "end_s": 14.2048,
+        "text": "HEARING THIS I WAS SORE TROUBLED REMEMBERING WHAT I HAD BEFORE SUFFERED FROM THE APE KIND"
+      },
+      {
+        "index": 2,
+        "utt_id": "4198-12281-0004",
+        "start_s": 15.2554,
+        "end_s": 20.5654,
+        "text": "BY THE BELLY OF SANCT JAMES WHAT SHALL WE POOR DEVILS DRINK THE WHILE"
+      },
+      {
+        "index": 3,
+        "utt_id": "3080-5040-0006",
+        "start_s": 21.4594,
+        "end_s": 31.2494,
+        "text": "DO NOT TAKE IT ILL FOR I WOULD ENDURE IT IF I COULD RATHER THAN FAIL BUT IN EARNEST I DO NOT THINK IT WERE POSSIBLE FOR ME"
+      },
+      {
+        "index": 4,
+        "utt_id": "8280-266249-0001",
+        "start_s": 32.319,
+        "end_s": 41.519,
+        "text": "AS THEY WERE IN NO HASTE AND THE CONFINEMENT OF A RAILROAD CAR WOULD BE VERY IRKSOME TO THE YOUNGER CHILDREN IT HAD BEEN DECIDED TO MAKE THE JOURNEY BY WATER"
+      },
+      {
+        "index": 5,
+        "utt_id": "8280-266249-0004",
+        "start_s": 42.4682,
+        "end_s": 48.3382,
+        "text": "THERE ARE SOME NICE LOOKING PEOPLE ON BOARD REMARKED MISTER TRAVILLA IN AN UNDERTONE TO HIS WIFE"
+      },
+      {
+        "index": 6,
+        "utt_id": "5764-299665-0006",
+        "start_s": 49.3897,
+        "end_s": 58.1747,
+        "text": "IS HE RESPONSIBLE FOR ALL THE WARS THAT HAVE BEEN WAGED FOR ALL THE INNOCENT BLOOD THAT HAS BEEN SHED"
+      },
+      {
+        "index": 7,
+        "utt_id": "5764-299665-0009",
+        "start_s": 59.0018,
+        "end_s": 64.9968,
+        "text": "DID THIS GOD ALLOW THE CRUEL AND VILE TO DESTROY THE BRAVE AND VIRTUOUS"
+      }
+    ]
+  },
+  {
+    "id": "long_03",
+    "category": "long_form_ts",
+    "file": "dataset/long_03.wav",
+    "duration_s": 65.4186,
+    "reference": "IN SPITE OF THIS DECORATION THE YOUNG MAN LOOKED POOR AS POOR AS A YOUNG MAN COULD LOOK WHO HAD SUCH A FINE HEAD AND SUCH MAGNIFICENT EYES AND HE TOOK UP HIS HAT VAGUELY A SOFT BLACK HAT WITH A LOW CROWN AND AN IMMENSE STRAIGHT BRIM SHE WOULD APPEAR HERSELF AT DESSERT AND THE BANQUET MUST THEREFORE BEGIN AT AN UNUSUALLY EARLY HOUR THE BANQUET WAS TO BEGIN IN A FEW HOURS YET HE COULD NOT LET THE DAY PASS WITHOUT SEEING DAPHNE AND TELLING HER THE WORDS OF THE ORACLE HE LONGED WITH ARDENT YEARNING FOR THE SOUND OF HER VOICE AND STILL MORE TO UNBURDEN HIS SORELY TROUBLED SOUL TO HER THEN SHE THREW HERSELF UPON HIM AND HE GATHERED HER TO HIS BOSOM AND THE TWAIN FELL DOWN IN A FAINTING FIT WHEN THE EUNUCH SAW THIS CASE HE WONDERED AT THEM AND THROWING OVER THEM SOMEWHAT TO COVER THEM WAITED TILL THEY SHOULD RECOVER",
+    "key_terms": [
+      "DECORATION",
+      "LOOKED",
+      "MAGNIFICENT",
+      "VAGUELY",
+      "IMMENSE",
+      "STRAIGHT",
+      "APPEAR",
+      "HERSELF"
+    ],
+    "source": "openslr/librispeech_asr:other/test:concat_7_utts",
+    "segments": [
+      {
+        "index": 0,
+        "utt_id": "6128-63240-0005",
+        "start_s": 0.5,
+        "end_s": 9.995,
+        "text": "IN SPITE OF THIS DECORATION THE YOUNG MAN LOOKED POOR AS POOR AS A YOUNG MAN COULD LOOK WHO HAD SUCH A FINE HEAD AND SUCH MAGNIFICENT EYES"
+      },
+      {
+        "index": 1,
+        "utt_id": "6128-63240-0009",
+        "start_s": 10.7588,
+        "end_s": 18.0738,
+        "text": "AND HE TOOK UP HIS HAT VAGUELY A SOFT BLACK HAT WITH A LOW CROWN AND AN IMMENSE STRAIGHT BRIM"
+      },
+      {
+        "index": 2,
+        "utt_id": "5484-24317-0002",
+        "start_s": 18.9493,
+        "end_s": 25.6143,
+        "text": "SHE WOULD APPEAR HERSELF AT DESSERT AND THE BANQUET MUST THEREFORE BEGIN AT AN UNUSUALLY EARLY HOUR"
+      },
+      {
+        "index": 3,
+        "utt_id": "5484-24317-0004",
+        "start_s": 26.3133,
+        "end_s": 34.5083,
+        "text": "THE BANQUET WAS TO BEGIN IN A FEW HOURS YET HE COULD NOT LET THE DAY PASS WITHOUT SEEING DAPHNE AND TELLING HER THE WORDS OF THE ORACLE"
+      },
+      {
+        "index": 4,
+        "utt_id": "5484-24317-0005",
+        "start_s": 35.4935,
+        "end_s": 43.4085,
+        "text": "HE LONGED WITH ARDENT YEARNING FOR THE SOUND OF HER VOICE AND STILL MORE TO UNBURDEN HIS SORELY TROUBLED SOUL TO HER"
+      },
+      {
+        "index": 5,
+        "utt_id": "2033-164915-0001",
+        "start_s": 44.349,
+        "end_s": 53.289,
+        "text": "THEN SHE THREW HERSELF UPON HIM AND HE GATHERED HER TO HIS BOSOM AND THE TWAIN FELL DOWN IN A FAINTING FIT"
+      },
+      {
+        "index": 6,
+        "utt_id": "2033-164915-0002",
+        "start_s": 54.1026,
+        "end_s": 64.4026,
+        "text": "WHEN THE EUNUCH SAW THIS CASE HE WONDERED AT THEM AND THROWING OVER THEM SOMEWHAT TO COVER THEM WAITED TILL THEY SHOULD RECOVER"
+      }
+    ]
+  }
+]

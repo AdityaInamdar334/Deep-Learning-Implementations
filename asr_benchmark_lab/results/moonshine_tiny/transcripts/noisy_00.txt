@@ -1,0 +1,3 @@
+REF:  THEN AS ARCHY STOOD IN THE DARK LITERALLY AGHAST WITH ASTONISHMENT HE HEARD THE FAINT RUSTLING ONCE MORE AND AGAIN ALL WAS SILENT
+PRED: Then, the darky stood in the dark, literally a gasp of astonishment. Here at the paint rushed my once more, and again, all was silent.
+WER=0.43478 CER=0.1938 ENT_REC=0.6 RTF=0.02819 TS_DRIFT_MS=None

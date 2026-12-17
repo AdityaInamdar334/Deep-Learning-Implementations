@@ -1,0 +1,3 @@
+REF:  WHY DID HE CREATE THE DEFORMED AND HELPLESS WHY DID HE CREATE THE CRIMINAL THE IDIOTIC THE INSANE
+PRED: Why did he create the deformed and help? Why did he create the criminal, the idiot, the insane?
+WER=0.11111 CER=0.06186 ENT_REC=0.66667 RTF=0.1083 TS_DRIFT_MS=None

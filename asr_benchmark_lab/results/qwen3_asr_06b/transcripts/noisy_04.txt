@@ -1,0 +1,3 @@
+REF:  OLD MISTER DINSMORE HAD ACCEPTED A PRESSING INVITATION FROM HIS GRANDDAUGHTER AND HER HUSBAND TO JOIN THE PARTY AND WITH THE ADDITION OF SERVANTS IT WAS A LARGE ONE
+PRED: Old Mister Dinsmore had accepted a pressing invitation from his granddaughter and her husband to join the party, and with the addition of servants, it was a large one.
+WER=0.0 CER=0.0 ENT_REC=1.0 RTF=0.09891 TS_DRIFT_MS=None

@@ -1,0 +1,3 @@
+REF:  The quality performance of the net retention rate showed, uh, as I said, a strong improvement in the fourth quarter coming up 205% and therefore pushing the overall net retention rate for the full year to 98%.
+PRED: The quarterly performance of the net retention rate showed a as I said a strong improvement in the fourth quarter coming up to one hundred five percent uh and therefore pushing the overall net retention rate for the full year to ninety eight percent. Uh
+WER=0.2 CER=0.13974 ENT_REC=0.75 RTF=0.00917 TS_DRIFT_MS=None

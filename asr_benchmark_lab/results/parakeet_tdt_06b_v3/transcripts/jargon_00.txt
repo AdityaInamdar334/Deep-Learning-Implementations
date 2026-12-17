@@ -1,0 +1,3 @@
+REF:  Uh, overall, clearly the business remains very scalable despite our strong push into adjacent markets, and the even stronger push into our enterprise business, is around 93%.
+PRED: Uh overall uh clearly the business remains very scalable despite our strong push into adjacent markets and the even stronger push into our enterprise business, with around ninety three percent
+WER=0.06897 CER=0.03226 ENT_REC=1.0 RTF=0.00824 TS_DRIFT_MS=None

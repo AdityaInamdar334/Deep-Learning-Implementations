@@ -1,0 +1,3 @@
+REF:  FINALLY THE ONE PARTY WENT OFF EXULTING AND THE OTHER WAS LEFT IN DESOLATION AND WOE
+PRED: Finally, the one party went out exalting, and the other was left in isolation.
+WER=0.3125 CER=0.15476 ENT_REC=0.33333 RTF=0.02257 TS_DRIFT_MS=None

@@ -1,0 +1,3 @@
+REF:  THEN AS ARCHY STOOD IN THE DARK LITERALLY AGHAST WITH ASTONISHMENT HE HEARD THE FAINT RUSTLING ONCE MORE AND AGAIN ALL WAS SILENT
+PRED: Then, the Zarchie stood in the dark, literally aghast with astonishment. Here the paint rests like once more, and again all was salmon.
+WER=0.34783 CER=0.16279 ENT_REC=0.6 RTF=0.0346 TS_DRIFT_MS=None
