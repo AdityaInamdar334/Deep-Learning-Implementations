@@ -22,6 +22,16 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 - [Adding a new lab](#adding-a-new-lab)
 - [Research attribution and license](#research-attribution-and-license)
 
+## Start here for a three-lab learning path
+
+| Lab | Learn by doing |
+| --- | --- |
+| [Byte-Pair Tokenization from Scratch](./byte_pair_tokenizer_lab) | Train and replay byte-level merges, then inspect held-out token counts. |
+| [Gradient Accumulation and Effective Batch Size](./gradient_accumulation_lab) | Verify weighted microbatch gradients against a full batch and finite differences. |
+| [Split Conformal Prediction and Coverage](./conformal_prediction_lab) | Calibrate prediction intervals and test marginal coverage under distribution shift. |
+
+Each lab runs with Python 3.10+ and the standard library. Its README includes commands, limitations, and exercises.
+
 ## Research labs
 
 ### AI agents, safety, and systems
