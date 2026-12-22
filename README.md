@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-150-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-154-238636.svg)](#research-labs)
 
 This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
 
@@ -177,6 +177,9 @@ Each lab runs with Python 3.10+ and the standard library. Its README includes co
 | [Bonsai Ternary Companion Lab](./bonsai-ternary-lab) | Cross-platform 27B ternary benchmark (`Ternary-Bonsai-2.5-27B PTQ1_0-mtp`, `5.80 GiB`, `c=2048`): Apple M5 Pro 64 GB MTP off `15.03` → on `16.42 tok/s` (`+9.2%`, `86.8%` draft acc) vs NVIDIA RTX 3060 6 GB MTP off `17.69 tok/s` (`60/65` layers, `13m 55s`) → on `8.39 tok/s` (`52/66` layers, `-52.6%`), `38/38` completed correct across both platforms, plus CPU/MPS STE classifier, `10x` base-3 packing, rotation (`-21%` MSE), and `3/3` tests. |
 | [Causal Vision Transformer Companion Lab](./causal_vit_lab) | 3-seed CIFAR-10 ablation (`809k` params, RTX 3060 6 GB) comparing `bidirectional`, `causal`, and `causal_prefix` ViTs: `causal` beats `bidirectional` (`70.23%` vs `67.99%` full-image test acc, `+2.24 pp`), while `causal_prefix` boosts early-prefix accuracy by `+16.42 pp` at 16 patches (`41.68%`) and `+10.57 pp` at 32 patches (`57.13%`), with zero-leakage mask test & plot. |
 | [Qwen3.5 2B Thinking vs 4B Direct Lab](./qwen-lab) | Controlled `llama.cpp` CUDA reasoning harness comparing `Qwen3.5-2B` thinking vs `Qwen3.5-4B` direct under a shared `2,048`-token ceiling across GSM8K, MMLU, HumanEval (Docker-sandboxed), IFEval, and synthetic tasks, with RTX 3060 6 GB smoke findings (`2B-on` `134–149 tok/s` at `5.4–5.7 GiB` VRAM; `4B-on` OOM at `ctx=8192`). |
+| [Byte-Pair Tokenization from Scratch](./byte_pair_tokenizer_lab) | Pure Python 3.10+ stdlib byte-level BPE lab (`5/5` tests): UTF-8 byte initialization (`0–255`), frequency-ordered nonoverlapping pair merges without crossing document boundaries, deterministic merge replay, and held-out compression inspection. |
+| [Gradient Accumulation and Effective Batch Size](./gradient_accumulation_lab) | Pure Python 3.10+ stdlib logistic-regression lab (`4/4` tests): exact weighted vs unweighted microbatch gradient accumulation ($g = \sum_j n_j g_j / \sum_j n_j$), finite-difference verification, uneven final-microbatch bias, and post-accumulation clipping vs per-microbatch stepping. |
+| [Split Conformal Prediction and Coverage](./conformal_prediction_lab) | Pure Python 3.10+ stdlib uncertainty-quantification lab (`4/4` tests): finite-sample split conformal quantiles ($k = \lceil(n+1)(1-\alpha)\rceil$), constant-width regression intervals, classification prediction sets, and marginal coverage degradation under heteroscedastic noise shift. |
 
 ### Learning, memory, and forecasting
 
@@ -270,8 +273,8 @@ Deep-Learning-Implementations/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-├── agent_cost_optimization_lab/
 ├── agent-engine-lab/
+├── agent_cost_optimization_lab/
 ├── ai-attractor-lab/
 ├── ai_pacing_oversight_lab/
 ├── amd-first-run/
@@ -279,43 +282,58 @@ Deep-Learning-Implementations/
 ├── applied-deep-learning-lab/
 ├── approximate-inference-lab/
 ├── arrow-of-time-lab/
+├── asr_benchmark_lab/
 ├── attention-lab/
 ├── autoencoder-guided-lab/
 ├── benchmark_auditing_lab/
 ├── black_hole_bomb_lab/
 ├── bonsai-ternary-lab/
 ├── botpsy_offline_agent_lab/
+├── byte_pair_tokenizer_lab/
 ├── c_xor_neural_network_lab/
 ├── causal_vit_lab/
 ├── chronos-3-article-and-companion-lab/
+├── classic_ocr_lab/
 ├── clocktower_belief_lab/
 ├── cnn-lab/
 ├── compiler_comparison_lab/
+├── conformal_prediction_lab/
 ├── context-window-8gb-lab/
 ├── cpu_arc_lab/
 ├── ddpm-lab/
 ├── decision-models-from-scratch/
+├── deepseek_ocr_lab/
 ├── depth-pruning-lab/
 ├── distributed_science_agent_lab/
+├── dolphin_ocr_lab/
+├── dolphin_v2_ocr_lab/
+├── dots_ocr_lab/
 ├── dt_mem_working_memory_lab/
 ├── elephant_goldfish_review_lab/
 ├── emeans-lab/
 ├── evolver_lab/
 ├── feedforward_research_lab/
+├── firered_ocr_lab/
 ├── four-layer-eval-lab/
 ├── fp4-attention-lab/
 ├── frontier_monitor_lab/
 ├── generative-models-lab/
+├── glm_ocr_lab/
 ├── gmlp_spatial_gating_lab/
+├── got_ocr2_lab/
 ├── gpu-bandwidth-contention-lab/
 ├── gqa_companion_lab/
+├── gradient_accumulation_lab/
+├── granite_docling_lab/
 ├── graph-rag-lab/
 ├── head-mask-lab/
 ├── hourglass_transformer_lab/
+├── hunyuan_ocr_lab/
 ├── iac-lab/
 ├── ide_trust_boundary_lab/
 ├── inference_lab/
 ├── intelligence_detours_lab/
+├── internvl35_ocr_lab/
 ├── iwsp_companion_lab/
 ├── laplace_forced_oscillator_lab/
 ├── laplace_transform_from_scratch_lab/
@@ -323,9 +341,10 @@ Deep-Learning-Implementations/
 ├── latent-lab/
 ├── lean4_proofs_to_programs_lab/
 ├── least-privilege-agent-lab/
+├── lfm25_vl_ocr_lab/
 ├── lighton_ocr_lab/
-├── linear_algebra_visual_lab/
 ├── linear-factor-lab/
+├── linear_algebra_visual_lab/
 ├── llm-batching-goodput-figures/
 ├── llm-persistent-resource-lab/
 ├── llm_steering_interpretability_lab/
@@ -339,18 +358,21 @@ Deep-Learning-Implementations/
 ├── lora_companion_lab/
 ├── lorenz_manifolds_lab/
 ├── maya_option_order_lab/
+├── mineru_ocr_lab/
 ├── ml-methodology-lab/
 ├── moe_frontier_lab/
 ├── moe_streaming_lab/
 ├── monte-carlo-lab/
 ├── n8n-agent-lab/
 ├── nanbeige-local-agent/
+├── nanonets_ocr_lab/
+├── nemotron_parse_lab/
+├── neox-int8-lab/
 ├── neox_companion_lab/
 ├── neox_generation_lab/
-├── neox-int8-lab/
 ├── neural-memory-lab/
-├── neural_operator_vanderpol_lab/
 ├── neural-weight-topology-lab/
+├── neural_operator_vanderpol_lab/
 ├── nod_agent_os_lab/
 ├── numerical_computation_lab/
 ├── o-means-lab/
@@ -369,22 +391,26 @@ Deep-Learning-Implementations/
 ├── pytorch_fpga_companion_lab/
 ├── quantization-quality-lab/
 ├── qwen-lab/
+├── qwen25_vl_ocr_lab/
+├── qwen3_vl_4b_ocr_lab/
+├── qwen3_vl_ocr_lab/
 ├── qwen4-lab/
 ├── qwen4-omlx-pi-lab/
 ├── qwenputer_educational_lab/
 ├── rag-retrieval-lab/
 ├── regularization-lab/
 ├── representation-learning-from-scratch/
-├── representation_learning_lab/
 ├── representation-learning-lab/
-├── research_agent_lab/
+├── representation_learning_lab/
 ├── research-generalization-lab/
+├── research_agent_lab/
 ├── roast_room_decision_lab/
 ├── rsi_evaluation_lab/
 ├── self_rewriting_weights_lab/
 ├── sequence-lab/
 ├── shannon_entropy_lab/
 ├── sleep_framework_lab/
+├── smolvlm2_ocr_lab/
 ├── specialist-agent-lab/
 ├── speculative-research-lab/
 ├── spikelab_bounded_agent_lab/
