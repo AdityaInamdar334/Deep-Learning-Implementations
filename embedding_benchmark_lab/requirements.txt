@@ -1,0 +1,10 @@
+torch
+transformers>=5.0.0
+sentence-transformers>=4.0.0
+accelerate
+einops
+rank-bm25
+numpy
+psutil
+huggingface_hub
+ziglang

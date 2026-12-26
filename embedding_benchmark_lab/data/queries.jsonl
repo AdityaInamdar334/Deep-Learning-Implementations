@@ -1,0 +1,75 @@
+{"id": "q-lex-01", "regime": "exact_lexical", "query": "INV-1004 total amount due", "relevant": ["lex-001"]}
+{"id": "q-lex-02", "regime": "exact_lexical", "query": "INV-1022 purchase order PO-77319-B", "relevant": ["lex-004"]}
+{"id": "q-lex-03", "regime": "exact_lexical", "query": "TXN-8800-K9 auth code", "relevant": ["lex-005"]}
+{"id": "q-lex-04", "regime": "exact_lexical", "query": "TXN-8801-K9 SKU-206 epoxy adhesive", "relevant": ["lex-006"]}
+{"id": "q-lex-05", "regime": "exact_lexical", "query": "SKU-884 torque wrench receipt", "relevant": ["lex-007"]}
+{"id": "q-lex-06", "regime": "exact_lexical", "query": "SPEC-5005 Agreement REF-5505 damages", "relevant": ["lex-009"]}
+{"id": "q-lex-07", "regime": "exact_lexical", "query": "INC-4418 HTTP 503 cert-manager", "relevant": ["lex-010"]}
+{"id": "q-lex-08", "regime": "exact_lexical", "query": "ERR_OOM_8007 expandable_segments", "relevant": ["lex-011"]}
+{"id": "q-lex-09", "regime": "exact_lexical", "query": "DAG-billing-v2 PID 28419 lock", "relevant": ["lex-012"]}
+{"id": "q-lex-10", "regime": "exact_lexical", "query": "ADD-2026-09 REF-7102 data purge", "relevant": ["lex-013"]}
+{"id": "q-lex-11", "regime": "exact_lexical", "query": "ZD-90342 sk-live-7a9c 401 fix", "relevant": ["lex-017"]}
+{"id": "q-lex-12", "regime": "exact_lexical", "query": "ERR_AUD_MISMATCH Okta 0oa18f4k", "relevant": ["lex-018"]}
+{"id": "q-lex-13", "regime": "exact_lexical", "query": "Build eb32fbf release note", "relevant": ["lex-020"]}
+{"id": "q-lex-14", "regime": "exact_lexical", "query": "Driver 595.112.07 sm_86 CUDA 13.2", "relevant": ["lex-021"]}
+{"id": "q-lex-15", "regime": "exact_lexical", "query": "AUD-3214 CSRF /api/v1/export", "relevant": ["lex-024"]}
+{"id": "q-sem-01", "regime": "semantic_paraphrase", "query": "why do neural nets forget old skills when trained on new ones", "relevant": ["sem-001"]}
+{"id": "q-sem-02", "regime": "semantic_paraphrase", "query": "simple post-hoc trick to stop classifiers from being overconfident", "relevant": ["sem-002"]}
+{"id": "q-sem-03", "regime": "semantic_paraphrase", "query": "faking a bigger training batch when GPU RAM is too tiny", "relevant": ["sem-003"]}
+{"id": "q-sem-04", "regime": "semantic_paraphrase", "query": "uncertainty bands with math guarantees that don't assume Gaussian errors", "relevant": ["sem-004"]}
+{"id": "q-sem-05", "regime": "semantic_paraphrase", "query": "how modern tokenizers invent subword units from raw text bytes", "relevant": ["sem-005"]}
+{"id": "q-sem-06", "regime": "semantic_paraphrase", "query": "shrinking attention cache footprint by sharing K and V projections", "relevant": ["sem-006"]}
+{"id": "q-sem-07", "regime": "semantic_paraphrase", "query": "tuning LLMs with thumbs-up thumbs-down pairs without PPO or reward model", "relevant": ["sem-007"]}
+{"id": "q-sem-08", "regime": "semantic_paraphrase", "query": "speeding up LLM decoding with a tiny guesser verified in parallel", "relevant": ["sem-008"]}
+{"id": "q-sem-09", "regime": "semantic_paraphrase", "query": "merging search rankings from keyword and vector engines without normalizing scores", "relevant": ["sem-010"]}
+{"id": "q-sem-10", "regime": "semantic_paraphrase", "query": "avoiding redundant near-duplicate snippets in retrieved top-k context", "relevant": ["sem-011"]}
+{"id": "q-sem-11", "regime": "semantic_paraphrase", "query": "shrinking vector lengths after training while keeping decent retrieval quality", "relevant": ["sem-013"]}
+{"id": "q-sem-12", "regime": "semantic_paraphrase", "query": "fine-tuning huge models by only updating small factorized delta matrices", "relevant": ["sem-014"]}
+{"id": "q-sem-13", "regime": "semantic_paraphrase", "query": "keeping attention inside fast chip SRAM instead of slow GPU memory", "relevant": ["sem-015"]}
+{"id": "q-sem-14", "regime": "semantic_paraphrase", "query": "stopping robot voice playback the instant a caller starts interrupting", "relevant": ["sem-021"]}
+{"id": "q-sem-15", "regime": "semantic_paraphrase", "query": "why accuracy looks falsely amazing when related patients leak into the test set", "relevant": ["sem-024"]}
+{"id": "q-tech-01", "regime": "technical_systems", "query": "why did Nemotron-3.5-Parse become 50x slower on transformers 5.20+", "relevant": ["tech-001"]}
+{"id": "q-tech-02", "regime": "technical_systems", "query": "how to fix SigLIP2 LFM2.5-VL-3B getting 0% recall under 4-bit bitsandbytes", "relevant": ["tech-002"]}
+{"id": "q-tech-03", "regime": "technical_systems", "query": "why did dots.ocr output only blank Picture bounding boxes on transformers 5.x", "relevant": ["tech-003"]}
+{"id": "q-tech-04", "regime": "technical_systems", "query": "does 4-bit Qwen3-VL-4B use less VRAM than BF16 Qwen3-VL-2B on RTX 3060", "relevant": ["tech-004"]}
+{"id": "q-tech-05", "regime": "technical_systems", "query": "how did base Qwen2.5-VL-3B compare against Nanonets-OCR2-3B", "relevant": ["tech-005"]}
+{"id": "q-tech-06", "regime": "technical_systems", "query": "why do RapidOCR and EasyOCR score 0.63 CER on two-column documents", "relevant": ["tech-007"]}
+{"id": "q-tech-07", "regime": "technical_systems", "query": "dynamic 448x448 tiling VRAM penalty in InternVL3.5-2B vs Qwen3-VL-2B", "relevant": ["tech-008"]}
+{"id": "q-tech-08", "regime": "technical_systems", "query": "lowest VRAM accurate GPU document parser with DocLang XML output", "relevant": ["tech-010"]}
+{"id": "q-tech-09", "regime": "technical_systems", "query": "how to compile Triton kernels on Linux without gcc or root access", "relevant": ["tech-012"]}
+{"id": "q-tech-10", "regime": "technical_systems", "query": "which speech model ranked #1 WER on the 30-model RTX 3060 ASR leaderboard", "relevant": ["tech-014"]}
+{"id": "q-tech-11", "regime": "technical_systems", "query": "which ASR model set the 716x real-time throughput and energy record", "relevant": ["tech-016"]}
+{"id": "q-tech-12", "regime": "technical_systems", "query": "why did MTP speed up 27B ternary on M5 Pro but hurt RTX 3060 speed", "relevant": ["tech-018"]}
+{"id": "q-tech-13", "regime": "technical_systems", "query": "how does AthenaPrep verify math answer keys independently", "relevant": ["tech-021"]}
+{"id": "q-tech-14", "regime": "technical_systems", "query": "how much chunk size affects BM25 recall under a fixed 128-word budget", "relevant": ["tech-022"]}
+{"id": "q-tech-15", "regime": "technical_systems", "query": "how much permission exposure did stepwise least-privilege cut for agents", "relevant": ["tech-024"]}
+{"id": "q-fin-01", "regime": "numeric_financial", "query": "North America Q3 net adjustment and YoY growth in FIN-3000", "relevant": ["fin-001"]}
+{"id": "q-fin-02", "regime": "numeric_financial", "query": "Asia Pacific Q3 revenue and YoY percentage", "relevant": ["fin-003"]}
+{"id": "q-fin-03", "regime": "numeric_financial", "query": "Middle East Q1 revenue FY2024", "relevant": ["fin-005"]}
+{"id": "q-fin-04", "regime": "numeric_financial", "query": "consolidated FY2024 total Q1-Q4 revenue and YoY", "relevant": ["fin-006"]}
+{"id": "q-fin-05", "regime": "numeric_financial", "query": "Q2 2024 gross margin and engineering headcount in OPS-2004", "relevant": ["fin-008"]}
+{"id": "q-fin-06", "regime": "numeric_financial", "query": "Pro tier price per million output tokens and cache discount", "relevant": ["fin-010"]}
+{"id": "q-fin-07", "regime": "numeric_financial", "query": "Dedicated H100 GPU-hour pricing on-demand vs 1-year commit", "relevant": ["fin-011"]}
+{"id": "q-fin-08", "regime": "numeric_financial", "query": "vector storage cost per GB-month for INT8 vs FP32 HNSW", "relevant": ["fin-012"]}
+{"id": "q-fin-09", "regime": "numeric_financial", "query": "local $1800 GPU workstation break-even token volume per month", "relevant": ["fin-013"]}
+{"id": "q-fin-10", "regime": "numeric_financial", "query": "how much RAM do 1 million 1024-dim vectors take in FP16 and INT8", "relevant": ["fin-015"]}
+{"id": "q-fin-11", "regime": "numeric_financial", "query": "how much RAM do 1 million 384-dim vectors take in FP32", "relevant": ["fin-016"]}
+{"id": "q-fin-12", "regime": "numeric_financial", "query": "Enterprise SLA p95 TTFT and rolling error rate cap", "relevant": ["fin-018"]}
+{"id": "q-fin-13", "regime": "numeric_financial", "query": "L5 Senior AI Systems Engineer base salary range and equity refresh", "relevant": ["fin-021"]}
+{"id": "q-fin-14", "regime": "numeric_financial", "query": "TX-09 warehouse Q3 kWh usage and utility bill", "relevant": ["fin-023"]}
+{"id": "q-fin-15", "regime": "numeric_financial", "query": "Chronos-3 Tiny concert-day MAE improvement with correct calendar notes", "relevant": ["fin-024"]}
+{"id": "q-hn-01", "regime": "hard_negatives", "query": "which OCR model is NOT approved for unrestricted commercial redistribution", "relevant": ["hn-002"]}
+{"id": "q-hn-02", "regime": "hard_negatives", "query": "EU region raw PDF retention duration after markdown extraction", "relevant": ["hn-004"]}
+{"id": "q-hn-03", "regime": "hard_negatives", "query": "US region raw PDF retention duration for dispute review", "relevant": ["hn-005"]}
+{"id": "q-hn-04", "regime": "hard_negatives", "query": "HIPAA medical PDF storage rule for shared evaluation logs", "relevant": ["hn-006"]}
+{"id": "q-hn-05", "regime": "hard_negatives", "query": "should I upgrade transformers above 5.20 for Nemotron-3.5-Parse", "relevant": ["hn-007"]}
+{"id": "q-hn-06", "regime": "hard_negatives", "query": "does Qwen3-VL-4B work on transformers 5.27.1 without pinning", "relevant": ["hn-008"]}
+{"id": "q-hn-07", "regime": "hard_negatives", "query": "what extra fixes does dots.ocr need on transformers 5.19.0", "relevant": ["hn-009"]}
+{"id": "q-hn-08", "regime": "hard_negatives", "query": "which actions are forbidden for the coding agent in supervised write mode", "relevant": ["hn-011"]}
+{"id": "q-hn-09", "regime": "hard_negatives", "query": "can the CI evaluator runner automatically edit golden reference answers", "relevant": ["hn-012"]}
+{"id": "q-hn-10", "regime": "hard_negatives", "query": "why must RTX 3060 timing runs on laptop battery be discarded", "relevant": ["hn-013"]}
+{"id": "q-hn-11", "regime": "hard_negatives", "query": "difference between cold-start and warm steady-state benchmark latency", "relevant": ["hn-014"]}
+{"id": "q-hn-12", "regime": "hard_negatives", "query": "why can raw CER be 1.26 even when clean CER is 0.0000", "relevant": ["hn-016"]}
+{"id": "q-hn-13", "regime": "hard_negatives", "query": "why does Qwen3-VL NOT suffer the SigLIP2 uint8 patch_embedding bug", "relevant": ["hn-020"]}
+{"id": "q-hn-14", "regime": "hard_negatives", "query": "when can a customer get a refund after day 14 on an annual plan", "relevant": ["hn-022"]}
+{"id": "q-hn-15", "regime": "hard_negatives", "query": "when do monthly plans allow credits despite being non-refundable", "relevant": ["hn-023"]}
