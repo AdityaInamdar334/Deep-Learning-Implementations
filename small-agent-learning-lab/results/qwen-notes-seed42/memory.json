@@ -1,0 +1,11 @@
+{
+  "notes": [
+    "Use `find_item` to look up an item ID, then `set_label` to update its status.",
+    "Use `find_item` to look up an item ID, then `set_count` to update its value.",
+    "Use `find_item` to locate an item ID, then `set_count` to update its value.",
+    "Use `find_item` to locate an item ID, then `set_label` to update its value.",
+    "Use `set_count` to update an item's count.",
+    "Use `find_item` to locate a tool ID, then `set_label` to update its status."
+  ],
+  "retrieved": []
+}

@@ -1,26 +1,43 @@
 # Deep Learning & AI Research Labs
 
-**Reproducible implementations, controlled experiments, and engineering notes on modern machine learning.**
+**Reproducible implementations, controlled hardware benchmarks, and engineering notes across modern AI.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-155-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-157-238636.svg)](#research-labs)
+[![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
-This repository brings together the companion code for my technical writing on deep learning, AI agents, and applied research. Each lab investigates a specific question through a small implementation, repeatable experiments, and an honest discussion of what the results do and do not show.
+This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
 
-The goal is to make research ideas **understandable, executable, and testable**, not just reproduce a diagram from a paper.
+Most smaller labs are **independent educational implementations** designed to make research ideas **understandable, executable, and testable** on consumer hardware—not official reproductions of large-scale paper scores.
 
-Most projects are intentionally smaller than the systems that inspired them. Unless explicitly stated otherwise, the experiments are **independent educational implementations**, not official releases or faithful reproductions of the original authors' large-scale benchmarks.
+## Quick navigation
 
-## Explore the repository
-
-- [Research labs](#research-labs)
+- [Flagship RTX 3060 6 GB benchmarks](#flagship-rtx-3060-6-gb-benchmarks)
+- [Start here: 3-lab foundations path](#start-here-for-a-three-lab-learning-path)
+- [Research labs (157 total)](#research-labs)
+  - [Hardware benchmarks & leaderboards (OCR, ASR & RAG)](#hardware-benchmarks-and-leaderboards-ocr-asr-and-rag)
+  - [AI agents, safety, evaluation & systems](#ai-agents-safety-and-systems)
+  - [Model architectures & representation learning](#model-architectures-and-representation-learning)
+  - [Learning, memory & forecasting](#learning-memory-and-forecasting)
+  - [Math, physics, quantum systems & scientific computing](#physics-quantum-systems-and-scientific-computing)
 - [Getting started](#getting-started)
 - [How the experiments are designed](#how-the-experiments-are-designed)
 - [Repository structure](#repository-structure)
 - [Adding a new lab](#adding-a-new-lab)
 - [Research attribution and license](#research-attribution-and-license)
+
+## Flagship RTX 3060 6 GB benchmarks
+
+Measured end-to-end on a single consumer laptop GPU (**NVIDIA RTX 3060 6 GB**, `sm_86`, Ryzen 7 5800H):
+
+| Suite | Scope | Standout measured result | Hub |
+| :--- | :--- | :--- | :--- |
+| **OCR VLMs & Document Parsers** | **21 labs · 26 models · 4,772 runs** | `Qwen3-VL-4B (NF4)` hits `192/192` exact `0.0000` CER in `3.67 GiB` VRAM (`1.00 GiB` less than BF16 `2B`); `Granite-Docling-V2-500M` runs `29–32 ppm` in `1.67 GiB`; `dots.ocr` `transformers 5.x` RoPE meta-init bug found & fixed (`0% → 100%` recall). | [Master Leaderboard](./dots_ocr_lab) |
+| **ASR & Audio Understanding** | **30 models · 11 architectures · 2,880 runs** | Audio-LLMs sweep Top 4: `#1 Qwen3-ASR-1.7B` (`3.98%` WER), `#2 Granite-Speech-3.3-2B NF4` (`4.31%`), `#3 Fun-ASR-Nano-2512` (`4.88%`), `#4 Voxtral-Mini-3B NF4` (`5.12%`). | [ASR Leaderboard](./asr_benchmark_lab) |
+| **Embeddings, Hybrid RRF & Rerankers** | **12 retrievers · 11 RRF pairs · 3 rerankers** | Two-stage `bge-large-en-v1.5 → bge-reranker-v2-m3` reaches **`0.9867` R@1 (`74/75` #1) / `0.9951` NDCG@10**; exposes why naive unweighted RRF hurts all 11/11 dense models. | [RAG Leaderboard](./embedding_benchmark_lab) |
+| **Small Agent Continual Learning** | **8 arms · 2 models (`LFM2.5-1.2B`, `Qwen3.5-0.8B`)** | Unbalanced LoRA collapses abstention (`50% → 0%` on Qwen, `25–100%` overcall); **`lora_balanced`** achieves `100%` abstain, `91.7–100%` probe, and `100%` transfer in `≤2.45 GiB` VRAM (`2.4×` fewer prompt tokens than retrieval). | [Agent Results](./small-agent-learning-lab/results/RESULTS.md) |
 
 ## Start here for a three-lab learning path
 
@@ -30,13 +47,37 @@ Most projects are intentionally smaller than the systems that inspired them. Unl
 | [Gradient Accumulation and Effective Batch Size](./gradient_accumulation_lab) | Verify weighted microbatch gradients against a full batch and finite differences. |
 | [Split Conformal Prediction and Coverage](./conformal_prediction_lab) | Calibrate prediction intervals and test marginal coverage under distribution shift. |
 
-Each lab runs with Python 3.10+ and the standard library. Its README includes commands, limitations, and exercises.
-
-## Companion articles
-
-Read the [three tutorials](./articles/) on tokenization, gradient accumulation, and conformal prediction. Each links to its runnable lab.
+Each starter lab runs with Python 3.10+ and the standard library only. Companion essays live in [`./articles/`](./articles/).
 
 ## Research labs
+
+### Hardware benchmarks and leaderboards (OCR, ASR, and RAG)
+
+| Lab | What it explores |
+| --- | --- |
+| [CPU vs GPU Document Parsing Lab](./ocr_benchmark_lab) | Cold-process single-PDF benchmark (`270/270` runs on 30 synthetic invoices × 3 repeats, Ryzen 7 5800H & RTX 3060 6 GB): `ocria-nano` CPU (`1.11–1.27 s`, `~350 MB` RSS) vs CPU-staged `PaddleOCR-VL v1.8` GPU (`28.02–28.22 s`, `3.82 GiB` VRAM, OOM & CUDA hang fixes); both reach `0.0000` clean CER and `360/360` exact table rows. |
+| [LightOnOCR-3 vs OCRia vs PaddleOCR-VL Lab](./lighton_ocr_lab) | Warm & cold OCR VLM benchmark (`464/464` runs on RTX 3060 6 GB across 30 parity invoices + 24 hard PDFs): `LightOnOCR-3-1B` (`2.72–3.06 GiB` VRAM, `5.5–16.3 s`) & `PaddleOCR-VL v1.8` (`4.0–4.1 GiB`, `3.35–11.1 s`) hold `100%` recall on noisy receipts where CPU `ocria-nano` drops to `57.1%`, while `LightOnOCR-3-0.8B` (`2.38 GiB` VRAM) hits `100%` recall across every category (`0.0058` fine-print CER) but exposes Qwen3.5 Gated DeltaNet's `causal_conv1d` decode bottleneck in `transformers` (`3.0–3.6 tok/s`). |
+| [GLM-OCR (0.9B) Benchmark Lab](./glm_ocr_lab) | MIT-licensed `zai-org/GLM-OCR` (`0.9B`, `3.49 GiB` VRAM, `240/240` runs on RTX 3060 6 GB): fastest cold GPU VLM (`11.06 s`) and warm noisy-receipt (`3.99 s`, `15.0 ppm`, `0.0000` CER) / dense-table (`6.19 s`, `0.0000` CER) parser, plus `30/30` exact zero-shot structured JSON invoice extraction (`4.25 s/page`), while highlighting standalone full-page title-banner skips without `PP-DocLayoutV3`. |
+| [IBM Granite-Docling V2-500M vs 258M Lab](./granite_docling_lab) | Apache-2.0 generational OCR shootout (`246/246` runs on RTX 3060 6 GB with `docling-core` DocLang/DocTags): `granite-docling-v2-500m` wins the 6 GB GPU leaderboard at just `1.67 GiB` VRAM, `29–32 ppm` warm parity (`1.87–2.07 s`), `100%` valid DocLang XML (`192/192`), `0.0000` CER on two-column/table/receipt, and `0.0072` CER on fine print (`54x` lower than `258M` v1, eliminating v1's 30% degraded-scan repetition loops). |
+| [DeepSeek-OCR-2 (4-Bit NF4) Benchmark Lab](./deepseek_ocr_lab) | 4-bit `bitsandbytes` NF4 benchmark of `deepseek-ai/DeepSeek-OCR-2` (3B MoE, `6.78 GB` BF16 → `4.75 GiB` device VRAM, `216/216` runs on RTX 3060 6 GB): `Free OCR.` hits `4.05 s/page` (`14.8 ppm`, `0.0000` CER) on parity invoices and `100%` recall on two-column (`7.77 s`), dense tables (`13.38 s`), and noisy receipts (`7.95 s`), while comparing grounded Markdown's header/footer omission and `2.3x` receipt latency overhead. |
+| [NVIDIA Nemotron-3.5-Parse (0.63B) Benchmark Lab](./nemotron_parse_lab) | C-RADIOv4-SO400M + causal mBART encoder-decoder (`192/192` runs & `192/192` `ParseOK` on RTX 3060 6 GB at `2.03 GiB` VRAM): new hard-suite speed record (`3.03 s` two-column, `3.95 s` dense table, `2.08 s` noisy receipt, `3.51 s` fineprint) and `0.0000` clean CER across all 120 parity runs, while diagnosing & fixing a `>50x` silent KV-cache regression under `transformers>=5.20`. |
+| [MinerU2.5-Pro-2605-1.2B Benchmark Lab](./mineru_ocr_lab) | Apache-2.0 two-stage layout-then-crop parser (`192/192` runs on RTX 3060 6 GB at `2.99 GiB` VRAM): `0.0000` CER on all 120 parity runs & `dense_table` (`7.63 s`) and `0.0029` CER on `mixed_fineprint` (`8.06 s`) with semantic block classes (`code`, `table_caption`, `table_footnote`), exposing how per-block cropping scales latency on 13-block receipts (`10.27 s`). |
+| [Qwen3-VL-2B-Instruct Generalist OCR Lab](./qwen3_vl_ocr_lab) | General-purpose `2B` Apache-2.0 VLM control baseline in native BF16 (`192/192` runs, `0` OOMs at `4.70 GiB` device VRAM on RTX 3060 6 GB): `0.0000` clean CER across 6 of 7 categories (`3.10 s` parity, `5.36 s` two-column, `9.06 s` dense table, `5.61 s` receipt) and `0.0014` CER on `mixed_fineprint` (1 sans-serif `lr→Ir` char error across 192 runs). |
+| [Nanonets-OCR2-3B (4-Bit NF4) Benchmark Lab & 9-Lab Leaderboard](./nanonets_ocr_lab) | 4-bit `bitsandbytes` NF4 benchmark of `nanonets/Nanonets-OCR2-3B` (`3.26 GiB` device VRAM, `ziglang` Triton CC fallback, `192/192` runs on RTX 3060 6 GB): `0.0000` clean CER & `100%` recall on every single run across all 7 categories (`8.44–23.75 s` hard) with rich semantic HTML tables. |
+| [ByteDance Dolphin (0.39B Swin+mBART) Benchmark Lab](./dolphin_ocr_lab) | MIT-licensed ACL 2025 two-stage parallel-batched anchor parser (`804 MB`, `192/192` runs on RTX 3060 6 GB): fastest warm parity (`1.23–1.43 s`, `42–49 ppm`, `1.59 GiB` VRAM) and strong structured-report accuracy (`2.64–2.98 s`, `0.0026–0.0058` CER), while exposing unrecoverable Stage-1 crop failures on minimal invoices and noisy receipts (`50%` recall). |
+| [GOT-OCR-2.0 (0.56B) Benchmark Lab](./got_ocr2_lab) | Historical 2024 unified OCR-2.0 baseline (`stepfun-ai/GOT-OCR-2.0-hf`, `168/168` runs in `plain` & `format=True` on RTX 3060 6 GB): fastest cold GPU start (`8.91–9.03 s`) and `0.0000` CER on two-column prose (`3.16 s`), while exposing `4.28 GiB` SAM ViT-B activation VRAM (`2.56x` Granite-V2), column-major invoice reading, and `plain`-mode repetition loops on fine print. |
+| [Tencent HunyuanOCR-1.5 (1.12B) Benchmark Lab](./hunyuan_ocr_lab) | Native BF16 benchmark of `tencent/HunyuanOCR` (`2.46 GiB` VRAM, `216/216` runs on RTX 3060 6 GB): `plain` prompt delivers fastest `0.0000`-CER cold GPU start (`9.65 s`), `2.36–2.38 s` warm parity (`25.2–25.5 ppm`), and zero true transcription errors across all 192 runs, while exposing a severe "ignore headers/footers" prompt trap in the default `parse` snippet. |
+| [FireRed-OCR (2.13B Qwen3-VL) Benchmark Lab](./firered_ocr_lab) | Controlled specialist OCR fine-tuning ablation on `Qwen3-VL-2B` (`4.80 GiB` native BF16, `192/192` runs on RTX 3060 6 GB): achieves the fastest `0.0000`-CER / `100%`-recall `mixed_fineprint` score (`6.63 s`, fixing base `Qwen3-VL-2B`'s `lr→Ir` error), while quantifying its `+36–40%` HTML token tax and OmniDocBench header-stripping prior (`85.7%` on `two_column`). |
+| [Qwen2.5-VL-3B-Instruct (4-Bit NF4) Lab & 14-Lab Master Leaderboard](./qwen25_vl_ocr_lab) | Controlled generalist-vs-specialist ablation vs `Nanonets-OCR2-3B` (`3.25 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): base `Qwen2.5-VL-3B-Instruct` matches `Nanonets-OCR2-3B` at **`192/192` exact `0.0000` clean CER & `100%` recall across all 7 categories** while running `1.6–2.0x` faster (`4.77–4.88 s` parity, `12.26 s` dense table), plus the complete **14-lab / 18-model / 3,164-run** RTX 3060 leaderboard. |
+| [Classic Det+Rec OCR Baselines: RapidOCR (CPU) vs EasyOCR (GPU)](./classic_ocr_lab) | Non-VLM classical OCR baselines (`384/384` runs on Ryzen 7 5800H & RTX 3060 6 GB): `RapidOCR` PP-OCRv4 ONNX (`0 MiB` VRAM) hits `0.87–1.49 s` with `0.0000` CER on `dense_table` & `noisy_receipt` (beating GPU `EasyOCR` at `2.78 GiB` VRAM, which corrupts `$` to `5`/`8`/`S`), while proving why classic line-box OCR fails two-column reading order (`~0.63` CER) where VLMs shine. |
+| [LiquidAI LFM2.5-VL-3B (4-Bit NF4 Hybrid Conv+Attention) OCR Lab](./lfm25_vl_ocr_lab) | Non-Transformer hybrid gated short-conv + attention VLM (`3.12B`, `3.02 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): decodes at `29.8–32.3 tok/s` (`1.5x` faster than 4-bit Transformer 3Bs, `10x` faster than Qwen3.5 DeltaNet) with `0.0000` CER on parity, `two_column` (`5.04 s`), and `noisy_receipt` (`5.10 s`), while documenting & fixing a critical `bitsandbytes` + `SigLIP2` `nn.Linear` `patch_embedding` `uint8` silent-blinding bug. |
+| [ByteDance Dolphin-v2 (3.75B Qwen2.5-VL 4-Bit NF4) Benchmark Lab](./dolphin_v2_ocr_lab) | Generational `Dolphin v1 → v2` leap and 3-way `Qwen2.5-VL-3B` 4-bit showdown (`3.25 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): cures Dolphin v1's 50% receipt collapse (`100%` recall) and hits `0.0000` raw+clean CER on `two_column` (`11.42 s`) & `mixed_fineprint` (`12.77 s`) with grounded 2D bounding boxes, while exposing Stage-1 tight-crop truncation on `5/30` sparse borderless parity invoices vs single-stage `Qwen2.5-VL-3B`. |
+| [Qwen3-VL-4B-Instruct (4-Bit NF4) Lab & 18-Lab Master Leaderboard](./qwen3_vl_4b_ocr_lab) | Controlled **Scale-vs-Precision** ablation vs native BF16 `Qwen3-VL-2B-Instruct` (`3.67 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): 4-bit `4B` uses **`1.00 GiB` LESS VRAM** than BF16 `2B` (`3,672` vs `4,700 MiB`), joins the **`192/192` exact `0.0000` CER club** (fixing `2B`'s `lr→Ir` fine-print error) with `0.0000` raw CER on `two_column` & `noisy_receipt`, and houses the complete **18-lab / 23-model / 4,124-run** RTX 3060 6 GB Master Leaderboard. |
+| [InternVL3.5-2B-HF (Native BF16) Vision-Encoder Ablation Lab](./internvl35_ocr_lab) | Controlled dynamic-tiling (`InternViT-300M`, `448×448`) vs native-resolution ViT (`Qwen3-VL-2B`) ablation (`192/192` runs in native BF16 on RTX 3060 6 GB): hits **`174/192` exact `0.0000` CER** across parity (`3.09–3.10 s`), `two_column` (`5.65 s`), `dense_table` (`10.44 s`), and `noisy_receipt` (`5.87 s`), while quantifying dynamic tiling's `+608 MiB` VRAM penalty (`5,308` vs `4,700 MiB`) and matching `lr→Ir` fine-print error (`0.0072` CER). |
+| [SmolVLM2-2.2B-Instruct (Native BF16 Non-Qwen) OCR Lab](./smolvlm2_ocr_lab) | Completely non-Qwen Western open-data VLM (`SigLIP-SO400M` + `SmolLM2-1.7B` Llama, `4.96 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): decodes `1.4x` faster (`42–45 tok/s`) with `0.0000` raw+clean CER on `dense_table` (`5.83 s`) and `0.0017` CER on `noisy_receipt` (`4.47 s`), while exposing LLM-prior hallucination on technical code/math (`0.2424` CER on `mixed_fineprint`), degraded-invoice header drops (`0.2348` CER), and a fabricated `## 3.` heading on `two_column`. |
+| [dots.ocr (3B 4-Bit NF4) Lab & 21-Lab Master Leaderboard](./dots_ocr_lab) | MIT-licensed single-pass JSON layout+OCR specialist (`1.2B` custom ViT + `1.5B` Qwen2.5, `3.23 GiB` VRAM, `264/264` runs on RTX 3060 6 GB): diagnoses & fixes a silent `transformers 5.x` meta-init bug overwriting non-persistent `VisionRotaryEmbedding.inv_freq` with `N(0,0.02)` noise (`0% → 100%` recall!), achieves **`192/192` `ParseOK` & `100%` recall across all 7 categories** in `layout` mode (eliminating `prompt_ocr`'s header-stripping trap), and houses the complete **21-lab / 26-model / 4,772-run** RTX 3060 6 GB Master Leaderboard. |
+| [RTX 3060 6 GB ASR & Audio Understanding Leaderboard (30 Models, 2,880 Runs)](./asr_benchmark_lab) | Standardized 6-failure-mode real-speech ASR suite (`clean_read`, `noisy_5db`, `telephone_8k`, `overlap_speech`, `earnings_jargon`, `long_form_ts`) across **30 open-weight models / 11 architectures** (`27.1M → 4.7B`, `2,880/2,880` measured RTX 3060 runs): Audio-LLMs sweep the entire Top 4 (`#1 Qwen3-ASR-1.7B` `3.98%`, `#2 Granite-Speech-3.3-2B NF4` `4.31%` in `2.47 GB`, `#3 Fun-ASR-Nano-2512` SenseVoice+Qwen3 `4.88%` in `2.27 GB` & `9.76%` 5 dB noise, `#4 Voxtral-Mini-3B NF4` `5.12%`) plus offline vs 12.5 Hz streaming `Voxtral-Mini-4B-Realtime` (`5.77%`, `1.1×` RT), 5-way NVIDIA FastConformer grand slam (`Canary-1B-v2`, `Parakeet-CTC/RNNT/TDT-v2/v3`), complete 9-model Whisper scaling/distillation & CT2+VAD shootouts (`Faster-Whisper-Turbo+VAD` `267 ms` word drift & `1.51 GB` VRAM), Meta `SeamlessM4T-v2-Large` & `MMS-1B-All`, `716×` RT / `316 J/hr` `Wav2Vec2-Base-960h` pure-CTC record, and `600 MiB` `Moonshine-Tiny` edge winner. |
+| [RTX 3060 6 GB Embedding, Hybrid RRF & Reranker Leaderboard](./embedding_benchmark_lab) | Completes the **OCR + ASR + RAG** RTX 3060 6 GB trilogy on a deterministic 5-regime suite (`120` docs, `75` queries): **12 first-stage retrievers** (`BM25` + 11 dense GPU models: `bge-small/base/large`, `e5-small/base/large`, `bge-m3`, `gte-modernbert-base`, `nomic-embed-text-v1.5`, `Qwen3-Embedding-0.6B`, `all-MiniLM-L6-v2`), **11 Hybrid RRF pairings + weighted sweep**, **Matryoshka `768→64d` ablation**, and **3 cross-encoder rerankers**. Two-stage `bge-large-en-v1.5 → bge-reranker-v2-m3` hits **`0.9867` R@1 (`74/75` #1) / `0.9951` NDCG@10**; exposes why naive unweighted RRF hurt all 11/11 dense models and fixes a `transformers 5.x` `NomicBertModel` `get_extended_attention_mask` bug. |
 
 ### AI agents, safety, and systems
 
@@ -82,29 +123,7 @@ Read the [three tutorials](./articles/) on tokenization, gradient accumulation, 
 | [Swift-Qwen4 Local Lab](./swift-qwen4-local-lab) | Zero-dependency OpenAI-compatible streaming benchmark comparing `Swift-Qwen4-35B-A3B` vs `Qwen4-35B-A3B` across 3 coding tasks (`merge_intervals`, `longest_unique`, `topological_sort`), reasoning-token & `--effort` tracking, isolated review exporter, interactive HTML prompts, and `3/3` tests. |
 | [Nanbeige Local Agent Companion Lab](./nanbeige-local-agent) | Live Apple M5 Pro (`llama-server`, Metal) benchmark of `Nanbeige4.3-3B-GGUF:Q6_K` across 5 tool-calling tasks × 3 repeats (`15/15` grounded tool runs, `3/15` strict-JSON passes at `9.64s` median vs `12/15` markdown-fenced JSON failures), full article, plots, `LoopedTransformer` demo, and `6/6` tests. |
 | [Mini Research-Agent Lab](./research_agent_lab) | Mini-Frontier-Lab-inspired controlled hyperparameter search over a 108-config grid on RTX 3060 6 GB (3 paired seeds, `qwen2.5:3b` via Ollama): `local` (`2.3289`) and `explore` (`2.3326`) beat `random` (`2.3430`) and `agent` (`2.3549`, `72.7%` fallback rate), with full logs, plot, and `3/3` tests. |
-| [CPU vs GPU Document Parsing Lab](./ocr_benchmark_lab) | Cold-process single-PDF benchmark (`270/270` runs on 30 synthetic invoices × 3 repeats, Ryzen 7 5800H & RTX 3060 6 GB): `ocria-nano` CPU (`1.11–1.27 s`, `~350 MB` RSS) vs CPU-staged `PaddleOCR-VL v1.8` GPU (`28.02–28.22 s`, `3.82 GiB` VRAM, OOM & CUDA hang fixes); both reach `0.0000` clean CER and `360/360` exact table rows. |
-| [LightOnOCR-3 vs OCRia vs PaddleOCR-VL Lab](./lighton_ocr_lab) | Warm & cold OCR VLM benchmark (`464/464` runs on RTX 3060 6 GB across 30 parity invoices + 24 hard PDFs): `LightOnOCR-3-1B` (`2.72–3.06 GiB` VRAM, `5.5–16.3 s`) & `PaddleOCR-VL v1.8` (`4.0–4.1 GiB`, `3.35–11.1 s`) hold `100%` recall on noisy receipts where CPU `ocria-nano` drops to `57.1%`, while `LightOnOCR-3-0.8B` (`2.38 GiB` VRAM) hits `100%` recall across every category (`0.0058` fine-print CER) but exposes Qwen3.5 Gated DeltaNet's `causal_conv1d` decode bottleneck in `transformers` (`3.0–3.6 tok/s`). |
-| [GLM-OCR (0.9B) Benchmark Lab](./glm_ocr_lab) | MIT-licensed `zai-org/GLM-OCR` (`0.9B`, `3.49 GiB` VRAM, `240/240` runs on RTX 3060 6 GB): fastest cold GPU VLM (`11.06 s`) and warm noisy-receipt (`3.99 s`, `15.0 ppm`, `0.0000` CER) / dense-table (`6.19 s`, `0.0000` CER) parser, plus `30/30` exact zero-shot structured JSON invoice extraction (`4.25 s/page`), while highlighting standalone full-page title-banner skips without `PP-DocLayoutV3`. |
-| [IBM Granite-Docling V2-500M vs 258M Lab](./granite_docling_lab) | Apache-2.0 generational OCR shootout (`246/246` runs on RTX 3060 6 GB with `docling-core` DocLang/DocTags): `granite-docling-v2-500m` wins the 6 GB GPU leaderboard at just `1.67 GiB` VRAM, `29–32 ppm` warm parity (`1.87–2.07 s`), `100%` valid DocLang XML (`192/192`), `0.0000` CER on two-column/table/receipt, and `0.0072` CER on fine print (`54x` lower than `258M` v1, eliminating v1's 30% degraded-scan repetition loops). |
-| [DeepSeek-OCR-2 (4-Bit NF4) Benchmark Lab](./deepseek_ocr_lab) | 4-bit `bitsandbytes` NF4 benchmark of `deepseek-ai/DeepSeek-OCR-2` (3B MoE, `6.78 GB` BF16 → `4.75 GiB` device VRAM, `216/216` runs on RTX 3060 6 GB): `Free OCR.` hits `4.05 s/page` (`14.8 ppm`, `0.0000` CER) on parity invoices and `100%` recall on two-column (`7.77 s`), dense tables (`13.38 s`), and noisy receipts (`7.95 s`), while comparing grounded Markdown's header/footer omission and `2.3x` receipt latency overhead. |
-| [NVIDIA Nemotron-3.5-Parse (0.63B) Benchmark Lab](./nemotron_parse_lab) | C-RADIOv4-SO400M + causal mBART encoder-decoder (`192/192` runs & `192/192` `ParseOK` on RTX 3060 6 GB at `2.03 GiB` VRAM): new hard-suite speed record (`3.03 s` two-column, `3.95 s` dense table, `2.08 s` noisy receipt, `3.51 s` fineprint) and `0.0000` clean CER across all 120 parity runs, while diagnosing & fixing a `>50x` silent KV-cache regression under `transformers>=5.20`. |
-| [MinerU2.5-Pro-2605-1.2B Benchmark Lab](./mineru_ocr_lab) | Apache-2.0 two-stage layout-then-crop parser (`192/192` runs on RTX 3060 6 GB at `2.99 GiB` VRAM): `0.0000` CER on all 120 parity runs & `dense_table` (`7.63 s`) and `0.0029` CER on `mixed_fineprint` (`8.06 s`) with semantic block classes (`code`, `table_caption`, `table_footnote`), exposing how per-block cropping scales latency on 13-block receipts (`10.27 s`). |
-| [Qwen3-VL-2B-Instruct Generalist OCR Lab](./qwen3_vl_ocr_lab) | General-purpose `2B` Apache-2.0 VLM control baseline in native BF16 (`192/192` runs, `0` OOMs at `4.70 GiB` device VRAM on RTX 3060 6 GB): `0.0000` clean CER across 6 of 7 categories (`3.10 s` parity, `5.36 s` two-column, `9.06 s` dense table, `5.61 s` receipt) and `0.0014` CER on `mixed_fineprint` (1 sans-serif `lr→Ir` char error across 192 runs). |
-| [Nanonets-OCR2-3B (4-Bit NF4) Benchmark Lab & 9-Lab Leaderboard](./nanonets_ocr_lab) | 4-bit `bitsandbytes` NF4 benchmark of `nanonets/Nanonets-OCR2-3B` (`3.26 GiB` device VRAM, `ziglang` Triton CC fallback, `192/192` runs on RTX 3060 6 GB): `0.0000` clean CER & `100%` recall on every single run across all 7 categories (`8.44–23.75 s` hard) with rich semantic HTML tables. |
-| [ByteDance Dolphin (0.39B Swin+mBART) Benchmark Lab](./dolphin_ocr_lab) | MIT-licensed ACL 2025 two-stage parallel-batched anchor parser (`804 MB`, `192/192` runs on RTX 3060 6 GB): fastest warm parity (`1.23–1.43 s`, `42–49 ppm`, `1.59 GiB` VRAM) and strong structured-report accuracy (`2.64–2.98 s`, `0.0026–0.0058` CER), while exposing unrecoverable Stage-1 crop failures on minimal invoices and noisy receipts (`50%` recall). |
-| [GOT-OCR-2.0 (0.56B) Benchmark Lab](./got_ocr2_lab) | Historical 2024 unified OCR-2.0 baseline (`stepfun-ai/GOT-OCR-2.0-hf`, `168/168` runs in `plain` & `format=True` on RTX 3060 6 GB): fastest cold GPU start (`8.91–9.03 s`) and `0.0000` CER on two-column prose (`3.16 s`), while exposing `4.28 GiB` SAM ViT-B activation VRAM (`2.56x` Granite-V2), column-major invoice reading, and `plain`-mode repetition loops on fine print. |
-| [Tencent HunyuanOCR-1.5 (1.12B) Benchmark Lab](./hunyuan_ocr_lab) | Native BF16 benchmark of `tencent/HunyuanOCR` (`2.46 GiB` VRAM, `216/216` runs on RTX 3060 6 GB): `plain` prompt delivers fastest `0.0000`-CER cold GPU start (`9.65 s`), `2.36–2.38 s` warm parity (`25.2–25.5 ppm`), and zero true transcription errors across all 192 runs, while exposing a severe "ignore headers/footers" prompt trap in the default `parse` snippet. |
-| [FireRed-OCR (2.13B Qwen3-VL) Benchmark Lab](./firered_ocr_lab) | Controlled specialist OCR fine-tuning ablation on `Qwen3-VL-2B` (`4.80 GiB` native BF16, `192/192` runs on RTX 3060 6 GB): achieves the fastest `0.0000`-CER / `100%`-recall `mixed_fineprint` score (`6.63 s`, fixing base `Qwen3-VL-2B`'s `lr→Ir` error), while quantifying its `+36–40%` HTML token tax and OmniDocBench header-stripping prior (`85.7%` on `two_column`). |
-| [Qwen2.5-VL-3B-Instruct (4-Bit NF4) Lab & 14-Lab Master Leaderboard](./qwen25_vl_ocr_lab) | Controlled generalist-vs-specialist ablation vs `Nanonets-OCR2-3B` (`3.25 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): base `Qwen2.5-VL-3B-Instruct` matches `Nanonets-OCR2-3B` at **`192/192` exact `0.0000` clean CER & `100%` recall across all 7 categories** while running `1.6–2.0x` faster (`4.77–4.88 s` parity, `12.26 s` dense table), plus the complete **14-lab / 18-model / 3,164-run** RTX 3060 leaderboard. |
-| [Classic Det+Rec OCR Baselines: RapidOCR (CPU) vs EasyOCR (GPU)](./classic_ocr_lab) | Non-VLM classical OCR baselines (`384/384` runs on Ryzen 7 5800H & RTX 3060 6 GB): `RapidOCR` PP-OCRv4 ONNX (`0 MiB` VRAM) hits `0.87–1.49 s` with `0.0000` CER on `dense_table` & `noisy_receipt` (beating GPU `EasyOCR` at `2.78 GiB` VRAM, which corrupts `$` to `5`/`8`/`S`), while proving why classic line-box OCR fails two-column reading order (`~0.63` CER) where VLMs shine. |
-| [LiquidAI LFM2.5-VL-3B (4-Bit NF4 Hybrid Conv+Attention) OCR Lab](./lfm25_vl_ocr_lab) | Non-Transformer hybrid gated short-conv + attention VLM (`3.12B`, `3.02 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): decodes at `29.8–32.3 tok/s` (`1.5x` faster than 4-bit Transformer 3Bs, `10x` faster than Qwen3.5 DeltaNet) with `0.0000` CER on parity, `two_column` (`5.04 s`), and `noisy_receipt` (`5.10 s`), while documenting & fixing a critical `bitsandbytes` + `SigLIP2` `nn.Linear` `patch_embedding` `uint8` silent-blinding bug. |
-| [ByteDance Dolphin-v2 (3.75B Qwen2.5-VL 4-Bit NF4) Benchmark Lab](./dolphin_v2_ocr_lab) | Generational `Dolphin v1 → v2` leap and 3-way `Qwen2.5-VL-3B` 4-bit showdown (`3.25 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): cures Dolphin v1's 50% receipt collapse (`100%` recall) and hits `0.0000` raw+clean CER on `two_column` (`11.42 s`) & `mixed_fineprint` (`12.77 s`) with grounded 2D bounding boxes, while exposing Stage-1 tight-crop truncation on `5/30` sparse borderless parity invoices vs single-stage `Qwen2.5-VL-3B`. |
-| [Qwen3-VL-4B-Instruct (4-Bit NF4) Lab & 18-Lab Master Leaderboard](./qwen3_vl_4b_ocr_lab) | Controlled **Scale-vs-Precision** ablation vs native BF16 `Qwen3-VL-2B-Instruct` (`3.67 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): 4-bit `4B` uses **`1.00 GiB` LESS VRAM** than BF16 `2B` (`3,672` vs `4,700 MiB`), joins the **`192/192` exact `0.0000` CER club** (fixing `2B`'s `lr→Ir` fine-print error) with `0.0000` raw CER on `two_column` & `noisy_receipt`, and houses the complete **18-lab / 23-model / 4,124-run** RTX 3060 6 GB Master Leaderboard. |
-| [InternVL3.5-2B-HF (Native BF16) Vision-Encoder Ablation Lab](./internvl35_ocr_lab) | Controlled dynamic-tiling (`InternViT-300M`, `448×448`) vs native-resolution ViT (`Qwen3-VL-2B`) ablation (`192/192` runs in native BF16 on RTX 3060 6 GB): hits **`174/192` exact `0.0000` CER** across parity (`3.09–3.10 s`), `two_column` (`5.65 s`), `dense_table` (`10.44 s`), and `noisy_receipt` (`5.87 s`), while quantifying dynamic tiling's `+608 MiB` VRAM penalty (`5,308` vs `4,700 MiB`) and matching `lr→Ir` fine-print error (`0.0072` CER). |
-| [SmolVLM2-2.2B-Instruct (Native BF16 Non-Qwen) OCR Lab](./smolvlm2_ocr_lab) | Completely non-Qwen Western open-data VLM (`SigLIP-SO400M` + `SmolLM2-1.7B` Llama, `4.96 GiB` VRAM, `192/192` runs on RTX 3060 6 GB): decodes `1.4x` faster (`42–45 tok/s`) with `0.0000` raw+clean CER on `dense_table` (`5.83 s`) and `0.0017` CER on `noisy_receipt` (`4.47 s`), while exposing LLM-prior hallucination on technical code/math (`0.2424` CER on `mixed_fineprint`), degraded-invoice header drops (`0.2348` CER), and a fabricated `## 3.` heading on `two_column`. |
-| [dots.ocr (3B 4-Bit NF4) Lab & 21-Lab Master Leaderboard](./dots_ocr_lab) | MIT-licensed single-pass JSON layout+OCR specialist (`1.2B` custom ViT + `1.5B` Qwen2.5, `3.23 GiB` VRAM, `264/264` runs on RTX 3060 6 GB): diagnoses & fixes a silent `transformers 5.x` meta-init bug overwriting non-persistent `VisionRotaryEmbedding.inv_freq` with `N(0,0.02)` noise (`0% → 100%` recall!), achieves **`192/192` `ParseOK` & `100%` recall across all 7 categories** in `layout` mode (eliminating `prompt_ocr`'s header-stripping trap), and houses the complete **21-lab / 26-model / 4,772-run** RTX 3060 6 GB Master Leaderboard. |
-| [RTX 3060 6 GB ASR & Audio Understanding Leaderboard (30 Models, 2,880 Runs)](./asr_benchmark_lab) | Standardized 6-failure-mode real-speech ASR suite (`clean_read`, `noisy_5db`, `telephone_8k`, `overlap_speech`, `earnings_jargon`, `long_form_ts`) across **30 open-weight models / 11 architectures** (`27.1M → 4.7B`, `2,880/2,880` measured RTX 3060 runs): Audio-LLMs sweep the entire Top 4 (`#1 Qwen3-ASR-1.7B` `3.98%`, `#2 Granite-Speech-3.3-2B NF4` `4.31%` in `2.47 GB`, `#3 Fun-ASR-Nano-2512` SenseVoice+Qwen3 `4.88%` in `2.27 GB` & `9.76%` 5 dB noise, `#4 Voxtral-Mini-3B NF4` `5.12%`) plus offline vs 12.5 Hz streaming `Voxtral-Mini-4B-Realtime` (`5.77%`, `1.1×` RT), 5-way NVIDIA FastConformer grand slam (`Canary-1B-v2`, `Parakeet-CTC/RNNT/TDT-v2/v3`), complete 9-model Whisper scaling/distillation & CT2+VAD shootouts (`Faster-Whisper-Turbo+VAD` `267 ms` word drift & `1.51 GB` VRAM), Meta `SeamlessM4T-v2-Large` & `MMS-1B-All`, `716×` RT / `316 J/hr` `Wav2Vec2-Base-960h` pure-CTC record, and `600 MiB` `Moonshine-Tiny` edge winner. |
-| [RTX 3060 6 GB Embedding, Hybrid RRF & Reranker Leaderboard](./embedding_benchmark_lab) | Completes the **OCR + ASR + RAG** RTX 3060 6 GB trilogy on a deterministic 5-regime suite (`120` docs, `75` queries): **12 first-stage retrievers** (`BM25` + 11 dense GPU models: `bge-small/base/large`, `e5-small/base/large`, `bge-m3`, `gte-modernbert-base`, `nomic-embed-text-v1.5`, `Qwen3-Embedding-0.6B`, `all-MiniLM-L6-v2`), **11 Hybrid RRF pairings + weighted sweep**, **Matryoshka `768→64d` ablation**, and **3 cross-encoder rerankers**. Two-stage `bge-large-en-v1.5 → bge-reranker-v2-m3` hits **`0.9867` R@1 (`74/75` #1) / `0.9951` NDCG@10**; exposes why naive unweighted RRF hurt all 11/11 dense models and fixes a `transformers 5.x` `NomicBertModel` `get_extended_attention_mask` bug. |
+| [Small Agent Continual Learning Lab](./small-agent-learning-lab) | 8-arm continual learning & tool-use harness (`frozen`, `retry`, `notes`, `retrieve_teach/judge`, `lora_teach/judge/balanced`) on RTX 3060 6 GB (`LFM2.5-1.2B-Instruct` & `Qwen3.5-0.8B`, `1.73–2.45 GiB` VRAM): unbalanced LoRA collapses abstention (`50% → 0%` on Qwen, `25–100%` overcall), while `lora_balanced` hits **`100%` abstain / `91.7–100%` probe / `100%` transfer** at `2.4×` fewer prompt tokens than retrieval. |
 
 ### Model architectures and representation learning
 
@@ -212,22 +231,21 @@ Read the [three tutorials](./articles/) on tokenization, gradient accumulation, 
 | [Forced Damped Oscillator & Transient Decomposition](./laplace_forced_oscillator_lab) | Analytic Laplace transient vs steady-state decomposition, system vs input pole maps, resonance curves, and $10^{-12}$ agreement with `solve_ivp`. |
 | [Van der Pol Solution Operator with DeepONet](./neural_operator_vanderpol_lab) | Nonlinear Van der Pol limit-cycle dynamics ($\mu = 1$), branch-trunk DeepONet operator learning on 41 forcing sensors + initial states, and held-out trajectory generalization. |
 | [Post-Quantum Cryptography Research Lab](./pqc-research-lab) | OpenSSL 3.5+ ML-KEM-512/768/1024 (`768–1,568 B`), ML-DSA-44/65/87 (`2,420–4,627 B`), SLH-DSA (`7,856 B`) vs RSA-3072 (`384 B`), HKDF/AES-GCM implicit-rejection checks, and loopback TLS 1.3 `X25519MLKEM768` handshake verification. |
+| [Model 7 Math Demonstrations](./model7-lab) | Pure Python 3.10+ stdlib exact rational DP for the Deng & Wang (2026) graph coupon-collector counterexample (`3+3+3+3` vs `4+4+4` vs `12`) and log-space figure-eight Kashaev invariant convergence (`N=10 → 10,000`, `2.0384` toward `2.0299`). |
 
-**Where to begin?** If you're interested in architecture, start with [Vision Transformers](./vit_patch_lab) or [gMLP](./gmlp_spatial_gating_lab). For systems engineering, try [Agent Cost Optimization](./agent_cost_optimization_lab). For evaluation methodology, explore [Frontier Model Monitoring](./frontier_monitor_lab) or [TimesFM-3 Forecasting](./timesfm3_forecasting_lab).
+**Where to begin?** For GPU benchmarking, start with the [OCR Master Leaderboard](./dots_ocr_lab), [ASR Leaderboard](./asr_benchmark_lab), or [Embedding & Reranker Leaderboard](./embedding_benchmark_lab). For architectures, try [Vision Transformers](./vit_patch_lab) or [gMLP](./gmlp_spatial_gating_lab). For agents, see [Small Agent Continual Learning](./small-agent-learning-lab) or [Agent Cost Optimization](./agent_cost_optimization_lab).
 
 ## Getting started
 
-Each directory is designed to be explored independently. Install its dependencies locally rather than treating the monorepo as a single Python package.
+Each directory is self-contained. Install dependencies inside the lab you want to run rather than treating the monorepo as a single package.
 
 **1. Clone the repository and choose a lab.**
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd Medium-Implementations
+git clone https://github.com/AdityaInamdar334/Deep-Learning-Implementations.git
+cd Deep-Learning-Implementations
 cd vit_patch_lab
 ```
-
-Replace `<YOUR_REPOSITORY_URL>` with this repository's HTTPS or SSH clone URL. If you already have the repository locally, skip the clone step.
 
 **2. Create a virtual environment.**
 
@@ -236,40 +254,31 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-On Windows PowerShell, activate it with `.venv\Scripts\Activate.ps1`.
+On Windows PowerShell: `.venv\Scripts\Activate.ps1`.
 
-**3. Install the selected lab's dependencies.**
+**3. Install dependencies and run tests.**
 
 ```bash
 python -m pip install -r requirements.txt
-```
-
-**4. Run its tests.**
-
-```bash
 python -m unittest discover -s tests -v
 ```
 
-**5. Run an experiment.** Check that lab's `README.md` for its exact entry point, arguments, expected runtime, and optional dataset or model downloads. For example, the ViT lab provides:
+**4. Run an experiment.** Check the lab's `README.md` for its exact entry point, flags, runtime, and optional model/dataset downloads.
 
 ```bash
 python -m vit_lab.benchmark --seeds 3 --output results/benchmark.json
 ```
 
-Some labs use only the Python standard library. Others require PyTorch or additional dependencies. A few provide optional integrations with pretrained models or external datasets; those are separate from their default offline demonstrations.
-
 ## How the experiments are designed
 
-These labs follow a few practical principles:
+1. **Start with a question.** Every experiment tests a mechanism or hypothesis, not just a headline metric.
+2. **Use simple baselines.** Complex architectures and training loops are compared directly against simpler alternatives.
+3. **Control randomness.** Experiments expose seeds and save machine-readable JSON/CSV artifacts.
+4. **Probe failure modes.** Ablations, corrupted inputs, distribution shifts, library regressions, and negative results are documented openly.
+5. **Verify the implementation.** Unit tests check tensor shapes, causal masking, numerical invariants, and contracts.
+6. **Separate evidence from inspiration.** Toy simulations and small-hardware runs are never presented as official paper replications.
 
-1. **Start with a question.** Every experiment should test a mechanism or hypothesis, not just produce a metric.
-2. **Use simple baselines.** A sophisticated architecture is meaningful only when compared with a relevant simpler alternative.
-3. **Control randomness.** Where applicable, experiments expose seeds and save machine-readable results.
-4. **Probe failure modes.** Ablations, corrupted inputs, distribution shifts, and negative results are part of the research, not exceptions to hide.
-5. **Verify the implementation.** Unit tests check tensor shapes, causal behavior, invariants, and other properties where applicable.
-6. **Separate evidence from inspiration.** Results from a toy simulation are not presented as replications of claims from the source paper or engineering report.
-
-Depending on the lab, you may find `BENCHMARK_NOTES.md`, `ARTICLE.md`, `results/`, or `figures/` alongside the source code. **Read the lab-specific notes before comparing performance numbers:** some experiments use synthetic datasets, modeled costs, simulated latency, or small CPU-friendly networks. Results are not intended to be compared across unrelated labs.
+> Read each lab's `README.md`, `BENCHMARK_NOTES.md`, or `results/` before comparing numbers—results are scoped to their specific task, dataset, and hardware.
 
 ## Repository structure
 
@@ -278,6 +287,7 @@ Deep-Learning-Implementations/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── articles/
 ├── agent-engine-lab/
 ├── agent_cost_optimization_lab/
 ├── ai-attractor-lab/
@@ -366,6 +376,7 @@ Deep-Learning-Implementations/
 ├── maya_option_order_lab/
 ├── mineru_ocr_lab/
 ├── ml-methodology-lab/
+├── model7-lab/
 ├── moe_frontier_lab/
 ├── moe_streaming_lab/
 ├── monte-carlo-lab/
@@ -416,6 +427,7 @@ Deep-Learning-Implementations/
 ├── sequence-lab/
 ├── shannon_entropy_lab/
 ├── sleep_framework_lab/
+├── small-agent-learning-lab/
 ├── smolvlm2_ocr_lab/
 ├── specialist-agent-lab/
 ├── speculative-research-lab/
@@ -436,30 +448,26 @@ Deep-Learning-Implementations/
 └── world-models-jepa-lab/
 ```
 
-Individual labs generally contain a Python package or scripts, a `tests/` directory, `requirements.txt`, and their own `README.md`. Some also include benchmark artifacts and a companion article. The specific layout is documented inside each folder.
-
 ## Adding a new lab
-
-This repository is organized by research topic rather than by publication date. To add an experiment:
 
 1. Create a clearly named folder at the repository root.
 2. Include a focused `README.md` covering the research question, setup, commands, evaluation methodology, and limitations.
-3. Include executable source code, tests, and a dependency specification. Add saved benchmark outputs where feasible.
-4. Cite the original research and clearly label any independent reproductions or deviations.
-5. Add the lab to the relevant catalog section above and update the lab count badge.
-6. Commit and push the changes.
+3. Include executable code, tests, a dependency spec, and saved benchmark outputs where feasible.
+4. Cite original research and clearly label any independent reproductions or deviations.
+5. Add the lab to the relevant catalog table above and bump the lab count badge.
+6. Commit and push:
 
 ```bash
-git add .
-git commit -m "feat: add new research lab"
+git add <lab_dir> README.md
+git commit -m "Add <lab_dir>"
 git push origin main
 ```
 
 ## Research attribution and license
 
-Each project acknowledges the papers, engineering reports, and repositories that motivated it in its own documentation. Original publications and their reported performance figures belong to their respective authors. Unless a lab explicitly says otherwise, the code here is an independent educational implementation and is **not affiliated with or endorsed by** the original research organizations.
+Each project acknowledges the papers, engineering reports, and repositories that motivated it in its own documentation. Original publications and their reported figures belong to their respective authors. Unless stated otherwise, code here is an independent educational implementation and is **not affiliated with or endorsed by** the original research organizations.
 
-The repository's own code is distributed under the [MIT License](LICENSE). Third-party models, datasets, checkpoints, and upstream code may have separate terms; consult their original licenses before redistribution or commercial use.
+The repository's own code is distributed under the [MIT License](LICENSE). Third-party models, datasets, checkpoints, and upstream code carry their own licenses.
 
 ---
 

@@ -1,0 +1,170 @@
+[
+  {
+    "step": 1,
+    "lesson": "Use `find_item` to look up an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 259,
+    "generated_tokens": 25,
+    "seconds": 0.8591175100009423
+  },
+  {
+    "step": 2,
+    "lesson": "Use `find_item` to look up an item ID, then `set_label` to update its value.",
+    "prompt_tokens": 247,
+    "generated_tokens": 25,
+    "seconds": 0.7851022849936271
+  },
+  {
+    "step": 3,
+    "lesson": "Use `find_item` to look up an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 254,
+    "generated_tokens": 25,
+    "seconds": 0.8865474170015659
+  },
+  {
+    "step": 4,
+    "lesson": "Use `find_item` to locate an item ID, then `set_label` to update its status.",
+    "prompt_tokens": 248,
+    "generated_tokens": 24,
+    "seconds": 0.7548743299994385
+  },
+  {
+    "step": 5,
+    "lesson": "Use `find_item` with `name` to look up item IDs.",
+    "prompt_tokens": 187,
+    "generated_tokens": 18,
+    "seconds": 0.5681622199917911
+  },
+  {
+    "step": 6,
+    "lesson": "Use `find_item` to locate an item ID, then `set_label` to update its status.",
+    "prompt_tokens": 247,
+    "generated_tokens": 24,
+    "seconds": 0.7688909659918863
+  },
+  {
+    "step": 7,
+    "lesson": "Use `find_item` to look up an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 254,
+    "generated_tokens": 25,
+    "seconds": 0.810973207000643
+  },
+  {
+    "step": 8,
+    "lesson": "Use `find_item` to look up an item ID, then `set_label` to update its value.",
+    "prompt_tokens": 251,
+    "generated_tokens": 25,
+    "seconds": 0.7828235649940325
+  },
+  {
+    "step": 9,
+    "lesson": "Use `find_item` to look up an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 254,
+    "generated_tokens": 25,
+    "seconds": 0.8729816699924413
+  },
+  {
+    "step": 10,
+    "lesson": "Use `find_item` to look up an item ID, then `set_label` to update its state.",
+    "prompt_tokens": 252,
+    "generated_tokens": 25,
+    "seconds": 0.7808688650111435
+  },
+  {
+    "step": 11,
+    "lesson": "Use `find_item` to locate an item and `set_count` to update its value.",
+    "prompt_tokens": 255,
+    "generated_tokens": 22,
+    "seconds": 0.687354542009416
+  },
+  {
+    "step": 12,
+    "lesson": "Use `find_item` to look up an item ID, then `set_label` to update its status.",
+    "prompt_tokens": 252,
+    "generated_tokens": 25,
+    "seconds": 0.8500489479920361
+  },
+  {
+    "step": 13,
+    "lesson": "Use `find_item` to look up an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 259,
+    "generated_tokens": 25,
+    "seconds": 0.8085152299900074
+  },
+  {
+    "step": 14,
+    "lesson": "Use `find_item` to locate an item ID, then `set_label` to update its status.",
+    "prompt_tokens": 253,
+    "generated_tokens": 24,
+    "seconds": 0.7738367759884568
+  },
+  {
+    "step": 15,
+    "lesson": "Use `find_item` to look up an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 254,
+    "generated_tokens": 25,
+    "seconds": 0.8164007750019664
+  },
+  {
+    "step": 16,
+    "lesson": "Use `find_item` to look up an item ID, then `set_label` to update its state.",
+    "prompt_tokens": 252,
+    "generated_tokens": 25,
+    "seconds": 0.8023563659953652
+  },
+  {
+    "step": 17,
+    "lesson": "Use `find_item` to locate an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 253,
+    "generated_tokens": 24,
+    "seconds": 0.7751622319919989
+  },
+  {
+    "step": 18,
+    "lesson": "Use `find_item` to locate an item ID, then `set_label` to update its value.",
+    "prompt_tokens": 248,
+    "generated_tokens": 24,
+    "seconds": 0.759000026009744
+  },
+  {
+    "step": 19,
+    "lesson": "Use `set_count` to update an item's count.",
+    "prompt_tokens": 259,
+    "generated_tokens": 15,
+    "seconds": 0.48478363700269256
+  },
+  {
+    "step": 20,
+    "lesson": "Use `find_item` to look up an item ID, then `set_label` to update its status.",
+    "prompt_tokens": 247,
+    "generated_tokens": 25,
+    "seconds": 0.7920267599984072
+  },
+  {
+    "step": 21,
+    "lesson": "Use `find_item` to look up an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 256,
+    "generated_tokens": 25,
+    "seconds": 0.7958349690015893
+  },
+  {
+    "step": 22,
+    "lesson": "Use `find_item` to look up an item ID, then `set_label` to update its status.",
+    "prompt_tokens": 252,
+    "generated_tokens": 25,
+    "seconds": 0.8083814679994248
+  },
+  {
+    "step": 23,
+    "lesson": "Use `find_item` to locate an item ID, then `set_count` to update its value.",
+    "prompt_tokens": 260,
+    "generated_tokens": 24,
+    "seconds": 0.764331101992866
+  },
+  {
+    "step": 24,
+    "lesson": "Use `find_item` to locate a tool ID, then `set_label` to update its status.",
+    "prompt_tokens": 249,
+    "generated_tokens": 24,
+    "seconds": 0.7486571560002631
+  }
+]

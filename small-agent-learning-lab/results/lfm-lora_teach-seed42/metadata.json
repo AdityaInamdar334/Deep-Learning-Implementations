@@ -1,0 +1,66 @@
+{
+  "model": "LiquidAI/LFM2.5-1.2B-Instruct",
+  "commit": null,
+  "arm": "lora_teach",
+  "args": {
+    "models": [
+      "lfm",
+      "qwen"
+    ],
+    "arms": [
+      "frozen",
+      "retry",
+      "notes",
+      "retrieve_teach",
+      "retrieve_judge",
+      "lora_teach",
+      "lora_judge",
+      "lora_balanced"
+    ],
+    "seed": 42,
+    "practice": 24,
+    "test": 12,
+    "update_every": 8,
+    "eval_every": 24,
+    "replay": 1,
+    "rank": 8,
+    "lr": 0.0001,
+    "max_prompt": 2048,
+    "max_new": 96,
+    "device": "cuda",
+    "dtype": "bf16",
+    "revision": "main",
+    "offline": false,
+    "output": "results"
+  },
+  "trainable": 442368,
+  "targets": [
+    "model.layers.2.self_attn.q_proj",
+    "model.layers.2.self_attn.k_proj",
+    "model.layers.2.self_attn.v_proj",
+    "model.layers.5.self_attn.q_proj",
+    "model.layers.5.self_attn.k_proj",
+    "model.layers.5.self_attn.v_proj",
+    "model.layers.8.self_attn.q_proj",
+    "model.layers.8.self_attn.k_proj",
+    "model.layers.8.self_attn.v_proj",
+    "model.layers.10.self_attn.q_proj",
+    "model.layers.10.self_attn.k_proj",
+    "model.layers.10.self_attn.v_proj",
+    "model.layers.12.self_attn.q_proj",
+    "model.layers.12.self_attn.k_proj",
+    "model.layers.12.self_attn.v_proj",
+    "model.layers.14.self_attn.q_proj",
+    "model.layers.14.self_attn.k_proj",
+    "model.layers.14.self_attn.v_proj"
+  ],
+  "peak_allocated_mib": 2421.88671875,
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "versions": {
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

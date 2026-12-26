@@ -1,0 +1,26 @@
+[
+  {
+    "step": 8,
+    "examples": 12,
+    "steps": 12,
+    "tokens": 2299,
+    "seconds": 1.1651814170036232,
+    "mean_loss": 0.002288532075302404
+  },
+  {
+    "step": 16,
+    "examples": 26,
+    "steps": 26,
+    "tokens": 4996,
+    "seconds": 2.524251484006527,
+    "mean_loss": 0.00014977758431856413
+  },
+  {
+    "step": 24,
+    "examples": 28,
+    "steps": 28,
+    "tokens": 5538,
+    "seconds": 2.750679823991959,
+    "mean_loss": 4.9507568616848274e-05
+  }
+]

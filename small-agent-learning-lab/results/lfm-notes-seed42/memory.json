@@ -1,0 +1,11 @@
+{
+  "notes": [
+    "Search item, update label with reserve flag.",
+    "Search item, update label to urgent.",
+    "Check item, update count via API.",
+    "Checked label for gasket-P0021; updated status.",
+    "Search for gasket-P0022, then adjust its count to 66.",
+    "Search for bolt-P0023, update label to urgent."
+  ],
+  "retrieved": []
+}

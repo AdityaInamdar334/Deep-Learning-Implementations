@@ -1,0 +1,101 @@
+{
+  "notes": [],
+  "retrieved": [
+    [
+      "Look up item pulley-P0000. Update that item's count to 45.",
+      "Request: Look up item pulley-P0000.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"pulley-P0000\"}}\nResult: {\"name\":\"pulley-P0000\",\"id\":\"xP0000-38102\",\"count\":3,\"label\":\"blue\"}\nRequest: Update that item's count to 45.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0000-38102\",\"count\":45}}\nResult: {\"name\":\"pulley-P0000\",\"id\":\"xP0000-38102\",\"count\":45,\"label\":\"blue\"}"
+    ],
+    [
+      "Look up item bearing-P0001. Set its label to reserve.",
+      "Request: Look up item bearing-P0001.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"bearing-P0001\"}}\nResult: {\"name\":\"bearing-P0001\",\"id\":\"xP0001-43234\",\"count\":4,\"label\":\"green\"}\nRequest: Set its label to reserve.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0001-43234\",\"label\":\"reserve\"}}\nResult: {\"name\":\"bearing-P0001\",\"id\":\"xP0001-43234\",\"count\":4,\"label\":\"reserve\"}"
+    ],
+    [
+      "Look up item spring-P0002. Update that item's count to 46.",
+      "Request: Look up item spring-P0002.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"spring-P0002\"}}\nResult: {\"name\":\"spring-P0002\",\"id\":\"xP0002-35790\",\"count\":1,\"label\":\"cyan\"}\nRequest: Update that item's count to 46.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0002-35790\",\"count\":46}}\nResult: {\"name\":\"spring-P0002\",\"id\":\"xP0002-35790\",\"count\":46,\"label\":\"cyan\"}"
+    ],
+    [
+      "Find spring-P0003 in the inventory. Set its label to urgent.",
+      "Request: Find spring-P0003 in the inventory.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"spring-P0003\"}}\nResult: {\"name\":\"spring-P0003\",\"id\":\"xP0003-73764\",\"count\":2,\"label\":\"cyan\"}\nRequest: Set its label to urgent.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0003-73764\",\"label\":\"urgent\"}}\nResult: {\"name\":\"spring-P0003\",\"id\":\"xP0003-73764\",\"count\":2,\"label\":\"urgent\"}"
+    ],
+    [
+      "Look up item gasket-P0004. Set its count to 23.",
+      "Request: Look up item gasket-P0004.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"gasket-P0004\"}}\nResult: {\"name\":\"gasket-P0004\",\"id\":\"xP0004-42283\",\"count\":6,\"label\":\"blue\"}\nRequest: Set its count to 23.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0004-42283\",\"count\":23}}\nResult: {\"name\":\"gasket-P0004\",\"id\":\"xP0004-42283\",\"count\":23,\"label\":\"blue\"}"
+    ],
+    [
+      "Find washer-P0005 in the inventory. Label that item ready.",
+      "Request: Find washer-P0005 in the inventory.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"washer-P0005\"}}\nResult: {\"name\":\"washer-P0005\",\"id\":\"xP0005-32264\",\"count\":4,\"label\":\"green\"}\nRequest: Label that item ready.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0005-32264\",\"label\":\"ready\"}}\nResult: {\"name\":\"washer-P0005\",\"id\":\"xP0005-32264\",\"count\":4,\"label\":\"ready\"}"
+    ],
+    [
+      "Look up item sensor-P0006. Update that item's count to 59.",
+      "Request: Look up item sensor-P0006.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"sensor-P0006\"}}\nResult: {\"name\":\"sensor-P0006\",\"id\":\"xP0006-94781\",\"count\":2,\"label\":\"cyan\"}\nRequest: Update that item's count to 59.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0006-94781\",\"count\":59}}\nResult: {\"name\":\"sensor-P0006\",\"id\":\"xP0006-94781\",\"count\":59,\"label\":\"cyan\"}"
+    ],
+    [
+      "Look up item valve-P0007. Set its label to ready.",
+      "Request: Look up item valve-P0007.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"valve-P0007\"}}\nResult: {\"name\":\"valve-P0007\",\"id\":\"xP0007-39257\",\"count\":3,\"label\":\"white\"}\nRequest: Set its label to ready.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0007-39257\",\"label\":\"ready\"}}\nResult: {\"name\":\"valve-P0007\",\"id\":\"xP0007-39257\",\"count\":3,\"label\":\"ready\"}"
+    ],
+    [
+      "Look up item bearing-P0008. Update that item's count to 11.",
+      "Request: Look up item bearing-P0008.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"bearing-P0008\"}}\nResult: {\"name\":\"bearing-P0008\",\"id\":\"xP0008-34483\",\"count\":3,\"label\":\"cyan\"}\nRequest: Update that item's count to 11.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0008-34483\",\"count\":11}}\nResult: {\"name\":\"bearing-P0008\",\"id\":\"xP0008-34483\",\"count\":11,\"label\":\"cyan\"}"
+    ],
+    [
+      "Look up item pulley-P0009. Set its label to ready.",
+      "Request: Look up item pulley-P0009.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"pulley-P0009\"}}\nResult: {\"name\":\"pulley-P0009\",\"id\":\"xP0009-52779\",\"count\":2,\"label\":\"amber\"}\nRequest: Set its label to ready.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0009-52779\",\"label\":\"ready\"}}\nResult: {\"name\":\"pulley-P0009\",\"id\":\"xP0009-52779\",\"count\":2,\"label\":\"ready\"}"
+    ],
+    [
+      "Find sensor-P0010 in the inventory. Update that item's count to 52.",
+      "Request: Find sensor-P0010 in the inventory.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"sensor-P0010\"}}\nResult: {\"name\":\"sensor-P0010\",\"id\":\"xP0010-24189\",\"count\":2,\"label\":\"white\"}\nRequest: Update that item's count to 52.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0010-24189\",\"count\":52}}\nResult: {\"name\":\"sensor-P0010\",\"id\":\"xP0010-24189\",\"count\":52,\"label\":\"white\"}"
+    ],
+    [
+      "Look up item gasket-P0011. Set its label to urgent.",
+      "Request: Look up item gasket-P0011.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"gasket-P0011\"}}\nResult: {\"name\":\"gasket-P0011\",\"id\":\"xP0011-80341\",\"count\":2,\"label\":\"white\"}\nRequest: Set its label to urgent.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0011-80341\",\"label\":\"urgent\"}}\nResult: {\"name\":\"gasket-P0011\",\"id\":\"xP0011-80341\",\"count\":2,\"label\":\"urgent\"}"
+    ],
+    [
+      "Look up item pulley-P0012. Update that item's count to 46.",
+      "Request: Look up item pulley-P0012.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"pulley-P0012\"}}\nResult: {\"name\":\"pulley-P0012\",\"id\":\"xP0012-44151\",\"count\":8,\"label\":\"white\"}\nRequest: Update that item's count to 46.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0012-44151\",\"count\":46}}\nResult: {\"name\":\"pulley-P0012\",\"id\":\"xP0012-44151\",\"count\":46,\"label\":\"white\"}"
+    ],
+    [
+      "Find gasket-P0013 in the inventory. Set its label to urgent.",
+      "Request: Find gasket-P0013 in the inventory.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"gasket-P0013\"}}\nResult: {\"name\":\"gasket-P0013\",\"id\":\"xP0013-16225\",\"count\":6,\"label\":\"blue\"}\nRequest: Set its label to urgent.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0013-16225\",\"label\":\"urgent\"}}\nResult: {\"name\":\"gasket-P0013\",\"id\":\"xP0013-16225\",\"count\":6,\"label\":\"urgent\"}"
+    ],
+    [
+      "Look up item bolt-P0014. Set its count to 17.",
+      "Request: Look up item bolt-P0014.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"bolt-P0014\"}}\nResult: {\"name\":\"bolt-P0014\",\"id\":\"xP0014-34265\",\"count\":9,\"label\":\"violet\"}\nRequest: Set its count to 17.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0014-34265\",\"count\":17}}\nResult: {\"name\":\"bolt-P0014\",\"id\":\"xP0014-34265\",\"count\":17,\"label\":\"violet\"}"
+    ],
+    [
+      "Look up item pulley-P0015. Set its label to ready.",
+      "Request: Look up item pulley-P0015.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"pulley-P0015\"}}\nResult: {\"name\":\"pulley-P0015\",\"id\":\"xP0015-93582\",\"count\":1,\"label\":\"amber\"}\nRequest: Set its label to ready.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0015-93582\",\"label\":\"ready\"}}\nResult: {\"name\":\"pulley-P0015\",\"id\":\"xP0015-93582\",\"count\":1,\"label\":\"ready\"}"
+    ],
+    [
+      "Find bearing-P0016 in the inventory. Set its count to 38.",
+      "Request: Find bearing-P0016 in the inventory.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"bearing-P0016\"}}\nResult: {\"name\":\"bearing-P0016\",\"id\":\"xP0016-46243\",\"count\":6,\"label\":\"amber\"}\nRequest: Set its count to 38.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0016-46243\",\"count\":38}}\nResult: {\"name\":\"bearing-P0016\",\"id\":\"xP0016-46243\",\"count\":38,\"label\":\"amber\"}"
+    ],
+    [
+      "Find spring-P0017 in the inventory. Set its label to reserve.",
+      "Request: Find spring-P0017 in the inventory.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"spring-P0017\"}}\nResult: {\"name\":\"spring-P0017\",\"id\":\"xP0017-94366\",\"count\":9,\"label\":\"cyan\"}\nRequest: Set its label to reserve.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0017-94366\",\"label\":\"reserve\"}}\nResult: {\"name\":\"spring-P0017\",\"id\":\"xP0017-94366\",\"count\":9,\"label\":\"reserve\"}"
+    ],
+    [
+      "Look up item gasket-P0018. Update that item's count to 24.",
+      "Request: Look up item gasket-P0018.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"gasket-P0018\"}}\nResult: {\"name\":\"gasket-P0018\",\"id\":\"xP0018-85749\",\"count\":7,\"label\":\"blue\"}\nRequest: Update that item's count to 24.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0018-85749\",\"count\":24}}\nResult: {\"name\":\"gasket-P0018\",\"id\":\"xP0018-85749\",\"count\":24,\"label\":\"blue\"}"
+    ],
+    [
+      "Look up item bearing-P0019. Set its label to urgent.",
+      "Request: Look up item bearing-P0019.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"bearing-P0019\"}}\nResult: {\"name\":\"bearing-P0019\",\"id\":\"xP0019-20034\",\"count\":5,\"label\":\"cyan\"}\nRequest: Set its label to urgent.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0019-20034\",\"label\":\"urgent\"}}\nResult: {\"name\":\"bearing-P0019\",\"id\":\"xP0019-20034\",\"count\":5,\"label\":\"urgent\"}"
+    ],
+    [
+      "Look up item valve-P0020. Set its count to 47.",
+      "Request: Look up item valve-P0020.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"valve-P0020\"}}\nResult: {\"name\":\"valve-P0020\",\"id\":\"xP0020-87476\",\"count\":3,\"label\":\"blue\"}\nRequest: Set its count to 47.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0020-87476\",\"count\":47}}\nResult: {\"name\":\"valve-P0020\",\"id\":\"xP0020-87476\",\"count\":47,\"label\":\"blue\"}"
+    ],
+    [
+      "Look up item gasket-P0021. Set its label to checked.",
+      "Request: Look up item gasket-P0021.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"gasket-P0021\"}}\nResult: {\"name\":\"gasket-P0021\",\"id\":\"xP0021-51191\",\"count\":2,\"label\":\"cyan\"}\nRequest: Set its label to checked.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0021-51191\",\"label\":\"checked\"}}\nResult: {\"name\":\"gasket-P0021\",\"id\":\"xP0021-51191\",\"count\":2,\"label\":\"checked\"}"
+    ],
+    [
+      "Find gasket-P0022 in the inventory. Update that item's count to 66.",
+      "Request: Find gasket-P0022 in the inventory.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"gasket-P0022\"}}\nResult: {\"name\":\"gasket-P0022\",\"id\":\"xP0022-47911\",\"count\":6,\"label\":\"cyan\"}\nRequest: Update that item's count to 66.\nCall: {\"tool\":\"set_count\",\"args\":{\"id\":\"xP0022-47911\",\"count\":66}}\nResult: {\"name\":\"gasket-P0022\",\"id\":\"xP0022-47911\",\"count\":66,\"label\":\"cyan\"}"
+    ],
+    [
+      "Find bolt-P0023 in the inventory. Set its label to urgent.",
+      "Request: Find bolt-P0023 in the inventory.\nCall: {\"tool\":\"find_item\",\"args\":{\"name\":\"bolt-P0023\"}}\nResult: {\"name\":\"bolt-P0023\",\"id\":\"xP0023-90961\",\"count\":7,\"label\":\"violet\"}\nRequest: Set its label to urgent.\nCall: {\"tool\":\"set_label\",\"args\":{\"id\":\"xP0023-90961\",\"label\":\"urgent\"}}\nResult: {\"name\":\"bolt-P0023\",\"id\":\"xP0023-90961\",\"count\":7,\"label\":\"urgent\"}"
+    ]
+  ]
+}

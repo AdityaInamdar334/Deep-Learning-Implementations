@@ -1,0 +1,47 @@
+{
+  "model": "LiquidAI/LFM2.5-1.2B-Instruct",
+  "commit": null,
+  "arm": "notes",
+  "args": {
+    "models": [
+      "lfm",
+      "qwen"
+    ],
+    "arms": [
+      "frozen",
+      "retry",
+      "notes",
+      "retrieve_teach",
+      "retrieve_judge",
+      "lora_teach",
+      "lora_judge",
+      "lora_balanced"
+    ],
+    "seed": 42,
+    "practice": 24,
+    "test": 12,
+    "update_every": 8,
+    "eval_every": 24,
+    "replay": 1,
+    "rank": 8,
+    "lr": 0.0001,
+    "max_prompt": 2048,
+    "max_new": 96,
+    "device": "cuda",
+    "dtype": "bf16",
+    "revision": "main",
+    "offline": false,
+    "output": "results"
+  },
+  "trainable": 0,
+  "targets": [],
+  "peak_allocated_mib": 2262.3203125,
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "versions": {
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+}

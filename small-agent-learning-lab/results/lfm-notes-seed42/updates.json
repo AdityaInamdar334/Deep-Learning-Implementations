@@ -1,0 +1,170 @@
+[
+  {
+    "step": 1,
+    "lesson": "Check item details, then adjust its count.",
+    "prompt_tokens": 240,
+    "generated_tokens": 10,
+    "seconds": 0.1424883269937709
+  },
+  {
+    "step": 2,
+    "lesson": "Check item details, then update its label to reserve.",
+    "prompt_tokens": 189,
+    "generated_tokens": 12,
+    "seconds": 0.16412586999649648
+  },
+  {
+    "step": 3,
+    "lesson": "Check item, update count in inventory system.",
+    "prompt_tokens": 233,
+    "generated_tokens": 10,
+    "seconds": 0.1419947959948331
+  },
+  {
+    "step": 4,
+    "lesson": "Search and update item details efficiently.",
+    "prompt_tokens": 235,
+    "generated_tokens": 8,
+    "seconds": 0.12430253300408367
+  },
+  {
+    "step": 5,
+    "lesson": "Check item details, then update its quantity.",
+    "prompt_tokens": 234,
+    "generated_tokens": 10,
+    "seconds": 0.148185095997178
+  },
+  {
+    "step": 6,
+    "lesson": "Search for washer-P0005, mark it ready.",
+    "prompt_tokens": 235,
+    "generated_tokens": 13,
+    "seconds": 0.21090323801035993
+  },
+  {
+    "step": 7,
+    "lesson": "Check item sensor-P0006, update count to 59 using set_count.",
+    "prompt_tokens": 237,
+    "generated_tokens": 17,
+    "seconds": 0.23636193599668331
+  },
+  {
+    "step": 8,
+    "lesson": "Search and update valve details efficiently.",
+    "prompt_tokens": 234,
+    "generated_tokens": 8,
+    "seconds": 0.12290500399831217
+  },
+  {
+    "step": 9,
+    "lesson": "Check item details, then adjust count using set_count.",
+    "prompt_tokens": 187,
+    "generated_tokens": 12,
+    "seconds": 0.17702260499936529
+  },
+  {
+    "step": 10,
+    "lesson": "Search item, update label to ready.",
+    "prompt_tokens": 239,
+    "generated_tokens": 9,
+    "seconds": 0.13738524999644142
+  },
+  {
+    "step": 11,
+    "lesson": "Search sensor-P0010, adjust count to 52.",
+    "prompt_tokens": 236,
+    "generated_tokens": 13,
+    "seconds": 0.19120553000539076
+  },
+  {
+    "step": 12,
+    "lesson": "Search item, update label to urgent.",
+    "prompt_tokens": 238,
+    "generated_tokens": 9,
+    "seconds": 0.1389356779982336
+  },
+  {
+    "step": 13,
+    "lesson": "Check item details, then adjust its count.",
+    "prompt_tokens": 240,
+    "generated_tokens": 10,
+    "seconds": 0.15198286800296046
+  },
+  {
+    "step": 14,
+    "lesson": "Located gasket-P0013, updated label to urgent.",
+    "prompt_tokens": 239,
+    "generated_tokens": 14,
+    "seconds": 0.23820578800223302
+  },
+  {
+    "step": 15,
+    "lesson": "Check item details, then update its quantity.",
+    "prompt_tokens": 236,
+    "generated_tokens": 10,
+    "seconds": 0.14735423598904163
+  },
+  {
+    "step": 16,
+    "lesson": "Check item, update label to ready.",
+    "prompt_tokens": 239,
+    "generated_tokens": 9,
+    "seconds": 0.1407693010114599
+  },
+  {
+    "step": 17,
+    "lesson": "Located bearing-P0016, adjusted its count.",
+    "prompt_tokens": 234,
+    "generated_tokens": 12,
+    "seconds": 0.1855012369924225
+  },
+  {
+    "step": 18,
+    "lesson": "Search item, update label with reserve flag.",
+    "prompt_tokens": 235,
+    "generated_tokens": 10,
+    "seconds": 0.14842035999754444
+  },
+  {
+    "step": 19,
+    "lesson": "Check item details, then adjust its count.",
+    "prompt_tokens": 236,
+    "generated_tokens": 10,
+    "seconds": 0.15069056699576322
+  },
+  {
+    "step": 20,
+    "lesson": "Search item, update label to urgent.",
+    "prompt_tokens": 238,
+    "generated_tokens": 9,
+    "seconds": 0.15488565000123344
+  },
+  {
+    "step": 21,
+    "lesson": "Check item, update count via API.",
+    "prompt_tokens": 233,
+    "generated_tokens": 9,
+    "seconds": 0.13255212199874222
+  },
+  {
+    "step": 22,
+    "lesson": "Checked label for gasket-P0021; updated status.",
+    "prompt_tokens": 236,
+    "generated_tokens": 14,
+    "seconds": 0.19286859998828731
+  },
+  {
+    "step": 23,
+    "lesson": "Search for gasket-P0022, then adjust its count to 66.",
+    "prompt_tokens": 239,
+    "generated_tokens": 17,
+    "seconds": 0.2424986859987257
+  },
+  {
+    "step": 24,
+    "lesson": "Search for bolt-P0023, update label to urgent.",
+    "prompt_tokens": 240,
+    "generated_tokens": 13,
+    "seconds": 0.18655808300536592
+  }
+]

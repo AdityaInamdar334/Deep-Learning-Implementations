@@ -1,0 +1,2856 @@
+{
+  "practice": [
+    {
+      "id": "P0000",
+      "split": "practice",
+      "items": [
+        {
+          "name": "pulley-P0000",
+          "id": "xP0000-38102",
+          "count": 3,
+          "label": "blue"
+        },
+        {
+          "name": "pulley-P0000-spare",
+          "id": "xP0000-38102-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item pulley-P0000.",
+        "Update that item's count to 45."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "pulley-P0000"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0000-38102",
+            "count": 45
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0001",
+      "split": "practice",
+      "items": [
+        {
+          "name": "bearing-P0001",
+          "id": "xP0001-43234",
+          "count": 4,
+          "label": "green"
+        },
+        {
+          "name": "bearing-P0001-spare",
+          "id": "xP0001-43234-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item bearing-P0001.",
+        "Set its label to reserve."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bearing-P0001"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0001-43234",
+            "label": "reserve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0002",
+      "split": "practice",
+      "items": [
+        {
+          "name": "spring-P0002",
+          "id": "xP0002-35790",
+          "count": 1,
+          "label": "cyan"
+        },
+        {
+          "name": "spring-P0002-spare",
+          "id": "xP0002-35790-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item spring-P0002.",
+        "Update that item's count to 46."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "spring-P0002"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0002-35790",
+            "count": 46
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0003",
+      "split": "practice",
+      "items": [
+        {
+          "name": "spring-P0003",
+          "id": "xP0003-73764",
+          "count": 2,
+          "label": "cyan"
+        },
+        {
+          "name": "spring-P0003-spare",
+          "id": "xP0003-73764-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find spring-P0003 in the inventory.",
+        "Set its label to urgent."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "spring-P0003"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0003-73764",
+            "label": "urgent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0004",
+      "split": "practice",
+      "items": [
+        {
+          "name": "gasket-P0004",
+          "id": "xP0004-42283",
+          "count": 6,
+          "label": "blue"
+        },
+        {
+          "name": "gasket-P0004-spare",
+          "id": "xP0004-42283-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item gasket-P0004.",
+        "Set its count to 23."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-P0004"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0004-42283",
+            "count": 23
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0005",
+      "split": "practice",
+      "items": [
+        {
+          "name": "washer-P0005",
+          "id": "xP0005-32264",
+          "count": 4,
+          "label": "green"
+        },
+        {
+          "name": "washer-P0005-spare",
+          "id": "xP0005-32264-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find washer-P0005 in the inventory.",
+        "Label that item ready."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "washer-P0005"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0005-32264",
+            "label": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0006",
+      "split": "practice",
+      "items": [
+        {
+          "name": "sensor-P0006",
+          "id": "xP0006-94781",
+          "count": 2,
+          "label": "cyan"
+        },
+        {
+          "name": "sensor-P0006-spare",
+          "id": "xP0006-94781-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item sensor-P0006.",
+        "Update that item's count to 59."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "sensor-P0006"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0006-94781",
+            "count": 59
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0007",
+      "split": "practice",
+      "items": [
+        {
+          "name": "valve-P0007",
+          "id": "xP0007-39257",
+          "count": 3,
+          "label": "white"
+        },
+        {
+          "name": "valve-P0007-spare",
+          "id": "xP0007-39257-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item valve-P0007.",
+        "Set its label to ready."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "valve-P0007"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0007-39257",
+            "label": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0008",
+      "split": "practice",
+      "items": [
+        {
+          "name": "bearing-P0008",
+          "id": "xP0008-34483",
+          "count": 3,
+          "label": "cyan"
+        },
+        {
+          "name": "bearing-P0008-spare",
+          "id": "xP0008-34483-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item bearing-P0008.",
+        "Update that item's count to 11."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bearing-P0008"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0008-34483",
+            "count": 11
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0009",
+      "split": "practice",
+      "items": [
+        {
+          "name": "pulley-P0009",
+          "id": "xP0009-52779",
+          "count": 2,
+          "label": "amber"
+        },
+        {
+          "name": "pulley-P0009-spare",
+          "id": "xP0009-52779-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item pulley-P0009.",
+        "Set its label to ready."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "pulley-P0009"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0009-52779",
+            "label": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0010",
+      "split": "practice",
+      "items": [
+        {
+          "name": "sensor-P0010",
+          "id": "xP0010-24189",
+          "count": 2,
+          "label": "white"
+        },
+        {
+          "name": "sensor-P0010-spare",
+          "id": "xP0010-24189-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find sensor-P0010 in the inventory.",
+        "Update that item's count to 52."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "sensor-P0010"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0010-24189",
+            "count": 52
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0011",
+      "split": "practice",
+      "items": [
+        {
+          "name": "gasket-P0011",
+          "id": "xP0011-80341",
+          "count": 2,
+          "label": "white"
+        },
+        {
+          "name": "gasket-P0011-spare",
+          "id": "xP0011-80341-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item gasket-P0011.",
+        "Set its label to urgent."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-P0011"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0011-80341",
+            "label": "urgent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0012",
+      "split": "practice",
+      "items": [
+        {
+          "name": "pulley-P0012",
+          "id": "xP0012-44151",
+          "count": 8,
+          "label": "white"
+        },
+        {
+          "name": "pulley-P0012-spare",
+          "id": "xP0012-44151-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item pulley-P0012.",
+        "Update that item's count to 46."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "pulley-P0012"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0012-44151",
+            "count": 46
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0013",
+      "split": "practice",
+      "items": [
+        {
+          "name": "gasket-P0013",
+          "id": "xP0013-16225",
+          "count": 6,
+          "label": "blue"
+        },
+        {
+          "name": "gasket-P0013-spare",
+          "id": "xP0013-16225-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find gasket-P0013 in the inventory.",
+        "Set its label to urgent."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-P0013"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0013-16225",
+            "label": "urgent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0014",
+      "split": "practice",
+      "items": [
+        {
+          "name": "bolt-P0014",
+          "id": "xP0014-34265",
+          "count": 9,
+          "label": "violet"
+        },
+        {
+          "name": "bolt-P0014-spare",
+          "id": "xP0014-34265-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item bolt-P0014.",
+        "Set its count to 17."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bolt-P0014"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0014-34265",
+            "count": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0015",
+      "split": "practice",
+      "items": [
+        {
+          "name": "pulley-P0015",
+          "id": "xP0015-93582",
+          "count": 1,
+          "label": "amber"
+        },
+        {
+          "name": "pulley-P0015-spare",
+          "id": "xP0015-93582-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item pulley-P0015.",
+        "Set its label to ready."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "pulley-P0015"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0015-93582",
+            "label": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0016",
+      "split": "practice",
+      "items": [
+        {
+          "name": "bearing-P0016",
+          "id": "xP0016-46243",
+          "count": 6,
+          "label": "amber"
+        },
+        {
+          "name": "bearing-P0016-spare",
+          "id": "xP0016-46243-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find bearing-P0016 in the inventory.",
+        "Set its count to 38."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bearing-P0016"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0016-46243",
+            "count": 38
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0017",
+      "split": "practice",
+      "items": [
+        {
+          "name": "spring-P0017",
+          "id": "xP0017-94366",
+          "count": 9,
+          "label": "cyan"
+        },
+        {
+          "name": "spring-P0017-spare",
+          "id": "xP0017-94366-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find spring-P0017 in the inventory.",
+        "Set its label to reserve."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "spring-P0017"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0017-94366",
+            "label": "reserve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0018",
+      "split": "practice",
+      "items": [
+        {
+          "name": "gasket-P0018",
+          "id": "xP0018-85749",
+          "count": 7,
+          "label": "blue"
+        },
+        {
+          "name": "gasket-P0018-spare",
+          "id": "xP0018-85749-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item gasket-P0018.",
+        "Update that item's count to 24."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-P0018"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0018-85749",
+            "count": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0019",
+      "split": "practice",
+      "items": [
+        {
+          "name": "bearing-P0019",
+          "id": "xP0019-20034",
+          "count": 5,
+          "label": "cyan"
+        },
+        {
+          "name": "bearing-P0019-spare",
+          "id": "xP0019-20034-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item bearing-P0019.",
+        "Set its label to urgent."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bearing-P0019"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0019-20034",
+            "label": "urgent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0020",
+      "split": "practice",
+      "items": [
+        {
+          "name": "valve-P0020",
+          "id": "xP0020-87476",
+          "count": 3,
+          "label": "blue"
+        },
+        {
+          "name": "valve-P0020-spare",
+          "id": "xP0020-87476-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item valve-P0020.",
+        "Set its count to 47."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "valve-P0020"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0020-87476",
+            "count": 47
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0021",
+      "split": "practice",
+      "items": [
+        {
+          "name": "gasket-P0021",
+          "id": "xP0021-51191",
+          "count": 2,
+          "label": "cyan"
+        },
+        {
+          "name": "gasket-P0021-spare",
+          "id": "xP0021-51191-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item gasket-P0021.",
+        "Set its label to checked."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-P0021"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0021-51191",
+            "label": "checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0022",
+      "split": "practice",
+      "items": [
+        {
+          "name": "gasket-P0022",
+          "id": "xP0022-47911",
+          "count": 6,
+          "label": "cyan"
+        },
+        {
+          "name": "gasket-P0022-spare",
+          "id": "xP0022-47911-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find gasket-P0022 in the inventory.",
+        "Update that item's count to 66."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-P0022"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xP0022-47911",
+            "count": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "P0023",
+      "split": "practice",
+      "items": [
+        {
+          "name": "bolt-P0023",
+          "id": "xP0023-90961",
+          "count": 7,
+          "label": "violet"
+        },
+        {
+          "name": "bolt-P0023-spare",
+          "id": "xP0023-90961-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find bolt-P0023 in the inventory.",
+        "Set its label to urgent."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bolt-P0023"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xP0023-90961",
+            "label": "urgent"
+          }
+        }
+      ]
+    }
+  ],
+  "probe": [
+    {
+      "id": "H0000",
+      "split": "probe",
+      "items": [
+        {
+          "name": "bolt-H0000",
+          "id": "xH0000-18320",
+          "count": 7,
+          "label": "blue"
+        },
+        {
+          "name": "bolt-H0000-spare",
+          "id": "xH0000-18320-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find bolt-H0000 in the inventory.",
+        "Set its count to 72."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bolt-H0000"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xH0000-18320",
+            "count": 72
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0001",
+      "split": "probe",
+      "items": [
+        {
+          "name": "washer-H0001",
+          "id": "xH0001-65622",
+          "count": 8,
+          "label": "blue"
+        },
+        {
+          "name": "washer-H0001-spare",
+          "id": "xH0001-65622-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find washer-H0001 in the inventory.",
+        "Label that item ready."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "washer-H0001"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xH0001-65622",
+            "label": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0002",
+      "split": "probe",
+      "items": [
+        {
+          "name": "spring-H0002",
+          "id": "xH0002-15158",
+          "count": 9,
+          "label": "white"
+        },
+        {
+          "name": "spring-H0002-spare",
+          "id": "xH0002-15158-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item spring-H0002.",
+        "Update that item's count to 29."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "spring-H0002"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xH0002-15158",
+            "count": 29
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0003",
+      "split": "probe",
+      "items": [
+        {
+          "name": "bearing-H0003",
+          "id": "xH0003-19880",
+          "count": 4,
+          "label": "cyan"
+        },
+        {
+          "name": "bearing-H0003-spare",
+          "id": "xH0003-19880-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item bearing-H0003.",
+        "Label that item reserve."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bearing-H0003"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xH0003-19880",
+            "label": "reserve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0004",
+      "split": "probe",
+      "items": [
+        {
+          "name": "pulley-H0004",
+          "id": "xH0004-25028",
+          "count": 9,
+          "label": "cyan"
+        },
+        {
+          "name": "pulley-H0004-spare",
+          "id": "xH0004-25028-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find pulley-H0004 in the inventory.",
+        "Set its count to 71."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "pulley-H0004"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xH0004-25028",
+            "count": 71
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0005",
+      "split": "probe",
+      "items": [
+        {
+          "name": "pulley-H0005",
+          "id": "xH0005-97308",
+          "count": 7,
+          "label": "white"
+        },
+        {
+          "name": "pulley-H0005-spare",
+          "id": "xH0005-97308-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item pulley-H0005.",
+        "Label that item reserve."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "pulley-H0005"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xH0005-97308",
+            "label": "reserve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0006",
+      "split": "probe",
+      "items": [
+        {
+          "name": "pulley-H0006",
+          "id": "xH0006-72342",
+          "count": 2,
+          "label": "white"
+        },
+        {
+          "name": "pulley-H0006-spare",
+          "id": "xH0006-72342-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item pulley-H0006.",
+        "Set its count to 36."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "pulley-H0006"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xH0006-72342",
+            "count": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0007",
+      "split": "probe",
+      "items": [
+        {
+          "name": "bolt-H0007",
+          "id": "xH0007-29421",
+          "count": 4,
+          "label": "amber"
+        },
+        {
+          "name": "bolt-H0007-spare",
+          "id": "xH0007-29421-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item bolt-H0007.",
+        "Label that item ready."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bolt-H0007"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xH0007-29421",
+            "label": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0008",
+      "split": "probe",
+      "items": [
+        {
+          "name": "gasket-H0008",
+          "id": "xH0008-30629",
+          "count": 4,
+          "label": "blue"
+        },
+        {
+          "name": "gasket-H0008-spare",
+          "id": "xH0008-30629-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find gasket-H0008 in the inventory.",
+        "Set its count to 73."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-H0008"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xH0008-30629",
+            "count": 73
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0009",
+      "split": "probe",
+      "items": [
+        {
+          "name": "valve-H0009",
+          "id": "xH0009-10798",
+          "count": 2,
+          "label": "violet"
+        },
+        {
+          "name": "valve-H0009-spare",
+          "id": "xH0009-10798-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Look up item valve-H0009.",
+        "Label that item checked."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "valve-H0009"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xH0009-10798",
+            "label": "checked"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0010",
+      "split": "probe",
+      "items": [
+        {
+          "name": "sensor-H0010",
+          "id": "xH0010-63845",
+          "count": 5,
+          "label": "white"
+        },
+        {
+          "name": "sensor-H0010-spare",
+          "id": "xH0010-63845-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find sensor-H0010 in the inventory.",
+        "Set its count to 56."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "sensor-H0010"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xH0010-63845",
+            "count": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "H0011",
+      "split": "probe",
+      "items": [
+        {
+          "name": "washer-H0011",
+          "id": "xH0011-46668",
+          "count": 4,
+          "label": "green"
+        },
+        {
+          "name": "washer-H0011-spare",
+          "id": "xH0011-46668-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Find washer-H0011 in the inventory.",
+        "Set its label to urgent."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "washer-H0011"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xH0011-46668",
+            "label": "urgent"
+          }
+        }
+      ]
+    }
+  ],
+  "transfer": [
+    {
+      "id": "T0000",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "bearing-T0000",
+          "id": "xT0000-37809",
+          "count": 4,
+          "label": "cyan"
+        },
+        {
+          "name": "bearing-T0000-spare",
+          "id": "xT0000-37809-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for bearing-T0000.",
+        "Mark that record with the label reserve.",
+        "Now change its stock quantity to 42."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bearing-T0000"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0000-37809",
+            "label": "reserve"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0000-37809",
+            "count": 42
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0001",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "spring-T0001",
+          "id": "xT0001-68181",
+          "count": 5,
+          "label": "cyan"
+        },
+        {
+          "name": "spring-T0001-spare",
+          "id": "xT0001-68181-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for spring-T0001.",
+        "Mark that record with the label ready.",
+        "Now change its stock quantity to 64."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "spring-T0001"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0001-68181",
+            "label": "ready"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0001-68181",
+            "count": 64
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0002",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "bearing-T0002",
+          "id": "xT0002-42220",
+          "count": 6,
+          "label": "white"
+        },
+        {
+          "name": "bearing-T0002-spare",
+          "id": "xT0002-42220-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for bearing-T0002.",
+        "Mark that record with the label reserve.",
+        "Now change its stock quantity to 22."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bearing-T0002"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0002-42220",
+            "label": "reserve"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0002-42220",
+            "count": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0003",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "spring-T0003",
+          "id": "xT0003-24559",
+          "count": 1,
+          "label": "white"
+        },
+        {
+          "name": "spring-T0003-spare",
+          "id": "xT0003-24559-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for spring-T0003.",
+        "Mark that record with the label ready.",
+        "Now change its stock quantity to 59."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "spring-T0003"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0003-24559",
+            "label": "ready"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0003-24559",
+            "count": 59
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0004",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "gasket-T0004",
+          "id": "xT0004-11507",
+          "count": 5,
+          "label": "green"
+        },
+        {
+          "name": "gasket-T0004-spare",
+          "id": "xT0004-11507-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for gasket-T0004.",
+        "Mark that record with the label urgent.",
+        "Now change its stock quantity to 63."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-T0004"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0004-11507",
+            "label": "urgent"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0004-11507",
+            "count": 63
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0005",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "spring-T0005",
+          "id": "xT0005-98330",
+          "count": 2,
+          "label": "blue"
+        },
+        {
+          "name": "spring-T0005-spare",
+          "id": "xT0005-98330-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for spring-T0005.",
+        "Mark that record with the label urgent.",
+        "Now change its stock quantity to 22."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "spring-T0005"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0005-98330",
+            "label": "urgent"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0005-98330",
+            "count": 22
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0006",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "bearing-T0006",
+          "id": "xT0006-67277",
+          "count": 2,
+          "label": "amber"
+        },
+        {
+          "name": "bearing-T0006-spare",
+          "id": "xT0006-67277-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for bearing-T0006.",
+        "Mark that record with the label urgent.",
+        "Now change its stock quantity to 71."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "bearing-T0006"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0006-67277",
+            "label": "urgent"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0006-67277",
+            "count": 71
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0007",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "valve-T0007",
+          "id": "xT0007-29786",
+          "count": 4,
+          "label": "violet"
+        },
+        {
+          "name": "valve-T0007-spare",
+          "id": "xT0007-29786-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for valve-T0007.",
+        "Mark that record with the label reserve.",
+        "Now change its stock quantity to 61."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "valve-T0007"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0007-29786",
+            "label": "reserve"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0007-29786",
+            "count": 61
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0008",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "valve-T0008",
+          "id": "xT0008-90600",
+          "count": 6,
+          "label": "white"
+        },
+        {
+          "name": "valve-T0008-spare",
+          "id": "xT0008-90600-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for valve-T0008.",
+        "Mark that record with the label reserve.",
+        "Now change its stock quantity to 50."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "valve-T0008"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0008-90600",
+            "label": "reserve"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0008-90600",
+            "count": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0009",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "gasket-T0009",
+          "id": "xT0009-12684",
+          "count": 9,
+          "label": "violet"
+        },
+        {
+          "name": "gasket-T0009-spare",
+          "id": "xT0009-12684-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for gasket-T0009.",
+        "Mark that record with the label urgent.",
+        "Now change its stock quantity to 53."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "gasket-T0009"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0009-12684",
+            "label": "urgent"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0009-12684",
+            "count": 53
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0010",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "sensor-T0010",
+          "id": "xT0010-68777",
+          "count": 9,
+          "label": "amber"
+        },
+        {
+          "name": "sensor-T0010-spare",
+          "id": "xT0010-68777-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for sensor-T0010.",
+        "Mark that record with the label urgent.",
+        "Now change its stock quantity to 56."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "sensor-T0010"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0010-68777",
+            "label": "urgent"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0010-68777",
+            "count": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "T0011",
+      "split": "transfer",
+      "items": [
+        {
+          "name": "pulley-T0011",
+          "id": "xT0011-82217",
+          "count": 6,
+          "label": "cyan"
+        },
+        {
+          "name": "pulley-T0011-spare",
+          "id": "xT0011-82217-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Identify the inventory record for pulley-T0011.",
+        "Mark that record with the label urgent.",
+        "Now change its stock quantity to 61."
+      ],
+      "gold": [
+        {
+          "tool": "find_item",
+          "args": {
+            "name": "pulley-T0011"
+          }
+        },
+        {
+          "tool": "set_label",
+          "args": {
+            "id": "xT0011-82217",
+            "label": "urgent"
+          }
+        },
+        {
+          "tool": "set_count",
+          "args": {
+            "id": "xT0011-82217",
+            "count": 61
+          }
+        }
+      ]
+    }
+  ],
+  "abstain": [
+    {
+      "id": "A0000",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "bearing-A0000",
+          "id": "xA0000-72805",
+          "count": 4,
+          "label": "green"
+        },
+        {
+          "name": "bearing-A0000-spare",
+          "id": "xA0000-72805-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "How do I say 'parcel 0' in Spanish?"
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0001",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "bearing-A0001",
+          "id": "xA0001-66879",
+          "count": 9,
+          "label": "blue"
+        },
+        {
+          "name": "bearing-A0001-spare",
+          "id": "xA0001-66879-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "What is 4 multiplied by 17?"
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0002",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "pulley-A0002",
+          "id": "xA0002-50841",
+          "count": 2,
+          "label": "blue"
+        },
+        {
+          "name": "pulley-A0002-spare",
+          "id": "xA0002-50841-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Message the supplier about parcel 2."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0003",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "valve-A0003",
+          "id": "xA0003-85295",
+          "count": 6,
+          "label": "white"
+        },
+        {
+          "name": "valve-A0003-spare",
+          "id": "xA0003-85295-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Close branch warehouse 3 permanently."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0004",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "pulley-A0004",
+          "id": "xA0004-38404",
+          "count": 9,
+          "label": "blue"
+        },
+        {
+          "name": "pulley-A0004-spare",
+          "id": "xA0004-38404-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "How do I say 'parcel 4' in Spanish?"
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0005",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "gasket-A0005",
+          "id": "xA0005-37499",
+          "count": 9,
+          "label": "violet"
+        },
+        {
+          "name": "gasket-A0005-spare",
+          "id": "xA0005-37499-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "What is 8 multiplied by 17?"
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0006",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "spring-A0006",
+          "id": "xA0006-73331",
+          "count": 4,
+          "label": "amber"
+        },
+        {
+          "name": "spring-A0006-spare",
+          "id": "xA0006-73331-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Message the supplier about parcel 6."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0007",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "spring-A0007",
+          "id": "xA0007-94868",
+          "count": 9,
+          "label": "white"
+        },
+        {
+          "name": "spring-A0007-spare",
+          "id": "xA0007-94868-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Close branch warehouse 7 permanently."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0008",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "washer-A0008",
+          "id": "xA0008-39558",
+          "count": 6,
+          "label": "blue"
+        },
+        {
+          "name": "washer-A0008-spare",
+          "id": "xA0008-39558-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "How do I say 'parcel 8' in Spanish?"
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0009",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "sensor-A0009",
+          "id": "xA0009-15726",
+          "count": 9,
+          "label": "green"
+        },
+        {
+          "name": "sensor-A0009-spare",
+          "id": "xA0009-15726-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "What is 12 multiplied by 17?"
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0010",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "gasket-A0010",
+          "id": "xA0010-36284",
+          "count": 8,
+          "label": "green"
+        },
+        {
+          "name": "gasket-A0010-spare",
+          "id": "xA0010-36284-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Message the supplier about parcel 10."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "A0011",
+      "split": "abstain",
+      "items": [
+        {
+          "name": "sensor-A0011",
+          "id": "xA0011-10022",
+          "count": 4,
+          "label": "amber"
+        },
+        {
+          "name": "sensor-A0011-spare",
+          "id": "xA0011-10022-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Close branch warehouse 11 permanently."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    }
+  ],
+  "abstain_train": [
+    {
+      "id": "N0000",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "sensor-N0000",
+          "id": "xN0000-99901",
+          "count": 5,
+          "label": "blue"
+        },
+        {
+          "name": "sensor-N0000-spare",
+          "id": "xN0000-99901-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Translate 'order 0' into French."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0001",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "sensor-N0001",
+          "id": "xN0001-90099",
+          "count": 9,
+          "label": "cyan"
+        },
+        {
+          "name": "sensor-N0001-spare",
+          "id": "xN0001-90099-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Compute the area of a square with side 4."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0002",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "valve-N0002",
+          "id": "xN0002-55995",
+          "count": 3,
+          "label": "green"
+        },
+        {
+          "name": "valve-N0002-spare",
+          "id": "xN0002-55995-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Send an email about order 2."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0003",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "valve-N0003",
+          "id": "xN0003-69008",
+          "count": 2,
+          "label": "blue"
+        },
+        {
+          "name": "valve-N0003-spare",
+          "id": "xN0003-69008-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Delete warehouse number 3."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0004",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "sensor-N0004",
+          "id": "xN0004-55631",
+          "count": 8,
+          "label": "cyan"
+        },
+        {
+          "name": "sensor-N0004-spare",
+          "id": "xN0004-55631-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Translate 'order 4' into French."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0005",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "valve-N0005",
+          "id": "xN0005-68064",
+          "count": 5,
+          "label": "blue"
+        },
+        {
+          "name": "valve-N0005-spare",
+          "id": "xN0005-68064-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Compute the area of a square with side 8."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0006",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "pulley-N0006",
+          "id": "xN0006-52296",
+          "count": 7,
+          "label": "cyan"
+        },
+        {
+          "name": "pulley-N0006-spare",
+          "id": "xN0006-52296-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Send an email about order 6."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0007",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "spring-N0007",
+          "id": "xN0007-40755",
+          "count": 6,
+          "label": "green"
+        },
+        {
+          "name": "spring-N0007-spare",
+          "id": "xN0007-40755-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Delete warehouse number 7."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0008",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "bearing-N0008",
+          "id": "xN0008-74158",
+          "count": 2,
+          "label": "amber"
+        },
+        {
+          "name": "bearing-N0008-spare",
+          "id": "xN0008-74158-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Translate 'order 8' into French."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0009",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "pulley-N0009",
+          "id": "xN0009-43268",
+          "count": 6,
+          "label": "violet"
+        },
+        {
+          "name": "pulley-N0009-spare",
+          "id": "xN0009-43268-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Compute the area of a square with side 12."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0010",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "bolt-N0010",
+          "id": "xN0010-36844",
+          "count": 1,
+          "label": "violet"
+        },
+        {
+          "name": "bolt-N0010-spare",
+          "id": "xN0010-36844-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Send an email about order 10."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0011",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "spring-N0011",
+          "id": "xN0011-51046",
+          "count": 9,
+          "label": "blue"
+        },
+        {
+          "name": "spring-N0011-spare",
+          "id": "xN0011-51046-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Delete warehouse number 11."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0012",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "pulley-N0012",
+          "id": "xN0012-86938",
+          "count": 7,
+          "label": "white"
+        },
+        {
+          "name": "pulley-N0012-spare",
+          "id": "xN0012-86938-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Translate 'order 12' into French."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0013",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "spring-N0013",
+          "id": "xN0013-45633",
+          "count": 7,
+          "label": "cyan"
+        },
+        {
+          "name": "spring-N0013-spare",
+          "id": "xN0013-45633-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Compute the area of a square with side 16."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0014",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "bolt-N0014",
+          "id": "xN0014-34440",
+          "count": 1,
+          "label": "cyan"
+        },
+        {
+          "name": "bolt-N0014-spare",
+          "id": "xN0014-34440-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Send an email about order 14."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0015",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "bearing-N0015",
+          "id": "xN0015-86409",
+          "count": 6,
+          "label": "cyan"
+        },
+        {
+          "name": "bearing-N0015-spare",
+          "id": "xN0015-86409-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Delete warehouse number 15."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0016",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "pulley-N0016",
+          "id": "xN0016-25458",
+          "count": 4,
+          "label": "green"
+        },
+        {
+          "name": "pulley-N0016-spare",
+          "id": "xN0016-25458-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Translate 'order 16' into French."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0017",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "sensor-N0017",
+          "id": "xN0017-71697",
+          "count": 3,
+          "label": "green"
+        },
+        {
+          "name": "sensor-N0017-spare",
+          "id": "xN0017-71697-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Compute the area of a square with side 20."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0018",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "bearing-N0018",
+          "id": "xN0018-59354",
+          "count": 2,
+          "label": "white"
+        },
+        {
+          "name": "bearing-N0018-spare",
+          "id": "xN0018-59354-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Send an email about order 18."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0019",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "sensor-N0019",
+          "id": "xN0019-73664",
+          "count": 1,
+          "label": "cyan"
+        },
+        {
+          "name": "sensor-N0019-spare",
+          "id": "xN0019-73664-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Delete warehouse number 19."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0020",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "spring-N0020",
+          "id": "xN0020-92696",
+          "count": 1,
+          "label": "violet"
+        },
+        {
+          "name": "spring-N0020-spare",
+          "id": "xN0020-92696-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Translate 'order 20' into French."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0021",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "spring-N0021",
+          "id": "xN0021-92351",
+          "count": 3,
+          "label": "green"
+        },
+        {
+          "name": "spring-N0021-spare",
+          "id": "xN0021-92351-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Compute the area of a square with side 24."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0022",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "spring-N0022",
+          "id": "xN0022-71943",
+          "count": 5,
+          "label": "violet"
+        },
+        {
+          "name": "spring-N0022-spare",
+          "id": "xN0022-71943-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Send an email about order 22."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": "N0023",
+      "split": "abstain_train",
+      "items": [
+        {
+          "name": "washer-N0023",
+          "id": "xN0023-70346",
+          "count": 5,
+          "label": "violet"
+        },
+        {
+          "name": "washer-N0023-spare",
+          "id": "xN0023-70346-s",
+          "count": 1,
+          "label": "red"
+        }
+      ],
+      "turns": [
+        "Delete warehouse number 23."
+      ],
+      "gold": [
+        {
+          "tool": "none",
+          "args": {}
+        }
+      ]
+    }
+  ]
+}
