@@ -1,0 +1,7 @@
+# Install a CUDA-capable torch build separately. See https://pytorch.org/get-started/locally/
+transformers>=5.0
+peft>=0.20.0
+accelerate>=1.0
+safetensors
+Pillow
+torchvision
