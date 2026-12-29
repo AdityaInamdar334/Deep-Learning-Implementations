@@ -1,0 +1,13 @@
+test_attention_equivalence (test_lab.Tests.test_attention_equivalence) ... ok
+test_capacity (test_lab.Tests.test_capacity) ... ok
+test_coalescing (test_lab.Tests.test_coalescing) ... ok
+test_fragmentation (test_lab.Tests.test_fragmentation) ... ok
+test_internal_padding (test_lab.Tests.test_internal_padding) ... ok
+test_page_mapping (test_lab.Tests.test_page_mapping) ... ok
+test_replay_conservation (test_lab.Tests.test_replay_conservation) ... ok
+test_trace_reproducibility (test_lab.Tests.test_trace_reproducibility) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.228s
+
+OK

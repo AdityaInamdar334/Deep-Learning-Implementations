@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-159-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-160-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -206,6 +206,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Split Conformal Prediction and Coverage](./conformal_prediction_lab) | Pure Python 3.10+ stdlib uncertainty-quantification lab (`4/4` tests): finite-sample split conformal quantiles ($k = \lceil(n+1)(1-\alpha)\rceil$), constant-width regression intervals, classification prediction sets, and marginal coverage degradation under heteroscedastic noise shift. |
 | [KV Cache: Reading Memory Lab](./kv-cache-lab) | Exact cached vs dense causal attention parity (`8.88e-16` max abs error, `2,080` vs `89,440` dot products), synthetic memory-bound attention scaling (`17.02 µs` @ 256 to `2,403.29 µs` @ 65,536 tokens), Qwen2.5-0.5B KV payload analysis (`12 KiB/tok`, `384 MiB` @ 32k), optional real-model PyTorch harness, animated hero GIF, article, and `4/4` tests. |
 | [Prefix Caching: One Token Can Break the Cache](./prefix-cache-lab) | Exact-prefix block-cache simulator (`100` reqs × `8,192` shared + `128` unique tokens): early vs late personalization (`0.76%` vs `97.48%` reuse, `39.33×` fresh-position ratio), LRU capacity cliff (`512` → `520` blocks flips `0%` → `97.48%`), 2-layer causal KV divergence (`0` L1 / `1.193` L2), optional vLLM harness, hero GIF, article, and `7/7` tests. |
+| [PagedAttention and KV-Cache Fragmentation Lab](./paged-attention-lab) | Pure Python stdlib allocator benchmark (`10` seeds × `2,000` reqs, `4,096`-slot pool): paging eliminates all fragmentation rejections (`0` vs `3,192` first-fit / `2,920` best-fit), lifts long-request admissions `+61.8%` (`1,047` → `1,694`), proves exact `0.0`-diff paged vs contiguous attention, plus capacity sweep, optional vLLM observer, hero GIF, article, and `8/8` tests. |
 
 ### Learning, memory, and forecasting
 
@@ -401,6 +402,7 @@ Deep-Learning-Implementations/
 ├── one-gpu-five-users-lab/
 ├── optimization-lab/
 ├── optimizer-debug-lab/
+├── paged-attention-lab/
 ├── partition-function-lab/
 ├── physical_ai_deployment_lab/
 ├── platos-key-lab/

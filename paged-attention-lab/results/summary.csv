@@ -1,0 +1,4 @@
+policy,total_requests,total_admitted,mean_admission_fraction,std_admission_fraction,min_admission_fraction,max_admission_fraction,admitted_token_positions,long_requests_offered,long_requests_admitted,capacity_rejections,fragmentation_rejections,mean_padding_tokens_at_arrivals
+first_fit,20000,15287,0.76435,0.008560406272809459,0.7545,0.7795,4156192,4003,1047,1521,3192,76.58285000000001
+best_fit,20000,15428,0.7714,0.010653116393285549,0.7545,0.788,4203780,4003,1044,1652,2920,77.60045
+paged,20000,15544,0.7772,0.012012031005991011,0.759,0.799,4862097,4003,1694,4456,0,78.47475
