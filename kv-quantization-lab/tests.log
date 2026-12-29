@@ -1,0 +1,12 @@
+test_bytes (test_lab.Tests.test_bytes) ... ok
+test_constant_groups (test_lab.Tests.test_constant_groups) ... ok
+test_finite_experiment (test_lab.Tests.test_finite_experiment) ... ok
+test_known_packing (test_lab.Tests.test_known_packing) ... ok
+test_model_budget (test_lab.Tests.test_model_budget) ... ok
+test_reconstruction_bound (test_lab.Tests.test_reconstruction_bound) ... ok
+test_roundtrip_codes (test_lab.Tests.test_roundtrip_codes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.105s
+
+OK

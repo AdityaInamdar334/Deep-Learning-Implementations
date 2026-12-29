@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV Quantization | Medium-ready article</title>
+<style>body{margin:0;background:#f6f7f8;color:#24272b;font:18px/1.75 Georgia,serif}main{max-width:770px;margin:0 auto;background:white;padding:42px 42px 72px}h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.2}h1{font-size:2.3rem;letter-spacing:-.035em}h2{font-size:1.75rem;margin:2.1em 0 .7em}h3{font-size:1.25rem;margin:1.6em 0 .55em}pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f6;padding:18px;border:1px solid #d9dce0;border-radius:6px}code{font-family:ui-monospace,monospace}a{color:#176878}header{max-width:770px;margin:auto;padding:16px 22px;font:14px/1.5 system-ui,sans-serif}button{background:#163e4e;border:0;color:white;border-radius:6px;padding:10px 16px;font:600 14px system-ui;cursor:pointer}#status{margin-left:10px}li{margin:.25em 0} @media(max-width:720px){main{padding:24px 18px}h1{font-size:1.9rem}header{padding:14px}}</style>
+</head><body><header><button id="copy" type="button">Copy article</button><span id="status">Paste into Medium; remove the hero placeholder and upload the GIF.</span></header><main id="article"><h1 id="same-4-bits.-same-memory.-almost-4-less-attention-error.">Same 4
+Bits. Same Memory. Almost 4× Less Attention Error.</h1>
+<p><em>Why quantizing the KV cache is not the same as quantizing model
+weights, what KIVI discovered about keys and values, and a reproducible
+NumPy experiment showing how quantization layout changes attention
+accuracy. With memory calculations for Qwen2.5-7B and an optional
+Qwen2.5-0.5B CUDA experiment.</em></p>
+<p>Imagine downloading a four-bit language model because your GPU cannot
+fit its original weights.</p>
+<p>The model loads successfully. You ask a short question, and it works.
+Then you give it a long document or try serving several conversations
+simultaneously. Suddenly, memory becomes a problem again.</p>
+<p>You already compressed the model. What is left to compress?</p>
+<p>The answer is the state created while the model runs.</p>
+<p>The key-value cache can remain in 16-bit precision even when the
+weights are stored in four bits. Compressing the cache sounds like a
+straightforward solution. But the next question is considerably more
+interesting: if both keys and values are tensors, should we quantize
+them in exactly the same way?</p>
+<p>In a controlled synthetic attention experiment, I quantized both
+using the same four-bit precision, group size, and amount of storage.
+The only difference was how elements were grouped.</p>
+<p>Quantizing both keys and values across channels within each token
+resulted in a mean relative attention-output L2 error of 52.60%.
+Grouping keys across tokens within each channel, while keeping values
+grouped within individual tokens, reduced that error to 13.48%.</p>
+<p>Both configurations occupied exactly 48 KiB of packed code and
+metadata buffers in the experiment.</p>
+<p>That is roughly 3.90 times less relative output error at the same
+storage cost. The result comes from a deliberately structured synthetic
+workload, not a trained model accuracy or GPU inference benchmark. On a
+second, homogeneous random control, the layout difference was small.</p>
+<p>The important lesson is not that four-bit quantization automatically
+works. It is that <strong>the distribution of the numbers determines
+whether spending the same bits preserves the information that
+matters.</strong></p>
+<p>[Insert hero GIF here.]</p>
+<h2 id="table-of-contents">Table of contents</h2>
+<ol type="1">
+<li>The memory that weight quantization does not remove</li>
+<li>Calculating the KV-cache budget of Qwen2.5-7B</li>
+<li>What quantization actually does to a tensor</li>
+<li>Why keys and values can need different grouping</li>
+<li>Implementing a real packed quantizer</li>
+<li>The controlled attention experiment</li>
+<li>What changes at two, four and eight bits?</li>
+<li>Counting the bytes we actually store</li>
+<li>KIVI, KVQuant and practical inference systems</li>
+<li>How to reproduce and test a local model</li>
+<li>Limitations and conclusion</li>
+</ol>
+<h2 id="the-memory-that-weight-quantization-does-not-remove">1. The
+memory that weight quantization does not remove</h2>
+<p>The weights of a language model are its relatively persistent learned
+parameters. They contain the projection matrices, feed-forward layers,
+normalization parameters and other quantities used to transform the
+input.</p>
+<p>The KV cache is different.</p>
+<p>During inference, every new token produces key and value
+representations in each attention layer. The model stores them so
+subsequent tokens can reuse those representations instead of recomputing
+the entire prefix.</p>
+<p>Weight quantization reduces the precision of the model’s learned
+parameters. KV-cache quantization reduces the precision of the state
+generated by the model for a particular sequence.</p>
+<p>These are two independent decisions.</p>
+<p>An inference engine may load weight matrices from a four-bit
+checkpoint, dequantize them in a computation kernel, perform attention
+using FP16 or BF16 activations, and retain the logical K/V tensors at
+16-bit precision.</p>
+<p>There is nothing contradictory about calling this a four-bit model
+while observing a 16-bit cache. The phrase usually describes weight
+storage, not the precision of every intermediate tensor.</p>
+<p>This matters increasingly for long contexts and concurrency. The
+total model weight payload is approximately fixed for a particular model
+representation. The total KV payload grows with the number of stored
+sequence positions, attention layers, KV heads, and cache precision.</p>
+<p>A model that fits comfortably for one short request might approach
+its memory limits when several users maintain long conversations.</p>
+<h2 id="calculating-the-kv-cache-budget-of-qwen2.5-7b">2. Calculating
+the KV-cache budget of Qwen2.5-7B</h2>
+<p>Let’s use an actual architecture.</p>
+<p>The official Qwen2.5-7B model card lists approximately 7.61 billion
+parameters, 28 layers, 28 query heads and four key-value heads. The
+hidden dimension is 3,584, yielding a head dimension of 128 (Qwen Team,
+2024).</p>
+<p>For an ordinary full-context K/V cache, assuming the same precision
+and dimensions across attention layers:</p>
+<pre class="text"><code>KV elements per token
+= 2 × layers × KV heads × head dimension
+
+= 2 × 28 × 4 × 128
+= 28,672 elements</code></pre>
+<p>The factor of two accounts for both K and V. Grouped-query attention
+allows 28 query heads to share four KV heads; using the query-head count
+instead would substantially overestimate the stored payload.</p>
+<p>At two bytes per element:</p>
+<pre class="text"><code>KV bytes per token = 28,672 × 2
+                   = 57,344 bytes
+                   = 56 KiB</code></pre>
+<p>For a single sequence, the logical uncompressed cache is
+therefore:</p>
+<ul>
+<li>4,096 tokens: 224 MiB.</li>
+<li>16,384 tokens: 896 MiB.</li>
+<li>32,768 tokens: 1,792 MiB, or 1.75 GiB.</li>
+<li>65,536 tokens: 3.50 GiB.</li>
+</ul>
+<p>These are architectural calculations, not an actual measurement of
+VRAM. Long-context support must be configured appropriately in the
+chosen runtime; this calculation does not guarantee that a model will
+run successfully at those lengths.</p>
+<p>As an idealized comparison, storing all 7.61 billion parameters using
+exactly four packed bits each would require approximately 3.805 GB, or
+3.54 GiB, before quantization metadata, unquantized weights and other
+overheads.</p>
+<p>At 65,536 stored token positions, the 16-bit cache alone is almost as
+large as that theoretical four-bit weight payload.</p>
+<p>This is one reason long-context inference can be difficult on
+consumer GPUs. The memory problem is not solved permanently by
+compressing the model checkpoint.</p>
+<p>There is also a workload dimension. Four independent 32,768-token
+sequences would require 7 GiB of logical full-precision KV data without
+sharing, before accounting for the weights themselves.</p>
+<p>Paging can manage this space more flexibly. Prefix caching can
+sometimes reuse it. But neither technique necessarily decreases the
+number of bits used to represent each retained value.</p>
+<p>Quantization attacks that remaining variable.</p>
+<h2 id="what-quantization-actually-does-to-a-tensor">3. What
+quantization actually does to a tensor</h2>
+<p>Consider a group of floating-point numbers:</p>
+<pre class="text"><code>[-1.0, -0.4, 0.2, 1.0]</code></pre>
+<p>If we have four bits per number, there are 16 possible integer codes.
+If we have two bits, there are just four codes.</p>
+<p>One straightforward form of affine quantization maps a continuous
+range into evenly spaced discrete levels.</p>
+<p>For a group with minimum a and maximum b, let:</p>
+<pre class="text"><code>levels = 2^bits - 1
+scale = (b - a) / levels
+
+code(x) = round((x - a) / scale)
+reconstructed(x) = a + scale × code(x)</code></pre>
+<p>The code is clamped to the valid range. A constant-valued group can
+use zero codes and reconstruct its minimum directly, avoiding division
+by zero.</p>
+<p>The quantization error depends on how many levels are available and
+how wide the group’s range is.</p>
+<p>For the same number of bits, a group whose values occupy a narrow
+range obtains finer resolution than a group with a much wider range.</p>
+<p>Now imagine most values lie between −1 and 1, but a single value is
+100.</p>
+<p>With only four levels, much of the group’s useful detail can
+disappear because the same levels must span the outlier.</p>
+<p>A useful quantizer must therefore decide not only the number of bits,
+but which elements share the same scale and offset.</p>
+<p>That is the central issue in this article.</p>
+<h2 id="why-keys-and-values-can-need-different-grouping">4. Why keys and
+values can need different grouping</h2>
+<p>For a single attention head, represent a cache as two matrices:</p>
+<pre class="text"><code>K.shape = [sequence_length, head_dimension]
+V.shape = [sequence_length, head_dimension]</code></pre>
+<p>Rows correspond to token positions. Columns correspond to feature
+channels within the head.</p>
+<p>There are at least two meaningful ways to form fixed-size
+quantization groups.</p>
+<h3 id="per-token-grouping">Per-token grouping</h3>
+<p>Keep each group within a token’s row. A group of 32 elements spans 32
+consecutive feature channels from that token.</p>
+<pre class="text"><code>K[token, channel_start : channel_start + 32]</code></pre>
+<p>This lets different tokens have different scales. It is helpful when
+some token representations have much larger magnitudes than others.</p>
+<p>However, if certain channels consistently contain large values across
+tokens, they can share a quantization range with smaller channels in the
+same row. The resulting scale can sacrifice small-channel detail.</p>
+<h3 id="per-channel-grouping">Per-channel grouping</h3>
+<p>Keep each group within a column. A group of 32 elements spans 32
+consecutive positions for a fixed feature channel.</p>
+<pre class="text"><code>K[token_start : token_start + 32, channel]</code></pre>
+<p>If some channels consistently have high magnitudes, their scales are
+isolated from the smaller channels. Different channels no longer have to
+compete for the same small set of quantization levels.</p>
+<p>However, if only particular token rows contain large values across
+channels, a group spanning many tokens can be sensitive to those
+rows.</p>
+<p>The labels “per-token” and “per-channel” describe our explicit
+two-dimensional grouping semantics. Framework-specific axis numbers need
+not refer to these same dimensions because tensor layouts and backend
+conventions differ.</p>
+<h3 id="what-kivi-found">What KIVI found</h3>
+<p>Liu et al. (2024) investigated the element distributions of key and
+value caches in several language models. Their KIVI method treats the
+two tensors differently: keys are quantized in groups associated with
+the channel structure, while values are quantized within tokens.</p>
+<p>The paper also uses a streaming-friendly design with a recent
+higher-precision residual cache. That addresses an additional practical
+issue: channel-oriented grouping across tokens requires enough new
+positions to form a group.</p>
+<p>Our experiment is inspired by that observation. It is not a
+reproduction of KIVI’s trained-model evaluations, exact kernels,
+residual handling, or serving benchmarks.</p>
+<p>The goal is to create a controlled setting in which we can understand
+why choosing the axis matters.</p>
+<h2 id="implementing-a-real-packed-quantizer">5. Implementing a real
+packed quantizer</h2>
+<p>It is easy to perform an interesting-looking quantization simulation
+that never actually stores low-bit data.</p>
+<p>For example, we might round every value and reconstruct it into a
+float32 tensor. The resulting numbers are quantized mathematically, but
+the stored tensor still uses four bytes per element.</p>
+<p>To separate numerical quality from storage cost, the companion lab
+does both.</p>
+<p>First, it groups a two-dimensional tensor according to the selected
+layout. If we want token-based grouping, the array is reshaped row by
+row. If we want channel-based grouping, it is transposed first.</p>
+<pre class="python"><code>vectors = x if layout == &quot;token&quot; else x.T
+
+groups = np.ascontiguousarray(vectors).reshape(
+    -1, group_size
+)</code></pre>
+<p>The groupwise minimum and scale are computed independently.</p>
+<pre class="python"><code>minimum = groups.min(axis=1, keepdims=True)
+maximum = groups.max(axis=1, keepdims=True)
+
+levels = (1 &lt;&lt; bits) - 1
+scale = (maximum - minimum) / levels
+
+safe_scale = np.where(scale == 0, 1, scale)
+
+codes = np.clip(
+    np.rint((groups - minimum) / safe_scale),
+    0,
+    levels,
+).astype(np.uint8)</code></pre>
+<p>Next, integer codes are bit-packed into byte arrays.</p>
+<p>For four bits, one byte stores two codes. For two bits, one byte
+stores four codes.</p>
+<pre class="text"><code>Two-bit example:
+
+code 0 = 00
+code 1 = 01
+code 2 = 10
+code 3 = 11
+
+Packed, least-significant code first:
+11 10 01 00
+
+Binary 11100100 = decimal 228</code></pre>
+<p>The packed code arrays are stored together with the group minima and
+scales as float32 arrays. Dequantization reverses the process and
+restores the original logical tensor layout.</p>
+<p>The reported buffer size includes:</p>
+<ul>
+<li>Packed integer code bytes.</li>
+<li>Float32 minimum values for every group.</li>
+<li>Float32 scales for every group.</li>
+</ul>
+<p>It excludes Python object headers, array metadata structures,
+allocator alignment, temporary reconstructed tensors, block tables and
+runtime workspaces.</p>
+<p>This is a real packed representation, but it is not an optimized
+low-bit attention kernel. The lab unpacks and reconstructs the matrices
+in float32 before attention.</p>
+<p>That distinction is essential. Actual storage bytes can be counted
+accurately without claiming that the implementation accelerates
+inference.</p>
+<h2 id="the-controlled-attention-experiment">6. The controlled attention
+experiment</h2>
+<p>I generated synthetic key, value and query tensors using ten random
+seeds from 42 through 51.</p>
+<p>Each run contains:</p>
+<ul>
+<li>512 cached positions.</li>
+<li>A head dimension of 64.</li>
+<li>32 independent synthetic queries.</li>
+<li>Float32 reference arrays.</li>
+<li>A fixed group size of 32.</li>
+<li>The same quantization formula and storage precision for every
+policy.</li>
+</ul>
+<p>Each query can attend to all 512 cached positions, representing an
+isolated already-valid decode context. There is no trained model or
+future-token masking issue in this setup.</p>
+<p>The two experimental distributions are important.</p>
+<h3 id="axis-structured-outlier-workload">Axis-structured outlier
+workload</h3>
+<p>Keys begin as standard normal random values. Every sixteenth feature
+channel is multiplied by 12. This creates four consistently
+high-variance channels across the cached positions.</p>
+<p>Values begin as standard normal random numbers. Every eighth token
+row is multiplied by 8. This produces a different structure:
+high-variance token rows across feature channels.</p>
+<p>For the query vectors, I halve the amplitude on the selected
+high-variance key channels to limit the extremity of attention scores
+without removing the structure.</p>
+<p>These distribution choices were intentionally designed to test the
+mechanism. They are not empirical activation samples from Qwen or
+another trained checkpoint.</p>
+<h3 id="homogeneous-random-control">Homogeneous random control</h3>
+<p>All Q, K and V tensors are independently drawn from standard normal
+distributions, without the channel and token scaling described
+above.</p>
+<p>This provides a control in which neither grouping axis is
+intentionally favored.</p>
+<p>For both distributions, I test every combination of key and value
+grouping at two, four and eight bits.</p>
+<p>I compute the reference attention output:</p>
+<pre class="text"><code>P = softmax(Q Kᵀ / sqrt(d))
+Y = P V</code></pre>
+<p>Then I repeat the calculation with reconstructed K and V.</p>
+<p>The primary error metric for each seed is:</p>
+<pre class="text"><code>relative output L2 error = norm(Y_quantized - Y_reference)
+                          / norm(Y_reference)</code></pre>
+<p>The norm is taken over all 32 query outputs and all 64 output
+components in that seed. I then average the seed-level errors.
+Expressing this as a percentage does not mean that the corresponding
+percentage of tokens or answers is incorrect.</p>
+<p>The experiment also records normalized K and V reconstruction errors,
+KL divergence between reference and quantized attention distributions,
+and agreement on the highest-weighted context position.</p>
+<p>The final metric is agreement on an attention position, not
+next-token prediction accuracy.</p>
+<h2 id="what-changes-at-two-four-and-eight-bits">7. What changes at two,
+four and eight bits?</h2>
+<p>The four-bit structured-outlier results reveal the effect most
+clearly.</p>
+<p>All four grouping combinations store the same amount of data. Across
+ten seeds, the mean relative output errors were:</p>
+<ul>
+<li>Token-grouped K and token-grouped V: <strong>52.60%</strong>.</li>
+<li>Token-grouped K and channel-grouped V: 54.40%.</li>
+<li>Channel-grouped K and token-grouped V: <strong>13.48%</strong>.</li>
+<li>Channel-grouped K and channel-grouped V: 17.79%.</li>
+</ul>
+<p>The sample standard deviations for the first and third configurations
+were 19.33 and 2.15 percentage points, respectively. These describe
+variation across the chosen synthetic seeds, not a confidence interval
+for an actual language model.</p>
+<p>The best of these four configurations matches the deliberately
+constructed data structure. Keys have persistent high-variance channels,
+so channel grouping isolates them. Values have high-variance token rows,
+so token grouping isolates them.</p>
+<p>Changing only the layout reduces the average output error by a factor
+of roughly 3.90 at four bits.</p>
+<h3 id="why-the-key-error-matters-so-much">Why the key error matters so
+much</h3>
+<p>Keys and values participate in different places in attention.</p>
+<p>If the key is perturbed, its dot product with the query changes. That
+changes the attention logits, which then pass through softmax and alter
+how all values are weighted.</p>
+<p>Value error enters the weighted aggregation after the attention
+distribution has been formed.</p>
+<p>A useful conceptual decomposition is:</p>
+<pre class="text"><code>Y_quantized - Y_reference
+
+= (P_quantized - P_reference) V
+  + P_quantized (V_quantized - V)</code></pre>
+<p>The first term comes from changes in attention weights caused by key
+quantization. The second comes from value reconstruction error under the
+changed distribution.</p>
+<p>In this particular synthetic workload, at four bits, key relative
+reconstruction error falls from 11.65% with token grouping to 7.80% with
+channel grouping.</p>
+<p>The output improvement is larger than that simple key-error
+comparison might suggest because the key error also influences the
+attention distribution. Mean attention KL divergence drops from about
+0.09281 to 0.00840 when using channel-grouped keys. The
+highest-attention-position agreement improves from 57.81% to 86.88%.</p>
+<p>Those numbers are not language-model output accuracy. They quantify
+the behavior of our synthetic attention heads.</p>
+<h3 id="two-bit-precision">Two-bit precision</h3>
+<p>With the structured outlier distribution, token-grouping both tensors
+produces a mean output relative error of 347.83%. The
+channel-key/token-value combination reduces it to 78.53%.</p>
+<p>A relative L2 error can exceed 100% when the difference norm is
+larger than the reference output norm. This does not mean a probability
+exceeds one.</p>
+<p>Even the better layout still produces substantial error in this
+intentionally difficult two-bit example. It would be misleading to call
+it nearly lossless.</p>
+<p>Low-bit research methods use additional design choices and evaluate
+actual model quality. Our plain affine quantizer should not be mistaken
+for a finished two-bit serving system.</p>
+<h3 id="eight-bit-precision">Eight-bit precision</h3>
+<p>At eight bits, the same two layouts yield approximately 2.87% and
+0.89% mean relative output error.</p>
+<p>More levels provide finer resolution and reduce the absolute effect
+of the grouping decision in this experiment. The most suitable layout
+still performs better on the structured distribution.</p>
+<h3 id="the-homogeneous-control">The homogeneous control</h3>
+<p>When all tensors are homogeneous standard normal draws, the layout
+advantage is much smaller.</p>
+<p>At four bits, token/token grouping has mean output error of about
+11.30%; channel/token grouping produces about 11.02%; channel/channel
+gives about 10.84%.</p>
+<p>There is no substantial privileged axis in the construction. The
+measured differences are modest, and the asymmetric layout is no longer
+clearly the best of all four combinations.</p>
+<p>This is an important negative control. The experiment does not prove
+that an asymmetric scheme is universally superior. It shows that the
+distribution structure can determine which grouping scheme makes the
+best use of the same bits.</p>
+<h2 id="counting-the-bytes-we-actually-store">8. Counting the bytes we
+actually store</h2>
+<p>For both K and V, the experiment contains:</p>
+<pre class="text"><code>2 × 512 × 64 = 65,536 elements</code></pre>
+<p>If stored in FP16, those elements would use 131,072 bytes, or 128
+KiB, ignoring overhead.</p>
+<p>Now consider our group size of 32, using one float32 minimum and one
+float32 scale for every group. That is eight metadata bytes per
+group.</p>
+<p>For the two tensors combined, the group count is 2,048. The metadata
+therefore occupies 16 KiB independently of whether we use two, four or
+eight bits.</p>
+<p>At four bits:</p>
+<pre class="text"><code>Packed codes = 65,536 × 4 / 8 = 32 KiB
+Metadata     = 16 KiB
+Total        = 48 KiB</code></pre>
+<p>The actual NumPy buffer count confirms these numbers for every
+layout.</p>
+<p>Nominal four-bit codes are not the whole cost. Our effective
+representation needs six bits per element, because the group metadata
+adds two bits per element.</p>
+<p>The 128 KiB hypothetical FP16 payload divided by 48 KiB is
+approximately 2.67, not four.</p>
+<p>At two bits, the packed code buffer uses 16 KiB and metadata uses
+another 16 KiB. The total is 32 KiB. Effective storage is four bits per
+element, yielding four-fold payload compression against FP16 rather than
+eight-fold.</p>
+<p>At eight bits, the total is 80 KiB, approximately 1.6-fold smaller
+than the FP16 payload.</p>
+<p>Metadata formats, grouping granularity and hardware-specific packing
+can change these ratios. Our use of two float32 metadata values is an
+explicit implementation choice, not a claim about the metadata format of
+KIVI or every quantized-cache backend.</p>
+<h3 id="what-this-means-for-qwen2.5-7b">What this means for
+Qwen2.5-7B</h3>
+<p>Consider its analytical 32,768-token cache again. The uncompressed
+16-bit payload is 1,792 MiB.</p>
+<p>If we applied our group size and buffer-format assumptions to all old
+positions, the resulting payload estimates would be:</p>
+<ul>
+<li>Two-bit codes with metadata: 448 MiB.</li>
+<li>Four-bit codes with metadata: 672 MiB.</li>
+<li>Eight-bit codes with metadata: 1,120 MiB.</li>
+</ul>
+<p>If we retained the most recent 128 positions in FP16, the
+corresponding analytical estimates would be 453.25 MiB, 676.375 MiB, and
+1,122.625 MiB.</p>
+<p>Our budget calculation assumes complete groups with the chosen
+dimensions, and the same format across all layers and KV heads. It does
+not predict actual GPU allocations or runtime peak memory.</p>
+<p>But it demonstrates why cache compression can matter even when the
+model weights have already been quantized.</p>
+<h2 id="kivi-kvquant-and-practical-inference-systems">9. KIVI, KVQuant
+and practical inference systems</h2>
+<p>KIVI (Liu et al., 2024) is a natural extension of the issue we
+explored: the key and value caches have different structural properties
+and can benefit from different quantization axes. The authors evaluate a
+two-bit approach with real model activations and serving workloads.
+Their reported memory and throughput improvements are published results,
+not results of our NumPy implementation.</p>
+<p>KVQuant (Hooper et al., 2024) studies other techniques for preserving
+accuracy at very low cache precision. These include channel-aware key
+quantization, handling the rotary positional embedding, nonuniform
+quantization levels, and isolating outliers from dense low-bit data.</p>
+<p>The two papers demonstrate that a cache quantizer is not merely an
+implementation of rounding. It can incorporate information about the
+distribution, the model architecture, the positional representation and
+the runtime’s execution strategy.</p>
+<p>Modern frameworks offer practical forms of quantized KV storage.
+Transformers exposes a quantized cache configuration with supported
+backends and group or residual settings (Hugging Face, n.d.). vLLM
+documents FP8 KV-cache storage and several scale-calibration approaches
+(vLLM, n.d.).</p>
+<p>FP8 is not the same format as eight-bit affine integer quantization.
+It has a floating-point encoding and different numerical
+characteristics. The eight-bit results in our experiment should not be
+interpreted as an FP8 accuracy benchmark.</p>
+<p>There is also no guarantee that reducing persistent cache bytes
+decreases wall-clock latency. A runtime might need to read scales,
+decode packed values, create temporaries or run kernels that are less
+efficient than their higher-precision counterparts.</p>
+<p>At small contexts, where there is little memory pressure, that extra
+work can outweigh the bandwidth benefit. At larger contexts or batch
+sizes, a compressed representation may permit more requests to fit or
+reduce the amount of data moved.</p>
+<p>The useful question is whether the selected backend improves the
+workload you actually care about, within acceptable quality and latency
+constraints.</p>
+<h2 id="how-to-reproduce-and-test-a-local-model">10. How to reproduce
+and test a local model</h2>
+<p>Extract the companion lab. The main experiment requires only
+NumPy.</p>
+<pre class="bash"><code>python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python lab.py
+python -m unittest -v</code></pre>
+<p>On Windows PowerShell, activate with
+<code>.venv\Scripts\Activate.ps1</code>.</p>
+<p>The reference run used Python 3.12.16 and NumPy 2.3.5 on Linux. All
+seven tests passed. They verify code packing and unpacking, a known
+two-bit byte pattern, constant-valued group behavior, reconstruction
+error bounds, actual buffer sizes, the model-budget arithmetic, and
+finite experiment outputs.</p>
+<p>You can also vary the group size:</p>
+<pre class="bash"><code>python lab.py --group 16 --tokens 512 --head-dim 64 \
+  --seeds 42 43 44 --out results-group16</code></pre>
+<p>Both grouping dimensions must be divisible by the group size, and it
+must be compatible with packing four two-bit values into a byte. Smaller
+groups generally permit more localized scales but increase the number of
+metadata entries.</p>
+<p>The script writes raw per-seed observations, means and sample
+standard deviations to JSON and CSV. It includes the analytical
+Qwen2.5-7B cache budget, which uses a fixed 32-element group for its
+reference calculations.</p>
+<p>An additional script is included for testing
+<strong>Qwen/Qwen2.5-0.5B</strong> on a compatible CUDA machine, such as
+an RTX 3060 laptop, using the Transformers dynamic cache versus its
+Quanto quantized-cache backend.</p>
+<p>Install a suitable CUDA build of PyTorch and compatible Transformers
+and Optimum Quanto packages, following their documentation. Then run
+each mode in a fresh process.</p>
+<pre class="bash"><code>python benchmark_qwen_cache.py --mode dynamic \
+  --tokens 1024 --steps 32 --out results/qwen-dynamic.json
+
+python benchmark_qwen_cache.py --mode quantized --bits 4 \
+  --tokens 1024 --steps 32 --out results/qwen-quant4.json</code></pre>
+<p>The optional experiment uses synthetic valid-vocabulary token IDs,
+greedy generation, a warm-up, and CUDA synchronization. It records
+generation wall time, generated token IDs, and PyTorch peak allocated
+memory.</p>
+<p>These measurements include model allocations and generation
+temporaries; they are not a direct measurement of logical KV bytes or
+full device memory use. Comparing generated IDs is useful for detecting
+changes on the specific synthetic input, but it is not a meaningful
+language-quality evaluation.</p>
+<p>The optional script uses the documented Quanto backend axis settings,
+not our teaching implementation’s asymmetric axis definitions (which are
+explicit two-dimensional semantics). It was syntax-checked but not
+executed with CUDA or model weights. Backend support and API details
+depend on your installed software versions.</p>
+<p>For a proper quality evaluation, include representative long-context
+tasks, retrieval accuracy, perplexity or task-specific outcomes, and
+measure the latency/memory tradeoff across multiple context lengths and
+repeats.</p>
+<h2 id="limitations">11. Limitations</h2>
+<p>The main experiment has several substantial limitations.</p>
+<p>It uses independently generated synthetic arrays rather than
+activations collected from a pretrained Transformer. Its outlier
+structure deliberately favors the distinction we want to examine. Real
+activations could differ across layers, heads, prompts or model
+architectures.</p>
+<p>We evaluate a single isolated attention head, without residual
+blocks, positional embeddings, feed-forward layers, language-model
+logits or repeated autoregressive generation. Numerical attention-output
+error cannot be used to directly predict perplexity,
+instruction-following quality, or the effect of errors accumulating over
+many generated positions.</p>
+<p>The reference computation uses float32, whereas our baseline storage
+calculation uses a hypothetical FP16 payload. That comparison is
+intentional: one is a numerical reference, the other is a storage
+baseline.</p>
+<p>The quantizer uses affine min-max scales and contiguous groups, packs
+codes into actual NumPy arrays, then reconstructs full float32 tensors
+for attention. It does not implement efficient CUDA kernels, streaming
+cache updates, outlier escape paths, residual-cache transitions, or
+actual model execution.</p>
+<p>Only the persistent code and scale buffers are included in the
+storage count. The actual peak memory of this educational Python
+implementation may be much larger.</p>
+<p>Finally, no hardware benchmark was performed for this article. The
+optional real-model experiment is offered for replication, not as
+evidence of a measured model speedup.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>A four-bit language model is not necessarily a four-bit inference
+system.</p>
+<p>Weights describe the stored parameters. The KV cache describes the
+growing numerical history created for each request.</p>
+<p>Reducing the precision of that history can dramatically change the
+logical memory budget, especially at long contexts and high concurrency.
+But how we reduce the precision matters just as much as the label on the
+format.</p>
+<p>Our controlled experiment compared four layouts at the same bit width
+and with identical buffer storage. On the structured outlier workload,
+choosing channel-oriented grouping for keys and token-oriented grouping
+for values reduced the mean four-bit attention-output error from 52.60%
+to 13.48%. On homogeneous data, the difference was relatively small.</p>
+<p>The result illustrates a more general principle: quantization is a
+negotiation between representation capacity and the distribution of the
+data.</p>
+<p>The next time you choose a low-bit cache format, ask three
+questions.</p>
+<p>How many bytes does the representation really occupy, including its
+metadata?</p>
+<p>Which values share a quantization scale?</p>
+<p>And does the resulting model still perform the task you need it to
+perform?</p>
+<p>A small number of bits can be enough, but only if you spend them
+wisely.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Hooper, C., Kim, S., Mohammadzadeh, H., Mahoney, M. W., Shao, Y. S.,
+Keutzer, K., &amp; Gholami, A. (2024). <a
+href="https://arxiv.org/abs/2401.18079">KVQuant: Towards 10 Million
+Context Length LLM Inference with KV Cache Quantization</a>. Research
+paper.</li>
+<li>Hugging Face. (n.d.). <a
+href="https://huggingface.co/docs/transformers/kv_cache">Cache
+strategies: Quantized cache</a>. Transformers documentation.</li>
+<li>Liu, Z., Yuan, J., Jin, H., Zhong, S., Xu, Z., Braverman, V., Chen,
+B., &amp; Hu, X. (2024). <a
+href="https://arxiv.org/abs/2402.02750">KIVI: A Tuning-Free Asymmetric
+2bit Quantization for KV Cache</a>. ICML 2024.</li>
+<li>Qwen Team. (2024). <a
+href="https://huggingface.co/Qwen/Qwen2.5-7B">Qwen2.5-7B model card</a>
+and <a
+href="https://huggingface.co/Qwen/Qwen2.5-7B/blob/main/config.json">configuration</a>.
+Hugging Face.</li>
+<li>Qwen Team. (2024). <a
+href="https://huggingface.co/Qwen/Qwen2.5-0.5B">Qwen2.5-0.5B</a>.
+Hugging Face.</li>
+<li>vLLM. (n.d.). <a
+href="https://docs.vllm.ai/en/v0.35.0/features/quantization/quantized_kvcache/">Quantized
+KV Cache</a>. Documentation.</li>
+</ul>
+</main><script>
+const a=document.getElementById('article'),s=document.getElementById('status');
+document.getElementById('copy').addEventListener('click',async()=>{
+try{
+ if(navigator.clipboard && window.ClipboardItem){
+ await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([a.innerHTML],{type:'text/html'}),'text/plain':new Blob([a.innerText],{type:'text/plain'})})]);s.textContent='Article copied.';return;
+ }
+}catch(e){}
+let r=document.createRange();r.selectNodeContents(a);
+let sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+try{if(document.execCommand('copy')){s.textContent='Article copied.';sel.removeAllRanges();return;}}catch(e){}
+s.textContent='Article selected. Press Ctrl+C or Cmd+C to copy.';
+});
+</script></body></html>
