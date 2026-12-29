@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV Cache | Medium-ready article</title>
+<style>body{margin:0;background:#f6f7f8;color:#24272b;font:18px/1.75 Georgia,serif}main{max-width:770px;margin:0 auto;background:white;padding:42px 42px 72px}h1,h2,h3{font-family:system-ui,sans-serif;line-height:1.2}h1{font-size:2.3rem;letter-spacing:-.035em}h2{font-size:1.75rem;margin:2.1em 0 .7em}h3{font-size:1.25rem;margin:1.6em 0 .55em}pre{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f6;padding:18px;border:1px solid #d9dce0;border-radius:6px}code{font-family:ui-monospace,monospace}a{color:#176878}header{max-width:770px;margin:auto;padding:16px 22px;font:14px/1.5 system-ui,sans-serif}button{background:#163e4e;border:0;color:white;border-radius:6px;padding:10px 16px;font:600 14px system-ui;cursor:pointer}#status{margin-left:10px}li{margin:.25em 0} @media(max-width:720px){main{padding:24px 18px}h1{font-size:1.9rem}header{padding:14px}}</style>
+</head><body><header><button id="copy" type="button">Copy article</button><span id="status">Paste into Medium; remove the hero placeholder and upload the GIF.</span></header><main id="article"><h1
+id="your-llm-remembers-the-conversation.-so-why-does-it-keep-getting-slower">Your
+LLM Remembers the Conversation. So Why Does It Keep Getting Slower?</h1>
+<p><em>A deep dive into the KV cache, using Qwen2.5-0.5B to calculate
+memory costs and a reproducible NumPy experiment to investigate
+long-context decoding. Run it on your laptop, then test the actual model
+on CUDA or Apple Silicon.</em></p>
+<p>Imagine running a language model locally and asking it a question
+about a small Python script. The words appear almost immediately. Later,
+in that same conversation, you paste an entire stack trace, several
+files, and dozens of previous messages. You ask another short question.
+The model has not gained a single parameter. You are using the same
+hardware. Yet the response may take longer to arrive, and its tokens may
+stream more slowly.</p>
+<p>There is something strange about this. Modern language models keep a
+key-value cache precisely so they do not have to recompute everything
+they have already seen. If the model has already processed your
+conversation, why does its length still matter?</p>
+<p>Because <strong>saving the result of a computation is not the same
+thing as making that result free to access.</strong></p>
+<p>Take Qwen2.5-0.5B, a model with approximately 490 million parameters.
+At 32,768 tokens, its uncompressed 16-bit key-value cache alone contains
+384 MiB of tensor data for a single sequence. That is independent of the
+memory needed for its weights.</p>
+<p>In a small experiment accompanying this article, I also isolate the
+attention operation itself. With inputs held constant in shape except
+for context length, a single CPU attention query went from a median
+17.02 microseconds at 256 tokens to 711.65 microseconds at 32,768
+tokens. That is approximately 42 times longer. It is a synthetic CPU
+microbenchmark, not a measurement of Qwen’s end-to-end generation
+performance, but it exposes the mechanism we want to understand.</p>
+<p>The difference lies in how much of the model’s memory must be
+accessed each time it produces a new token.</p>
+<p>[Insert hero GIF here, below the opening.]</p>
+<h2 id="table-of-contents">Table of contents</h2>
+<ol type="1">
+<li>Two phases of LLM inference</li>
+<li>What exactly is stored in the KV cache?</li>
+<li>Deriving the memory cost of Qwen2.5-0.5B</li>
+<li>Why the cache does not make decoding constant-time</li>
+<li>Building cached attention from scratch</li>
+<li>A controlled experiment on context length</li>
+<li>Why modern attention architectures reduce KV memory</li>
+<li>Four ways to make a long-context model faster</li>
+<li>Measuring your own model</li>
+<li>Practical engineering decisions and limitations</li>
+<li>Conclusion and references</li>
+</ol>
+<h2 id="two-phases-of-llm-inference">1. Two phases of LLM inference</h2>
+<p>It helps to stop thinking of inference as one operation. An
+autoregressive language model usually performs two different kinds of
+work.</p>
+<p><strong>Prefill</strong> processes the prompt. All prompt tokens are
+available at once, so many of their transformations can be computed in
+parallel. The model constructs an internal representation of the prefix,
+produces the logits needed for the first generated token, and builds the
+initial cache.</p>
+<p><strong>Decode</strong> repeatedly takes the latest generated token,
+processes it through the network, and predicts another token. The next
+token cannot be known until the current prediction is available.</p>
+<p>That distinction matters to a hardware engineer. A prefill operation
+can multiply matrices with many input rows; a single-request decoding
+step has just one new row. The latter may reuse very little of its model
+weights before another forward pass is needed.</p>
+<p>There are two different latency metrics as a result:</p>
+<ul>
+<li>Time to first token (TTFT) measures the delay before generation
+begins, including such things as scheduling and prompt processing.</li>
+<li>Time per output token (TPOT), or inter-token latency, describes the
+cadence of generation afterward. Real services may measure these
+somewhat differently; document your definition.</li>
+</ul>
+<p>A longer prompt can increase both, but for different reasons. Prefill
+needs to process additional input positions. During subsequent decoding,
+each new token needs to attend to a growing set of past positions.</p>
+<p>The Transformer (Vaswani et al., 2017) gives us the mathematical
+machinery to understand this distinction.</p>
+<h2 id="what-exactly-is-stored-in-the-kv-cache">2. What exactly is
+stored in the KV cache?</h2>
+<p>Consider one attention head. Its input is a matrix X containing token
+representations. Three learned projection matrices transform those
+representations:</p>
+<pre class="text"><code>Q = X Wq       # query
+K = X Wk       # key
+V = X Wv       # value</code></pre>
+<p>A query represents what a token is looking for. A key represents
+information that can be matched against a query. A value supplies the
+information to aggregate once the matching weights have been computed.
+These are learned vectors, not literal words or stored passages of a
+conversation.</p>
+<p>The standard attention computation is:</p>
+<pre class="text"><code>scores = Q Kᵀ / sqrt(d)
+weights = softmax(scores + causal_mask)
+output = weights V</code></pre>
+<p>Here d is the head dimension. In causal self-attention, a token
+cannot use information from positions that have not occurred yet.</p>
+<p>Now suppose the model has already processed positions 1 through t−1.
+When it receives token t, the representations of the earlier positions
+in an ordinary deterministic causal Transformer do not change simply
+because a future token exists. New tokens cannot travel backward through
+the causal mask and revise those earlier representations.</p>
+<p>That allows the model to store their projected K and V vectors in
+every attention layer and reuse them on the next pass (Hugging Face,
+n.d.-a).</p>
+<p>The new operation becomes:</p>
+<pre class="text"><code>K_cache = append(K_cache, k_t)
+V_cache = append(V_cache, v_t)
+
+y_t = softmax(q_t K_cacheᵀ / sqrt(d)) V_cache</code></pre>
+<p>In practice, the data structure might be a growing tensor, a
+preallocated buffer, or a pool of memory blocks. The mathematical
+operation is the same for ordinary full causal attention. Only the
+latest query is needed to produce the newest attention output; we do not
+need a persistent cache of old queries.</p>
+<p>Importantly, each layer maintains its own keys and values. Keys
+computed in layer 1 are not interchangeable with keys computed in layer
+24. The cache is therefore a collection of tensor buffers across the
+decoder stack.</p>
+<p>A typical layout is batch × KV heads × tokens × head dimension,
+although real kernels use different strides, layouts and block
+arrangements.</p>
+<h2 id="deriving-the-memory-cost-of-qwen2.5-0.5b">3. Deriving the memory
+cost of Qwen2.5-0.5B</h2>
+<p>Suppose a model has:</p>
+<ul>
+<li>B simultaneously stored sequences, all of length T for
+simplicity.</li>
+<li>L attention layers using full-context KV storage.</li>
+<li>Hkv key-value heads per layer.</li>
+<li>d elements in each head.</li>
+<li>s bytes per cached element.</li>
+</ul>
+<p>Both K and V must be stored. Therefore the logical tensor payload
+is:</p>
+<pre class="text"><code>KV cache bytes = 2 × B × L × T × Hkv × d × s</code></pre>
+<p>The factor of two is essential: we store both keys and values.</p>
+<p>We can apply the formula to a real model instead of an imaginary
+architecture. According to the official Qwen2.5-0.5B configuration and
+model card (Qwen Team, 2024), the base model has 24 layers, a hidden
+dimension of 896, 14 query heads, two key-value heads and a maximum
+configured context of 32,768 tokens.</p>
+<p>The head dimension is 896 / 14 = 64.</p>
+<p>Assume a single sequence and uncompressed FP16 or BF16 KV storage,
+with two bytes per element.</p>
+<pre class="python"><code>def cache_bytes(tokens, batch=1):
+    layers = 24
+    kv_heads = 2
+    head_dim = 64
+    element_bytes = 2
+
+    return (
+        2 * batch * layers * tokens
+        * kv_heads * head_dim * element_bytes
+    )
+
+print(cache_bytes(32768) / 2**20)
+# 384.0 MiB</code></pre>
+<p>The cache grows by 12,288 bytes, or 12 KiB, per additional token:</p>
+<ul>
+<li>1,024 tokens: 12 MiB.</li>
+<li>4,096 tokens: 48 MiB.</li>
+<li>8,192 tokens: 96 MiB.</li>
+<li>16,384 tokens: 192 MiB.</li>
+<li>32,768 tokens: 384 MiB.</li>
+</ul>
+<p>Four independent 32,768-token sequences require 1.5 GiB of logical KV
+payload if there is no sharing. The calculation is about stored context
+at the configured limit; you cannot start generating beyond that limit
+without managing the context or using a model/runtime configured for a
+longer one.</p>
+<p>This is not a VRAM forecast by itself. Allocator overhead, padding,
+temporary workspaces, weights, logits, metadata, and how the runtime
+reserves memory all affect actual consumption.</p>
+<p>There is an important consequence for people running quantized models
+locally. Reducing the memory occupied by the model’s weights does not
+automatically reduce a separate, 16-bit KV cache. A model that fits
+comfortably at a short context can still become memory-constrained as
+the number of stored tokens or active requests increases.</p>
+<h2 id="why-the-cache-does-not-make-decoding-constant-time">4. Why the
+cache does not make decoding constant-time</h2>
+<p>Let us focus on a single head and the current query q. It has d
+components. The cached keys form a T × d matrix.</p>
+<p>Computing the attention scores requires T dot products, each over d
+elements. The weighted aggregation reads the corresponding values.
+Ignoring the softmax and smaller operations, the approximate arithmetic
+work is:</p>
+<pre class="text"><code>Query-key products:  2 × T × d FLOPs
+Weighted values:     2 × T × d FLOPs
+Total:               4 × T × d FLOPs</code></pre>
+<p>Here a multiply-add counts as two floating-point operations. The work
+of this attention operation is linear in T. By contrast, recomputing a
+dense attention matrix for all T query positions would involve T²
+query-key dot products.</p>
+<p>The cache trades recomputation for memory, but it does not eliminate
+the need to retrieve past keys and values.</p>
+<p>For a simple single-head, single-query, 16-bit example, reading K and
+V once would involve approximately 4Td bytes of logical input data. The
+idealized arithmetic intensity of those two matrix-vector operations is
+therefore approximately one FLOP per byte. This excludes scores,
+queries, outputs, softmax, cache effects and additional reads or
+writes.</p>
+<p>That is a very different workload from a large, well-tiled matrix
+multiplication. On a bandwidth-limited system, moving these tensors can
+become more important than the nominal FLOP count.</p>
+<p>There is another useful way to see the problem. Let P be the prompt
+length and N the number of one-token decode steps. For ordinary
+full-context attention, post-append lengths run from P+1 through P+N.
+The total count of visited key positions per query head is:</p>
+<pre class="text"><code>(P + 1) + (P + 2) + ... + (P + N)
+= N × P + N × (N + 1) / 2</code></pre>
+<p>Each individual step is linear in the context, but the attention work
+across a growing generated sequence has a quadratic term in N. The
+formula is a count of positions, not a complete end-to-end compute or
+memory model.</p>
+<p>Batched inference complicates matters. Model weights can be reused
+across the requests in a batch, while private KV data grows with the
+number of sequences. The balance between reading weights, reading cached
+state, doing arithmetic, and launching kernels can change dramatically
+with batch size and context length.</p>
+<h2 id="building-cached-attention-from-scratch">5. Building cached
+attention from scratch</h2>
+<p>Before testing a pretrained model, we can establish whether caching
+changes the mathematical result of attention.</p>
+<p>The companion lab constructs 64 synthetic token representations with
+dimension 32 and three fixed random projection matrices. The experiment
+has two paths:</p>
+<ol type="1">
+<li>For every prefix, project all its tokens and calculate a dense
+causal attention matrix. Take the final row.</li>
+<li>Project only the newly inserted token, write its key and value into
+preallocated arrays, and calculate attention with its query against the
+available cache.</li>
+</ol>
+<p>The essential cached path is small:</p>
+<pre class="python"><code># x is a sequence of embeddings; wq, wk, wv are fixed
+# NumPy projection matrices.
+keys = np.empty_like(x)
+values = np.empty_like(x)
+
+for t in range(1, len(x) + 1):
+    h = x[t - 1]
+
+    keys[t - 1] = h @ wk
+    values[t - 1] = h @ wv
+    q = h @ wq
+
+    scores = q @ keys[:t].T / np.sqrt(keys.shape[-1])
+    scores -= scores.max()  # stable softmax
+    probs = np.exp(scores)
+    probs /= probs.sum()
+
+    output = probs @ values[:t]</code></pre>
+<p>The reference implementation explicitly computes a full causal
+attention matrix. The lab then compares the final output at every prefix
+length.</p>
+<p>In the actual run (seed 42, float64), the maximum absolute difference
+across all positions and output components was 8.88 × 10⁻¹⁶.</p>
+<p>That is consistent with floating-point numerical error, not a
+meaningful difference in this experiment.</p>
+<p>We also counted query-key dot products. For a dense masked
+full-prefix reference repeated over 64 prefixes, the count is 89,440.
+For the cached version, the count is 2,080. That is a 43-fold reduction
+in this narrowly defined operation count, not a 43-fold measured
+speedup. A reference designed to calculate only its final query, or a
+triangular computation that skips masked products, would have a
+different count.</p>
+<p>This experiment isolates a single layer and head, not an entire
+Transformer. It leaves out residual connections, positional encoding,
+the MLP, normalization, multiple layers and generation. Its purpose is
+to verify the equivalence of the two attention paths under fixed
+projections and causal prefix access.</p>
+<h2 id="a-controlled-experiment-on-context-length">6. A controlled
+experiment on context length</h2>
+<p>The next question is independent of the correctness experiment: once
+all keys and values are present, does a longer cache affect the time
+needed for one attention query?</p>
+<p>I measured a single-head float32 NumPy implementation. The head
+dimension was 64. At each length, K and V were allocated outside the
+timing loop; one fixed query attended to them. There were five warm-up
+calls, followed by nine timing groups of 20 calls each. The reported
+value is the median of the nine group-average latencies.</p>
+<p>The recorded environment was Linux x86-64, AMD EPYC 9V74, Python
+3.12.16 and NumPy 2.3.5, with single-thread BLAS settings requested
+before importing NumPy. The benchmark used seed 42 and synthetic random
+arrays.</p>
+<p>These are the actual measurements:</p>
+<ul>
+<li>256 tokens: 17.02 µs; 128 KiB of logical K/V input.</li>
+<li>1,024 tokens: 23.06 µs; 512 KiB.</li>
+<li>4,096 tokens: 65.72 µs; 2 MiB.</li>
+<li>16,384 tokens: 203.56 µs; 8 MiB.</li>
+<li>32,768 tokens: 711.65 µs; 16 MiB.</li>
+<li>65,536 tokens: 2,403.29 µs; 32 MiB.</li>
+</ul>
+<p>The last measurement deliberately extends beyond the Qwen model’s
+configured context. This experiment is not running Qwen; the array
+length is simply an experimental parameter.</p>
+<p>At the largest Qwen-compatible context length in the experiment, the
+logical payload grew 128-fold relative to 256 tokens and the median
+observed time grew approximately 41.8-fold. Across the nine timing
+groups, the middle half at 32,768 tokens lay between 559.62 and 803.48
+µs.</p>
+<p>The shape of the observed trend is informative, but these numbers
+should not be generalized to GPU kernels or interpreted as a direct
+measurement of memory bandwidth. CPU caches, BLAS implementation,
+allocations of intermediate arrays, scheduling, and processor frequency
+all influence this result. The timing samples reuse the same arrays
+within each group. Different machines will produce different
+timings.</p>
+<p>The experiment nevertheless illustrates the distinction between
+having information already computed and being able to access it at
+constant cost. The amount of logical K/V data increases linearly. The
+actual latency is determined by a much more complicated memory
+hierarchy.</p>
+<h2 id="why-modern-attention-architectures-reduce-kv-memory">7. Why
+modern attention architectures reduce KV memory</h2>
+<p>You may have noticed that Qwen2.5-0.5B has fourteen query heads but
+only two KV heads.</p>
+<p>This is not an accident.</p>
+<p>Traditional multi-head attention uses separate Q, K and V projections
+for each head. As the number of heads increases, so does the amount of
+key-value data to cache.</p>
+<p>In 2019, Shazeer proposed multi-query attention (MQA): let many query
+heads share a single set of keys and values. Less cached state has to be
+stored and fetched. However, reducing KV heads may affect the model’s
+representational flexibility, and the effect depends on the architecture
+and training.</p>
+<p>Ainslie et al. (2023) introduced grouped-query attention (GQA) as an
+intermediate design. Multiple query heads share a KV head, but there are
+still several independent groups.</p>
+<p>Qwen2.5-0.5B uses GQA. Its 14 query heads are grouped across two KV
+heads, or seven queries per group.</p>
+<p>Imagine a counterfactual version with all other dimensions fixed, but
+14 independent KV heads. Its 32,768-token FP16 cache payload would
+be:</p>
+<pre class="text"><code>384 MiB × (14 / 2) = 2,688 MiB = 2.625 GiB</code></pre>
+<p>This is seven times the KV storage of the actual architecture. It is
+an analytical comparison, not a trained alternative Qwen checkpoint or a
+measured speedup. Changing the architecture would also change the
+projection parameters and potentially the model quality.</p>
+<p>The benefit is particularly important when a model serves multiple
+long requests concurrently. An optimized GQA kernel can reuse a shared
+set of keys and values across query heads. A naive implementation might
+expand K and V to match the number of query heads, losing some of the
+physical bandwidth or allocation benefit.</p>
+<h2 id="four-ways-to-make-a-long-context-model-faster">8. Four ways to
+make a long-context model faster</h2>
+<p>Several techniques are often discussed together as though they were
+solving the same problem. They are not.</p>
+<h3
+id="flashattention-and-flash-decoding-make-attentions-data-movement-efficient">FlashAttention
+and Flash-Decoding: make attention’s data movement efficient</h3>
+<p>FlashAttention (Dao et al., 2022) uses tiling and online softmax to
+avoid materializing large intermediate attention matrices in accelerator
+memory. It does not make ordinary full attention cease to depend on the
+sequence length.</p>
+<p>Decode-time attention has a different shape: one or a few query
+positions and a long cache. With this shape, there may be insufficient
+parallel work along the query dimension to keep the GPU busy.</p>
+<p>Flash-Decoding (Dao et al., 2023) addresses this by dividing the
+key-value sequence into splits, computing partial attention results in
+parallel, then combining them with the appropriate normalization. The
+design targets parallelism and data movement for long-context inference
+without changing the exact mathematical attention rule.</p>
+<h3
+id="pagedattention-allocate-the-cache-more-efficiently">PagedAttention:
+allocate the cache more efficiently</h3>
+<p>Another problem arises when requests have different lengths and
+finish at different times. Reserving a large contiguous cache in advance
+may waste capacity.</p>
+<p>PagedAttention, introduced with vLLM (Kwon et al., 2023), organizes a
+sequence’s KV state into logical blocks mapped to physical blocks,
+drawing on virtual-memory concepts. Blocks can be allocated as needed,
+and common state can be shared in suitable cases.</p>
+<p>The principal benefit is improved memory management and serving
+capacity. Paging is not a way to make full attention ignore all the
+previous tokens.</p>
+<h3 id="kv-quantization-store-fewer-bytes-per-element">KV quantization:
+store fewer bytes per element</h3>
+<p>The memory equation contains s, the number of bytes per element.
+Reducing s can directly reduce the logical cache representation.</p>
+<p>An ideal densely packed four-bit cache would use one-quarter the
+element payload of a 16-bit cache. In reality, scale metadata, padding,
+residual high-precision regions, layout and conversion costs change the
+total. Quantization also introduces numerical approximation.</p>
+<p>KIVI (Liu et al., 2024) investigates low-bit KV-cache quantization
+and finds different useful quantization granularities for keys and
+values. Its results are specific to its method, models and workloads; a
+generic low-bit cache cannot be assumed to produce the same quality or
+throughput.</p>
+<h3
+id="sliding-windows-and-restricted-attention-access-fewer-positions">Sliding
+windows and restricted attention: access fewer positions</h3>
+<p>Instead of reading every prior token, some architectures or inference
+policies restrict the accessible history. A window of W positions caps
+the amount of past state that a windowed layer needs once T exceeds
+W.</p>
+<p>This changes what the attention operation can access. It can be a
+reasonable architectural trade-off, but turning arbitrary full attention
+into a sliding window after training is not mathematically equivalent.
+The model may lose access to relevant older information. Some
+architectures mix full-context and restricted layers.</p>
+<p>These optimizations target different variables: the efficiency of
+accessing state, how state is allocated, bytes per element, and the
+number of positions examined. Their effects can complement one
+another.</p>
+<h2 id="measuring-your-own-model">9. Measuring your own model</h2>
+<p>If you want to reproduce the controlled experiment, extract the
+companion ZIP, enter the directory, and run:</p>
+<pre class="bash"><code>python -m venv .venv
+# macOS/Linux
+source .venv/bin/activate
+pip install -r requirements.txt
+python lab.py
+python -m unittest -v</code></pre>
+<p>The lab requires only NumPy. It writes raw timing groups, summary
+statistics, analytical cache calculations and environment details into
+<code>results/results.json</code> and <code>results/decode.csv</code>.
+Four unit tests check equivalence, operation counts, payload
+calculations and a simple uniform-attention case.</p>
+<p>To test an actual pretrained model, the archive also includes a
+separate optional script for <strong>Qwen/Qwen2.5-0.5B</strong>. Install
+the appropriate PyTorch build for your accelerator first, then the
+optional Transformers dependency.</p>
+<pre class="bash"><code>pip install -r requirements-model.txt
+
+# A CUDA laptop, such as an RTX 3060
+python benchmark_qwen.py --device cuda --contexts 256 1024 4096
+
+# Apple Silicon
+python benchmark_qwen.py --device mps --contexts 256 1024 4096</code></pre>
+<p>The script prefills a batch of one synthetic token-ID sequence and
+separately times subsequent greedy decode steps, including the backbone,
+the final-token vocabulary projection and argmax. It synchronizes
+accelerator execution when timing, avoids materializing prompt-wide
+vocabulary logits, records each sample, and includes the actual growing
+cache length range for each measurement.</p>
+<p>By default, it uses three untimed decode steps and 20 timed steps per
+prompt. On CPU it selects float32; on CUDA and MPS it uses float16.
+Start with the modest default lengths, especially on a 6 GiB laptop GPU,
+before trying longer prompts.</p>
+<p><strong>I did not execute the optional pretrained-model script in the
+experiment environment.</strong> Torch and the downloadable model
+weights were not available there. The script is provided for local
+replication, with its Python syntax checked, but its measured CUDA and
+MPS results remain to be collected. The CPU experiment above is the only
+measured performance result included here.</p>
+<h2 id="practical-engineering-decisions-and-limitations">10. Practical
+engineering decisions and limitations</h2>
+<p>If a production LLM seems slower at longer contexts, resist the
+temptation to change everything at once.</p>
+<p>First, separately measure prefill latency and decode latency at fixed
+context sizes. On a serving system, record queueing, concurrent
+requests, model version, precision, GPU configuration and actual output
+lengths.</p>
+<p>Second, inspect the architecture. Compute the logical KV bytes per
+token from the number of layers, KV heads, head dimension and cache
+dtype. Then compare the estimated payload with memory reported by the
+chosen framework. The difference may include allocator reservations,
+shared blocks, padding or non-cache tensors.</p>
+<p>Third, investigate the attention backend. A dynamic cache can incur
+append or copying costs, depending on its implementation. A static cache
+can reserve unused capacity. A paged cache introduces its own block
+layout and kernel requirements. Kernel-level profiling is needed to
+distinguish these effects.</p>
+<p>Fourth, don’t confuse token throughput with individual latency. A
+serving engine may admit more concurrent requests after reducing KV
+capacity requirements. Aggregate tokens per second can rise even if a
+single request is not proportionally faster.</p>
+<p>Finally, prefix reuse is a runtime policy, not a universal property
+of a chat interface. The KV cache discussed here persists within an
+autoregressive generation session. A new HTTP request may reprocess its
+conversation history unless the server supports compatible cross-request
+prefix caching or maintains session state. You should not infer the
+implementation of an online chatbot merely from the speed of its
+responses.</p>
+<p>Different models also have different attention architectures. The
+straightforward formula here assumes conventional per-layer K/V storage;
+sliding windows, shared cache state, latent KV representations,
+quantization and heterogeneous layers require adjustments. CPU kernel
+timings do not measure CUDA memory traffic, and the synthetic experiment
+has no claim about language quality.</p>
+<h2 id="conclusion">11. Conclusion</h2>
+<p>There is an appealing simplicity to the phrase “we cache the previous
+tokens.” It suggests that the past has already been handled.</p>
+<p>But a Transformer does not merely remember whether a token occurred.
+It stores a collection of learned key-value representations and uses
+them to condition new predictions. The information is computed once, yet
+it remains part of the workload for as long as the attention mechanism
+can access it.</p>
+<p>Caching solved an expensive recomputation problem. In doing so, it
+made another systems problem more visible: efficiently storing and
+reading a growing, request-specific memory.</p>
+<p>The next time you look at a language model’s parameter count or a
+GPU’s advertised FLOP rate, ask one more question.</p>
+<p>How much information does the model have to move to produce its next
+token?</p>
+<p>That question is often the beginning of a much better explanation of
+inference performance.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón,
+F., &amp; Sanghai, S. (2023). <a
+href="https://arxiv.org/abs/2305.13245">GQA: Training Generalized
+Multi-Query Transformer Models from Multi-Head Checkpoints</a>. EMNLP
+2023.</li>
+<li>Dao, T., Fu, D. Y., Ermon, S., Rudra, A., &amp; Ré, C. (2022). <a
+href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and
+Memory-Efficient Exact Attention with IO-Awareness</a>. NeurIPS
+2022.</li>
+<li>Dao, T., Haziza, D., Massa, F., &amp; Sizov, G. (2023). <a
+href="https://pytorch.org/blog/flash-decoding/">Flash-Decoding for
+long-context inference</a>. PyTorch Blog.</li>
+<li>Hugging Face. (n.d.-a). <a
+href="https://huggingface.co/docs/transformers/cache_explanation">How
+caching works</a>. Transformers documentation.</li>
+<li>Hugging Face. (n.d.-b). <a
+href="https://huggingface.co/docs/transformers/en/kv_cache">Cache
+strategies</a>. Transformers documentation.</li>
+<li>Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H.,
+Gonzalez, J. E., Zhang, H., &amp; Stoica, I. (2023). <a
+href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for
+Large Language Model Serving with PagedAttention</a>. SOSP 2023.</li>
+<li>Liu, Z., Yuan, J., Jin, H., Zhong, S., Xu, Z., Braverman, V., Chen,
+B., &amp; Hu, X. (2024). <a
+href="https://arxiv.org/abs/2402.02750">KIVI: A Tuning-Free Asymmetric
+2bit Quantization for KV Cache</a>. ICML 2024.</li>
+<li>Qwen Team. (2024). <a
+href="https://huggingface.co/Qwen/Qwen2.5-0.5B">Qwen2.5-0.5B base
+model</a>, with <a
+href="https://huggingface.co/Qwen/Qwen2.5-0.5B/blob/main/config.json">model
+configuration</a>. Hugging Face.</li>
+<li>Shazeer, N. (2019). <a href="https://arxiv.org/abs/1911.02150">Fast
+Transformer Decoding: One Write-Head is All You Need</a>.
+arXiv:1911.02150.</li>
+<li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L.,
+Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). <a
+href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.
+NeurIPS 2017.</li>
+</ul>
+</main><script>
+const a=document.getElementById('article'),s=document.getElementById('status');
+document.getElementById('copy').addEventListener('click',async()=>{
+try{
+ if(navigator.clipboard && window.ClipboardItem){
+ await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([a.innerHTML],{type:'text/html'}),'text/plain':new Blob([a.innerText],{type:'text/plain'})})]);s.textContent='Article copied.';return;
+ }
+}catch(e){}
+let r=document.createRange();r.selectNodeContents(a);
+let sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+try{if(document.execCommand('copy')){s.textContent='Article copied.';sel.removeAllRanges();return;}}catch(e){}
+s.textContent='Article selected. Press Ctrl+C or Cmd+C to copy.';
+});
+</script></body></html>

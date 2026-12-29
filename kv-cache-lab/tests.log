@@ -1,0 +1,9 @@
+test_counts (test_lab.LabTests.test_counts) ... ok
+test_equivalence (test_lab.LabTests.test_equivalence) ... ok
+test_qwen_payload (test_lab.LabTests.test_qwen_payload) ... ok
+test_uniform_query (test_lab.LabTests.test_uniform_query) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.069s
+
+OK
