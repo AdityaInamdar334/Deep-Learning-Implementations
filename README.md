@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-161-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-162-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -208,6 +208,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Prefix Caching: One Token Can Break the Cache](./prefix-cache-lab) | Exact-prefix block-cache simulator (`100` reqs × `8,192` shared + `128` unique tokens): early vs late personalization (`0.76%` vs `97.48%` reuse, `39.33×` fresh-position ratio), LRU capacity cliff (`512` → `520` blocks flips `0%` → `97.48%`), 2-layer causal KV divergence (`0` L1 / `1.193` L2), optional vLLM harness, hero GIF, article, and `7/7` tests. |
 | [PagedAttention and KV-Cache Fragmentation Lab](./paged-attention-lab) | Pure Python stdlib allocator benchmark (`10` seeds × `2,000` reqs, `4,096`-slot pool): paging eliminates all fragmentation rejections (`0` vs `3,192` first-fit / `2,920` best-fit), lifts long-request admissions `+61.8%` (`1,047` → `1,694`), proves exact `0.0`-diff paged vs contiguous attention, plus capacity sweep, optional vLLM observer, hero GIF, article, and `8/8` tests. |
 | [KV Quantization: Same Bits, Different Grouping](./kv-quantization-lab) | Groupwise 2/4/8-bit KV bit-packing & dequantization (`10` seeds, identical `48 KiB` 4-bit budget = `2.67×` vs FP16): asymmetric `K-channel / V-token` cuts relative attention-output L2 error `3.90×` (`52.60%` → `13.48%`, KL `0.0928` → `0.0084`, top-1 `57.8%` → `86.9%`) on structured outliers vs flat `10.8–11.3%` `iid` control, plus Qwen2.5-7B budget, optional CUDA harness, hero GIF, article, and `7/7` tests. |
+| [KV Cache Eviction: Which Tokens to Keep](./kv-eviction-lab) | StreamingLLM / H₂O / SnapKV-inspired attention-eviction lab (`2,048` → `128` budget, `10` seeds): `Sink + recent` cuts relative L2 error from `541.26%` to `0.091%` (`99.92%` mass retained), while `Observed + recent` hits `100%` recurrent-old top-1 retrieval vs `0.21%` unseen-old (blind-spot tradeoff), plus optional Qwen2.5 inspector, hero GIF, article, and `7/7` tests. |
 
 ### Learning, memory, and forecasting
 
@@ -356,6 +357,7 @@ Deep-Learning-Implementations/
 ├── internvl35_ocr_lab/
 ├── iwsp_companion_lab/
 ├── kv-cache-lab/
+├── kv-eviction-lab/
 ├── kv-quantization-lab/
 ├── laplace_forced_oscillator_lab/
 ├── laplace_transform_from_scratch_lab/

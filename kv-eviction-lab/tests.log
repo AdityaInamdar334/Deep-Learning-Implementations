@@ -1,0 +1,12 @@
+test_budget (test_lab.Tests.test_budget) ... ok
+test_observed_history (test_lab.Tests.test_observed_history) ... ok
+test_renormalization (test_lab.Tests.test_renormalization) ... ok
+test_retrieval_budgets (test_lab.Tests.test_retrieval_budgets) ... ok
+test_sink_count (test_lab.Tests.test_sink_count) ... ok
+test_sink_full_and_retention (test_lab.Tests.test_sink_full_and_retention) ... ok
+test_stable_softmax (test_lab.Tests.test_stable_softmax) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.669s
+
+OK

@@ -1,0 +1,243 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "settings": {
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "tokens": 2048,
+    "budget": 128,
+    "head_dim": 64,
+    "sink_queries_per_seed": 32,
+    "retrieval_queries_per_class_per_seed": 96
+  },
+  "sink_summary": [
+    {
+      "policy": "full",
+      "seeds": 10,
+      "stored_positions": 2048,
+      "mean_output_relative_l2": 0.0,
+      "sd_output_relative_l2": 0.0,
+      "mean_mean_full_attention_mass_retained": 1.0,
+      "sd_mean_full_attention_mass_retained": 2.7940000073818173e-16,
+      "mean_mean_initial_4_full_attention_mass": 0.8458394350794363,
+      "sd_mean_initial_4_full_attention_mass": 0.006914765041786135
+    },
+    {
+      "policy": "recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_output_relative_l2": 5.412612361430595,
+      "sd_output_relative_l2": 0.30493108414692816,
+      "mean_mean_full_attention_mass_retained": 0.1533627746678771,
+      "sd_mean_full_attention_mass_retained": 0.006878336217131096,
+      "mean_mean_initial_4_full_attention_mass": 0.8458394350794363,
+      "sd_mean_initial_4_full_attention_mass": 0.006914765041786135
+    },
+    {
+      "policy": "sink_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_output_relative_l2": 0.0009094883118139508,
+      "sd_output_relative_l2": 5.8875703267489614e-05,
+      "mean_mean_full_attention_mass_retained": 0.9992005827969566,
+      "sd_mean_full_attention_mass_retained": 3.691271778784033e-05,
+      "mean_mean_initial_4_full_attention_mass": 0.8458394350794363,
+      "sd_mean_initial_4_full_attention_mass": 0.006914765041786135
+    }
+  ],
+  "retrieval_summary": [
+    {
+      "category": "recent",
+      "policy": "full",
+      "seeds": 10,
+      "stored_positions": 2048,
+      "mean_target_retained_fraction": 1.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 1.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 1.0,
+      "sd_mean_full_attention_mass_retained": 0.0
+    },
+    {
+      "category": "recent",
+      "policy": "observed_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 1.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 1.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 0.9999999211254966,
+      "sd_mean_full_attention_mass_retained": 2.108085295962941e-08
+    },
+    {
+      "category": "recent",
+      "policy": "recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 1.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 1.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 0.9999999182060826,
+      "sd_mean_full_attention_mass_retained": 1.659961393055836e-08
+    },
+    {
+      "category": "recent",
+      "policy": "sink_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 1.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 1.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 0.9999999182393949,
+      "sd_mean_full_attention_mass_retained": 1.6606695952143055e-08
+    },
+    {
+      "category": "recent",
+      "policy": "uniform_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 1.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 1.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 0.9999999184794859,
+      "sd_mean_full_attention_mass_retained": 1.7713436594959014e-08
+    },
+    {
+      "category": "recurrent_old",
+      "policy": "full",
+      "seeds": 10,
+      "stored_positions": 2048,
+      "mean_target_retained_fraction": 1.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 1.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 0.9999999999999994,
+      "sd_mean_full_attention_mass_retained": 1.2819751242557092e-16
+    },
+    {
+      "category": "recurrent_old",
+      "policy": "observed_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 1.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 1.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 0.9999999648139919,
+      "sd_mean_full_attention_mass_retained": 3.4554799987111733e-09
+    },
+    {
+      "category": "recurrent_old",
+      "policy": "recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 0.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 0.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 1.0935960963657608e-08,
+      "sd_mean_full_attention_mass_retained": 2.237095152630656e-08
+    },
+    {
+      "category": "recurrent_old",
+      "policy": "sink_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 0.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 0.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 1.0888926609548916e-08,
+      "sd_mean_full_attention_mass_retained": 2.2571751511906336e-08
+    },
+    {
+      "category": "recurrent_old",
+      "policy": "uniform_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 0.027083333333333338,
+      "sd_target_retained_fraction": 0.022609473050138485,
+      "mean_top1_target_fraction": 0.027083333333333338,
+      "sd_top1_target_fraction": 0.022609473050138485,
+      "mean_mean_full_attention_mass_retained": 0.027083341929700515,
+      "sd_mean_full_attention_mass_retained": 0.02260947300084606
+    },
+    {
+      "category": "unseen_old",
+      "policy": "full",
+      "seeds": 10,
+      "stored_positions": 2048,
+      "mean_target_retained_fraction": 1.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 1.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 0.9999999999999993,
+      "sd_mean_full_attention_mass_retained": 1.7358025238735567e-16
+    },
+    {
+      "category": "unseen_old",
+      "policy": "observed_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 0.0020833333333333333,
+      "sd_target_retained_fraction": 0.004392052305789416,
+      "mean_top1_target_fraction": 0.0020833333333333333,
+      "sd_top1_target_fraction": 0.004392052305789416,
+      "mean_mean_full_attention_mass_retained": 0.0020833367941405817,
+      "sd_mean_full_attention_mass_retained": 0.0043920517771973006
+    },
+    {
+      "category": "unseen_old",
+      "policy": "recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 0.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 0.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 3.908102404083867e-09,
+      "sd_mean_full_attention_mass_retained": 2.3474255793412038e-09
+    },
+    {
+      "category": "unseen_old",
+      "policy": "sink_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 0.0,
+      "sd_target_retained_fraction": 0.0,
+      "mean_top1_target_fraction": 0.0,
+      "sd_top1_target_fraction": 0.0,
+      "mean_mean_full_attention_mass_retained": 3.9443936792340065e-09,
+      "sd_mean_full_attention_mass_retained": 2.33304641116107e-09
+    },
+    {
+      "category": "unseen_old",
+      "policy": "uniform_recent",
+      "seeds": 10,
+      "stored_positions": 128,
+      "mean_target_retained_fraction": 0.03125,
+      "sd_target_retained_fraction": 0.01473139127471974,
+      "mean_top1_target_fraction": 0.03125,
+      "sd_top1_target_fraction": 0.01473139127471974,
+      "mean_mean_full_attention_mass_retained": 0.03125000275857578,
+      "sd_mean_full_attention_mass_retained": 0.01473139029508049
+    }
+  ]
+}
