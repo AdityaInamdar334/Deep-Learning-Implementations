@@ -1,0 +1,12 @@
+test_chain_blocks (test_lab.Tests.test_chain_blocks) ... ok
+test_lru_zero_capacity (test_lab.Tests.test_lru_zero_capacity) ... ok
+test_namespace (test_lab.Tests.test_namespace) ... ok
+test_partial_block (test_lab.Tests.test_partial_block) ... ok
+test_prompt_same_multiset (test_lab.Tests.test_prompt_same_multiset) ... ok
+test_reference_counts (test_lab.Tests.test_reference_counts) ... ok
+test_toy_causality (test_lab.Tests.test_toy_causality) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.182s
+
+OK

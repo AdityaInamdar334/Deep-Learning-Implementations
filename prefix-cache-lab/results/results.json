@@ -1,0 +1,1674 @@
+{
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "description": "Deterministic sequential synthetic prompt positions, not GPU timings.",
+  "main": {
+    "personal_field_early": {
+      "requests": 100,
+      "variable_offset": 64,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 6336,
+      "new_prefill_positions": 825664,
+      "reuse_fraction": 0.007615384615384615,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 64,
+      "evictions": 49556
+    },
+    "personal_field_late": {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 811008,
+      "new_prefill_positions": 20992,
+      "reuse_fraction": 0.9747692307692307,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 8192,
+      "evictions": 0
+    }
+  },
+  "per_request": {
+    "personal_field_early": [
+      {
+        "request": 1,
+        "total_tokens": 8320,
+        "reused_tokens": 0,
+        "new_tokens": 8320,
+        "evictions": 0
+      },
+      {
+        "request": 2,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 0
+      },
+      {
+        "request": 3,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 0
+      },
+      {
+        "request": 4,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 20
+      },
+      {
+        "request": 5,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 6,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 7,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 8,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 9,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 10,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 11,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 12,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 13,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 14,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 15,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 16,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 17,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 18,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 19,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 20,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 21,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 22,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 23,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 24,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 25,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 26,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 27,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 28,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 29,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 30,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 31,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 32,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 33,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 34,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 35,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 36,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 37,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 38,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 39,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 40,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 41,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 42,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 43,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 44,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 45,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 46,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 47,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 48,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 49,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 50,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 51,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 52,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 53,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 54,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 55,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 56,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 57,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 58,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 59,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 60,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 61,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 62,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 63,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 64,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 65,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 66,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 67,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 68,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 69,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 70,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 71,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 72,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 73,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 74,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 75,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 76,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 77,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 78,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 79,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 80,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 81,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 82,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 83,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 84,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 85,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 86,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 87,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 88,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 89,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 90,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 91,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 92,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 93,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 94,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 95,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 96,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 97,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 98,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 99,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      },
+      {
+        "request": 100,
+        "total_tokens": 8320,
+        "reused_tokens": 64,
+        "new_tokens": 8256,
+        "evictions": 516
+      }
+    ],
+    "personal_field_late": [
+      {
+        "request": 1,
+        "total_tokens": 8320,
+        "reused_tokens": 0,
+        "new_tokens": 8320,
+        "evictions": 0
+      },
+      {
+        "request": 2,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 3,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 4,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 5,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 6,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 7,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 8,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 9,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 10,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 11,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 12,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 13,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 14,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 15,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 16,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 17,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 18,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 19,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 20,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 21,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 22,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 23,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 24,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 25,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 26,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 27,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 28,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 29,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 30,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 31,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 32,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 33,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 34,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 35,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 36,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 37,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 38,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 39,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 40,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 41,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 42,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 43,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 44,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 45,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 46,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 47,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 48,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 49,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 50,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 51,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 52,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 53,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 54,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 55,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 56,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 57,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 58,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 59,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 60,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 61,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 62,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 63,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 64,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 65,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 66,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 67,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 68,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 69,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 70,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 71,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 72,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 73,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 74,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 75,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 76,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 77,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 78,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 79,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 80,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 81,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 82,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 83,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 84,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 85,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 86,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 87,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 88,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 89,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 90,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 91,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 92,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 93,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 94,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 95,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 96,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 97,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 98,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 99,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      },
+      {
+        "request": 100,
+        "total_tokens": 8320,
+        "reused_tokens": 8192,
+        "new_tokens": 128,
+        "evictions": 0
+      }
+    ]
+  },
+  "offset_sweep": [
+    {
+      "requests": 100,
+      "variable_offset": 0,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 0,
+      "new_prefill_positions": 832000,
+      "reuse_fraction": 0.0,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 0,
+      "evictions": 49952
+    },
+    {
+      "requests": 100,
+      "variable_offset": 16,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 1584,
+      "new_prefill_positions": 830416,
+      "reuse_fraction": 0.0019038461538461538,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 16,
+      "evictions": 49853
+    },
+    {
+      "requests": 100,
+      "variable_offset": 64,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 6336,
+      "new_prefill_positions": 825664,
+      "reuse_fraction": 0.007615384615384615,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 64,
+      "evictions": 49556
+    },
+    {
+      "requests": 100,
+      "variable_offset": 512,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 50688,
+      "new_prefill_positions": 781312,
+      "reuse_fraction": 0.06092307692307692,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 512,
+      "evictions": 46784
+    },
+    {
+      "requests": 100,
+      "variable_offset": 2048,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 202752,
+      "new_prefill_positions": 629248,
+      "reuse_fraction": 0.24369230769230768,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 2048,
+      "evictions": 37280
+    },
+    {
+      "requests": 100,
+      "variable_offset": 4096,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 405504,
+      "new_prefill_positions": 426496,
+      "reuse_fraction": 0.48738461538461536,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 4096,
+      "evictions": 24608
+    },
+    {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 811008,
+      "new_prefill_positions": 20992,
+      "reuse_fraction": 0.9747692307692307,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 8192,
+      "evictions": 0
+    }
+  ],
+  "capacity_sweep": [
+    {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 0,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 0,
+      "new_prefill_positions": 832000,
+      "reuse_fraction": 0.0,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 0,
+      "evictions": 52000
+    },
+    {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 256,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 0,
+      "new_prefill_positions": 832000,
+      "reuse_fraction": 0.0,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 0,
+      "evictions": 51744
+    },
+    {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 512,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 0,
+      "new_prefill_positions": 832000,
+      "reuse_fraction": 0.0,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 0,
+      "evictions": 51488
+    },
+    {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 520,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 811008,
+      "new_prefill_positions": 20992,
+      "reuse_fraction": 0.9747692307692307,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 8192,
+      "evictions": 792
+    },
+    {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 600,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 811008,
+      "new_prefill_positions": 20992,
+      "reuse_fraction": 0.9747692307692307,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 8192,
+      "evictions": 712
+    },
+    {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 1024,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 811008,
+      "new_prefill_positions": 20992,
+      "reuse_fraction": 0.9747692307692307,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 8192,
+      "evictions": 288
+    },
+    {
+      "requests": 100,
+      "variable_offset": 8192,
+      "block_size": 16,
+      "capacity_blocks": 2048,
+      "common_tokens": 8192,
+      "unique_tokens": 128,
+      "total_prompt_tokens": 832000,
+      "reused_tokens": 811008,
+      "new_prefill_positions": 20992,
+      "reuse_fraction": 0.9747692307692307,
+      "cold_request_new_positions": 8320,
+      "second_request_reused_positions": 8192,
+      "evictions": 0
+    }
+  ],
+  "toy_attention": {
+    "seed": 42,
+    "dtype": "float64",
+    "head_dim": 16,
+    "same_document_different_history_max_kv_difference_by_layer": [
+      0.0,
+      1.193478274818104
+    ],
+    "same_prefix_different_suffix_max_kv_difference_by_layer": [
+      0.0,
+      0.0
+    ]
+  },
+  "early_to_late_new_prefill_position_ratio": 39.332317073170735
+}
