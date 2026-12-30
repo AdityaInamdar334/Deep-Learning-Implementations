@@ -1,0 +1,199 @@
+scenario,policy,time_ms,event,request,detail
+single,blocking,0,arrival,A,
+single,blocking,0,accept,A,
+single,blocking,0,schedule_ack,A,150-600 ms
+single,blocking,0,tool_start,A,
+single,blocking,150,heard_ack,A,450 ms; latest=A
+single,blocking,1200,tool_done,A,
+single,blocking,1200,schedule_result,A,1200-1700 ms
+single,blocking,1200,heard_result,A,500 ms; latest=A
+single,duplex_unguarded,0,arrival,A,
+single,duplex_unguarded,0,accept,A,
+single,duplex_unguarded,0,schedule_ack,A,150-600 ms
+single,duplex_unguarded,0,tool_start,A,
+single,duplex_unguarded,150,heard_ack,A,450 ms; latest=A
+single,duplex_unguarded,1200,tool_done,A,
+single,duplex_unguarded,1200,schedule_result,A,1200-1700 ms
+single,duplex_unguarded,1200,heard_result,A,500 ms; latest=A
+single,duplex_guarded,0,arrival,A,
+single,duplex_guarded,0,accept,A,
+single,duplex_guarded,0,schedule_ack,A,150-600 ms
+single,duplex_guarded,0,tool_start,A,
+single,duplex_guarded,150,heard_ack,A,450 ms; latest=A
+single,duplex_guarded,1200,tool_done,A,
+single,duplex_guarded,1200,schedule_result,A,1200-1700 ms
+single,duplex_guarded,1200,heard_result,A,500 ms; latest=A
+change_during_ack,blocking,0,arrival,A,
+change_during_ack,blocking,0,accept,A,
+change_during_ack,blocking,0,schedule_ack,A,150-600 ms
+change_during_ack,blocking,0,tool_start,A,
+change_during_ack,blocking,150,heard_ack,A,450 ms; latest=A
+change_during_ack,blocking,300,arrival,B,
+change_during_ack,blocking,300,buffer_input,B,
+change_during_ack,blocking,2400,tool_done,A,
+change_during_ack,blocking,2400,schedule_result,A,2400-2900 ms
+change_during_ack,blocking,2400,heard_result,A,500 ms; latest=B
+change_during_ack,blocking,2900,accept,B,
+change_during_ack,blocking,2900,schedule_ack,B,3050-3500 ms
+change_during_ack,blocking,2900,tool_start,B,
+change_during_ack,blocking,3050,heard_ack,B,450 ms; latest=B
+change_during_ack,blocking,3800,tool_done,B,
+change_during_ack,blocking,3800,schedule_result,B,3800-4300 ms
+change_during_ack,blocking,3800,heard_result,B,500 ms; latest=B
+change_during_ack,duplex_unguarded,0,arrival,A,
+change_during_ack,duplex_unguarded,0,accept,A,
+change_during_ack,duplex_unguarded,0,schedule_ack,A,150-600 ms
+change_during_ack,duplex_unguarded,0,tool_start,A,
+change_during_ack,duplex_unguarded,150,heard_ack,A,150 ms; latest=A
+change_during_ack,duplex_unguarded,300,arrival,B,
+change_during_ack,duplex_unguarded,300,clear_audio,A,300 ms
+change_during_ack,duplex_unguarded,300,accept,B,
+change_during_ack,duplex_unguarded,300,schedule_ack,B,450-900 ms
+change_during_ack,duplex_unguarded,300,tool_start,B,
+change_during_ack,duplex_unguarded,450,heard_ack,B,450 ms; latest=B
+change_during_ack,duplex_unguarded,1200,tool_done,B,
+change_during_ack,duplex_unguarded,1200,schedule_result,B,1200-1700 ms
+change_during_ack,duplex_unguarded,1200,heard_result,B,500 ms; latest=B
+change_during_ack,duplex_unguarded,2400,tool_done,A,
+change_during_ack,duplex_unguarded,2400,schedule_result,A,2400-2900 ms
+change_during_ack,duplex_unguarded,2400,heard_result,A,500 ms; latest=B
+change_during_ack,duplex_guarded,0,arrival,A,
+change_during_ack,duplex_guarded,0,accept,A,
+change_during_ack,duplex_guarded,0,schedule_ack,A,150-600 ms
+change_during_ack,duplex_guarded,0,tool_start,A,
+change_during_ack,duplex_guarded,150,heard_ack,A,150 ms; latest=A
+change_during_ack,duplex_guarded,300,arrival,B,
+change_during_ack,duplex_guarded,300,clear_audio,A,300 ms
+change_during_ack,duplex_guarded,300,accept,B,
+change_during_ack,duplex_guarded,300,schedule_ack,B,450-900 ms
+change_during_ack,duplex_guarded,300,tool_start,B,
+change_during_ack,duplex_guarded,450,heard_ack,B,450 ms; latest=B
+change_during_ack,duplex_guarded,1200,tool_done,B,
+change_during_ack,duplex_guarded,1200,schedule_result,B,1200-1700 ms
+change_during_ack,duplex_guarded,1200,heard_result,B,500 ms; latest=B
+change_during_ack,duplex_guarded,2400,tool_done,A,
+change_during_ack,duplex_guarded,2400,drop_stale_result,A,
+change_while_waiting,blocking,0,arrival,A,
+change_while_waiting,blocking,0,accept,A,
+change_while_waiting,blocking,0,schedule_ack,A,150-600 ms
+change_while_waiting,blocking,0,tool_start,A,
+change_while_waiting,blocking,150,heard_ack,A,450 ms; latest=A
+change_while_waiting,blocking,750,arrival,B,
+change_while_waiting,blocking,750,buffer_input,B,
+change_while_waiting,blocking,1600,tool_done,A,
+change_while_waiting,blocking,1600,schedule_result,A,1600-2100 ms
+change_while_waiting,blocking,1600,heard_result,A,500 ms; latest=B
+change_while_waiting,blocking,2100,accept,B,
+change_while_waiting,blocking,2100,schedule_ack,B,2250-2700 ms
+change_while_waiting,blocking,2100,tool_start,B,
+change_while_waiting,blocking,2250,heard_ack,B,450 ms; latest=B
+change_while_waiting,blocking,4000,tool_done,B,
+change_while_waiting,blocking,4000,schedule_result,B,4000-4500 ms
+change_while_waiting,blocking,4000,heard_result,B,500 ms; latest=B
+change_while_waiting,duplex_unguarded,0,arrival,A,
+change_while_waiting,duplex_unguarded,0,accept,A,
+change_while_waiting,duplex_unguarded,0,schedule_ack,A,150-600 ms
+change_while_waiting,duplex_unguarded,0,tool_start,A,
+change_while_waiting,duplex_unguarded,150,heard_ack,A,450 ms; latest=A
+change_while_waiting,duplex_unguarded,750,arrival,B,
+change_while_waiting,duplex_unguarded,750,accept,B,
+change_while_waiting,duplex_unguarded,750,schedule_ack,B,900-1350 ms
+change_while_waiting,duplex_unguarded,750,tool_start,B,
+change_while_waiting,duplex_unguarded,900,heard_ack,B,450 ms; latest=B
+change_while_waiting,duplex_unguarded,1600,tool_done,A,
+change_while_waiting,duplex_unguarded,1600,schedule_result,A,1600-2100 ms
+change_while_waiting,duplex_unguarded,1600,heard_result,A,500 ms; latest=B
+change_while_waiting,duplex_unguarded,2650,tool_done,B,
+change_while_waiting,duplex_unguarded,2650,schedule_result,B,2650-3150 ms
+change_while_waiting,duplex_unguarded,2650,heard_result,B,500 ms; latest=B
+change_while_waiting,duplex_guarded,0,arrival,A,
+change_while_waiting,duplex_guarded,0,accept,A,
+change_while_waiting,duplex_guarded,0,schedule_ack,A,150-600 ms
+change_while_waiting,duplex_guarded,0,tool_start,A,
+change_while_waiting,duplex_guarded,150,heard_ack,A,450 ms; latest=A
+change_while_waiting,duplex_guarded,750,arrival,B,
+change_while_waiting,duplex_guarded,750,accept,B,
+change_while_waiting,duplex_guarded,750,schedule_ack,B,900-1350 ms
+change_while_waiting,duplex_guarded,750,tool_start,B,
+change_while_waiting,duplex_guarded,900,heard_ack,B,450 ms; latest=B
+change_while_waiting,duplex_guarded,1600,tool_done,A,
+change_while_waiting,duplex_guarded,1600,drop_stale_result,A,
+change_while_waiting,duplex_guarded,2650,tool_done,B,
+change_while_waiting,duplex_guarded,2650,schedule_result,B,2650-3150 ms
+change_while_waiting,duplex_guarded,2650,heard_result,B,500 ms; latest=B
+rapid_changes,blocking,0,arrival,A,
+rapid_changes,blocking,0,accept,A,
+rapid_changes,blocking,0,schedule_ack,A,150-600 ms
+rapid_changes,blocking,0,tool_start,A,
+rapid_changes,blocking,150,heard_ack,A,450 ms; latest=A
+rapid_changes,blocking,400,arrival,B,
+rapid_changes,blocking,400,buffer_input,B,
+rapid_changes,blocking,850,arrival,C,
+rapid_changes,blocking,850,buffer_input,C,
+rapid_changes,blocking,2600,tool_done,A,
+rapid_changes,blocking,2600,schedule_result,A,2600-3100 ms
+rapid_changes,blocking,2600,heard_result,A,500 ms; latest=C
+rapid_changes,blocking,3100,accept,B,
+rapid_changes,blocking,3100,schedule_ack,B,3250-3700 ms
+rapid_changes,blocking,3100,tool_start,B,
+rapid_changes,blocking,3250,heard_ack,B,450 ms; latest=C
+rapid_changes,blocking,3800,tool_done,B,
+rapid_changes,blocking,3800,schedule_result,B,3800-4300 ms
+rapid_changes,blocking,3800,heard_result,B,500 ms; latest=C
+rapid_changes,blocking,4300,accept,C,
+rapid_changes,blocking,4300,schedule_ack,C,4450-4900 ms
+rapid_changes,blocking,4300,tool_start,C,
+rapid_changes,blocking,4450,heard_ack,C,450 ms; latest=C
+rapid_changes,blocking,5400,tool_done,C,
+rapid_changes,blocking,5400,schedule_result,C,5400-5900 ms
+rapid_changes,blocking,5400,heard_result,C,500 ms; latest=C
+rapid_changes,duplex_unguarded,0,arrival,A,
+rapid_changes,duplex_unguarded,0,accept,A,
+rapid_changes,duplex_unguarded,0,schedule_ack,A,150-600 ms
+rapid_changes,duplex_unguarded,0,tool_start,A,
+rapid_changes,duplex_unguarded,150,heard_ack,A,250 ms; latest=A
+rapid_changes,duplex_unguarded,400,arrival,B,
+rapid_changes,duplex_unguarded,400,clear_audio,A,200 ms
+rapid_changes,duplex_unguarded,400,accept,B,
+rapid_changes,duplex_unguarded,400,schedule_ack,B,550-1000 ms
+rapid_changes,duplex_unguarded,400,tool_start,B,
+rapid_changes,duplex_unguarded,550,heard_ack,B,300 ms; latest=B
+rapid_changes,duplex_unguarded,850,arrival,C,
+rapid_changes,duplex_unguarded,850,clear_audio,B,150 ms
+rapid_changes,duplex_unguarded,850,accept,C,
+rapid_changes,duplex_unguarded,850,schedule_ack,C,1000-1450 ms
+rapid_changes,duplex_unguarded,850,tool_start,C,
+rapid_changes,duplex_unguarded,1000,heard_ack,C,450 ms; latest=C
+rapid_changes,duplex_unguarded,1100,tool_done,B,
+rapid_changes,duplex_unguarded,1100,schedule_result,B,1450-1950 ms
+rapid_changes,duplex_unguarded,1450,heard_result,B,500 ms; latest=C
+rapid_changes,duplex_unguarded,1950,tool_done,C,
+rapid_changes,duplex_unguarded,1950,schedule_result,C,1950-2450 ms
+rapid_changes,duplex_unguarded,1950,heard_result,C,500 ms; latest=C
+rapid_changes,duplex_unguarded,2600,tool_done,A,
+rapid_changes,duplex_unguarded,2600,schedule_result,A,2600-3100 ms
+rapid_changes,duplex_unguarded,2600,heard_result,A,500 ms; latest=C
+rapid_changes,duplex_guarded,0,arrival,A,
+rapid_changes,duplex_guarded,0,accept,A,
+rapid_changes,duplex_guarded,0,schedule_ack,A,150-600 ms
+rapid_changes,duplex_guarded,0,tool_start,A,
+rapid_changes,duplex_guarded,150,heard_ack,A,250 ms; latest=A
+rapid_changes,duplex_guarded,400,arrival,B,
+rapid_changes,duplex_guarded,400,clear_audio,A,200 ms
+rapid_changes,duplex_guarded,400,accept,B,
+rapid_changes,duplex_guarded,400,schedule_ack,B,550-1000 ms
+rapid_changes,duplex_guarded,400,tool_start,B,
+rapid_changes,duplex_guarded,550,heard_ack,B,300 ms; latest=B
+rapid_changes,duplex_guarded,850,arrival,C,
+rapid_changes,duplex_guarded,850,clear_audio,B,150 ms
+rapid_changes,duplex_guarded,850,accept,C,
+rapid_changes,duplex_guarded,850,schedule_ack,C,1000-1450 ms
+rapid_changes,duplex_guarded,850,tool_start,C,
+rapid_changes,duplex_guarded,1000,heard_ack,C,450 ms; latest=C
+rapid_changes,duplex_guarded,1100,tool_done,B,
+rapid_changes,duplex_guarded,1100,drop_stale_result,B,
+rapid_changes,duplex_guarded,1950,tool_done,C,
+rapid_changes,duplex_guarded,1950,schedule_result,C,1950-2450 ms
+rapid_changes,duplex_guarded,1950,heard_result,C,500 ms; latest=C
+rapid_changes,duplex_guarded,2600,tool_done,A,
+rapid_changes,duplex_guarded,2600,drop_stale_result,A,

@@ -1,0 +1,13 @@
+scenario,policy,requests,heard_acks,mean_ack_ms,max_ack_ms,results_heard,stale_results,stale_results_dropped,audio_cleared_ms,obsolete_result_audio_ms
+single,blocking,1,1,150,150,1,0,0,0,0
+single,duplex_unguarded,1,1,150,150,1,0,0,0,0
+single,duplex_guarded,1,1,150,150,1,0,0,0,0
+change_during_ack,blocking,2,2,1450,2750,2,1,0,0,500
+change_during_ack,duplex_unguarded,2,2,150,150,2,1,0,300,500
+change_during_ack,duplex_guarded,2,2,150,150,1,0,1,300,0
+change_while_waiting,blocking,2,2,825,1500,2,1,0,0,500
+change_while_waiting,duplex_unguarded,2,2,150,150,2,1,0,0,500
+change_while_waiting,duplex_guarded,2,2,150,150,1,0,1,0,0
+rapid_changes,blocking,3,3,2200,3600,3,2,0,0,1000
+rapid_changes,duplex_unguarded,3,3,150,150,3,2,0,350,1000
+rapid_changes,duplex_guarded,3,3,150,150,1,0,2,350,0
