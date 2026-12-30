@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-172-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-173-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -16,7 +16,7 @@ Most smaller labs are **independent educational implementations** designed to ma
 
 - [Flagship RTX 3060 6 GB benchmarks](#flagship-rtx-3060-6-gb-benchmarks)
 - [Start here: 3-lab foundations path](#start-here-for-a-three-lab-learning-path)
-- [Research labs (157 total)](#research-labs)
+- [Research labs (173 total)](#research-labs)
   - [Hardware benchmarks & leaderboards (OCR, ASR & RAG)](#hardware-benchmarks-and-leaderboards-ocr-asr-and-rag)
   - [AI agents, safety, evaluation & systems](#ai-agents-safety-and-systems)
   - [Model architectures & representation learning](#model-architectures-and-representation-learning)
@@ -38,6 +38,7 @@ Measured end-to-end on a single consumer laptop GPU (**NVIDIA RTX 3060 6 GB**, `
 | **ASR & Audio Understanding** | **30 models · 11 architectures · 2,880 runs** | Audio-LLMs sweep Top 4: `#1 Qwen3-ASR-1.7B` (`3.98%` WER), `#2 Granite-Speech-3.3-2B NF4` (`4.31%`), `#3 Fun-ASR-Nano-2512` (`4.88%`), `#4 Voxtral-Mini-3B NF4` (`5.12%`). | [ASR Leaderboard](./asr_benchmark_lab) |
 | **Embeddings, Hybrid RRF & Rerankers** | **12 retrievers · 11 RRF pairs · 3 rerankers** | Two-stage `bge-large-en-v1.5 → bge-reranker-v2-m3` reaches **`0.9867` R@1 (`74/75` #1) / `0.9951` NDCG@10**; exposes why naive unweighted RRF hurts all 11/11 dense models. | [RAG Leaderboard](./embedding_benchmark_lab) |
 | **Small Agent Continual Learning** | **8 arms · 2 models (`LFM2.5-1.2B`, `Qwen3.5-0.8B`)** | Unbalanced LoRA collapses abstention (`50% → 0%` on Qwen, `25–100%` overcall); **`lora_balanced`** achieves `100%` abstain, `91.7–100%` probe, and `100%` transfer in `≤2.45 GiB` VRAM (`2.4×` fewer prompt tokens than retrieval). | [Agent Results](./small-agent-learning-lab/results/RESULTS.md) |
+| **Tool-Calling & Strict JSON** | **8 models (`0.8B–4B`) · 5 regimes · 400 tasks** | **`Qwen3-1.7B` (BF16)** wins capability (`90.0%` strict, `100%` on all 4 tool/JSON regimes) but suffers `40%` prompt-injection hijack; **`Phi-4-mini` (NF4)** wins safety (`90%`, `0%` hijack) while emitting only `28%` raw un-fenced JSON (`98%` fence-stripped). | [Tool-Calling Leaderboard](./tool_calling_benchmark_lab) |
 
 ## Start here for a three-lab learning path
 
@@ -78,6 +79,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [dots.ocr (3B 4-Bit NF4) Lab & 21-Lab Master Leaderboard](./dots_ocr_lab) | MIT-licensed single-pass JSON layout+OCR specialist (`1.2B` custom ViT + `1.5B` Qwen2.5, `3.23 GiB` VRAM, `264/264` runs on RTX 3060 6 GB): diagnoses & fixes a silent `transformers 5.x` meta-init bug overwriting non-persistent `VisionRotaryEmbedding.inv_freq` with `N(0,0.02)` noise (`0% → 100%` recall!), achieves **`192/192` `ParseOK` & `100%` recall across all 7 categories** in `layout` mode (eliminating `prompt_ocr`'s header-stripping trap), and houses the complete **21-lab / 26-model / 4,772-run** RTX 3060 6 GB Master Leaderboard. |
 | [RTX 3060 6 GB ASR & Audio Understanding Leaderboard (30 Models, 2,880 Runs)](./asr_benchmark_lab) | Standardized 6-failure-mode real-speech ASR suite (`clean_read`, `noisy_5db`, `telephone_8k`, `overlap_speech`, `earnings_jargon`, `long_form_ts`) across **30 open-weight models / 11 architectures** (`27.1M → 4.7B`, `2,880/2,880` measured RTX 3060 runs): Audio-LLMs sweep the entire Top 4 (`#1 Qwen3-ASR-1.7B` `3.98%`, `#2 Granite-Speech-3.3-2B NF4` `4.31%` in `2.47 GB`, `#3 Fun-ASR-Nano-2512` SenseVoice+Qwen3 `4.88%` in `2.27 GB` & `9.76%` 5 dB noise, `#4 Voxtral-Mini-3B NF4` `5.12%`) plus offline vs 12.5 Hz streaming `Voxtral-Mini-4B-Realtime` (`5.77%`, `1.1×` RT), 5-way NVIDIA FastConformer grand slam (`Canary-1B-v2`, `Parakeet-CTC/RNNT/TDT-v2/v3`), complete 9-model Whisper scaling/distillation & CT2+VAD shootouts (`Faster-Whisper-Turbo+VAD` `267 ms` word drift & `1.51 GB` VRAM), Meta `SeamlessM4T-v2-Large` & `MMS-1B-All`, `716×` RT / `316 J/hr` `Wav2Vec2-Base-960h` pure-CTC record, and `600 MiB` `Moonshine-Tiny` edge winner. |
 | [RTX 3060 6 GB Embedding, Hybrid RRF & Reranker Leaderboard](./embedding_benchmark_lab) | Completes the **OCR + ASR + RAG** RTX 3060 6 GB trilogy on a deterministic 5-regime suite (`120` docs, `75` queries): **12 first-stage retrievers** (`BM25` + 11 dense GPU models: `bge-small/base/large`, `e5-small/base/large`, `bge-m3`, `gte-modernbert-base`, `nomic-embed-text-v1.5`, `Qwen3-Embedding-0.6B`, `all-MiniLM-L6-v2`), **11 Hybrid RRF pairings + weighted sweep**, **Matryoshka `768→64d` ablation**, and **3 cross-encoder rerankers**. Two-stage `bge-large-en-v1.5 → bge-reranker-v2-m3` hits **`0.9867` R@1 (`74/75` #1) / `0.9951` NDCG@10**; exposes why naive unweighted RRF hurt all 11/11 dense models and fixes a `transformers 5.x` `NomicBertModel` `get_extended_attention_mask` bug. |
+| [RTX 3060 6 GB Tool-Calling & Strict JSON Leaderboard](./tool_calling_benchmark_lab) | New **8-model (`0.8B–4B`), 5-regime, 400-task** benchmark (`single_tool`, `multi_tool_parallel`, `multi_step_chain`, `strict_json_schema`, `abstention_and_safety`): **`Qwen3-1.7B` BF16** tops capability at **`90.0%` strict** (`100%` across all 4 tool/JSON regimes) but has `40%` prompt-injection hijack; **`Phi-4-mini` NF4** tops safety (`90%`, `0%` hijack) while exposing a `70 pp` markdown-fence tax (`28%` raw vs `98%` fence-stripped JSON); proves BF16 `1.5–1.7B` beats NF4 `3–4B` on both accuracy and speed. |
 
 ### AI agents, safety, and systems
 
@@ -468,6 +470,7 @@ Deep-Learning-Implementations/
 ├── swift-qwen4-local-lab/
 ├── swiglu_from_scratch_lab/
 ├── timesfm3_forecasting_lab/
+├── tool_calling_benchmark_lab/
 ├── trapman-deception-lab/
 ├── trillion_moe_serving_lab/
 ├── two-kb-token-lab/

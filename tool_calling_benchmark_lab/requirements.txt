@@ -1,0 +1,6 @@
+torch>=2.5
+transformers>=5.0
+accelerate>=1.0
+bitsandbytes>=0.45
+jsonschema>=4.23
+matplotlib>=3.9
