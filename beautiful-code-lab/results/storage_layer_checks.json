@@ -1,0 +1,62 @@
+[
+  {
+    "db_constraints": false,
+    "case": "valid",
+    "persisted": true
+  },
+  {
+    "db_constraints": false,
+    "case": "wrong_tenant",
+    "persisted": true
+  },
+  {
+    "db_constraints": false,
+    "case": "negative_amount",
+    "persisted": true
+  },
+  {
+    "db_constraints": false,
+    "case": "over_limit",
+    "persisted": true
+  },
+  {
+    "db_constraints": false,
+    "case": "bad_currency",
+    "persisted": true
+  },
+  {
+    "db_constraints": false,
+    "case": "boolean_amount",
+    "persisted": true
+  },
+  {
+    "db_constraints": true,
+    "case": "valid",
+    "persisted": true
+  },
+  {
+    "db_constraints": true,
+    "case": "wrong_tenant",
+    "persisted": true
+  },
+  {
+    "db_constraints": true,
+    "case": "negative_amount",
+    "persisted": false
+  },
+  {
+    "db_constraints": true,
+    "case": "over_limit",
+    "persisted": false
+  },
+  {
+    "db_constraints": true,
+    "case": "bad_currency",
+    "persisted": false
+  },
+  {
+    "db_constraints": true,
+    "case": "boolean_amount",
+    "persisted": true
+  }
+]

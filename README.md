@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-163-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-164-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -125,6 +125,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Mini Research-Agent Lab](./research_agent_lab) | Mini-Frontier-Lab-inspired controlled hyperparameter search over a 108-config grid on RTX 3060 6 GB (3 paired seeds, `qwen2.5:3b` via Ollama): `local` (`2.3289`) and `explore` (`2.3326`) beat `random` (`2.3430`) and `agent` (`2.3549`, `72.7%` fallback rate), with full logs, plot, and `3/3` tests. |
 | [Small Agent Continual Learning Lab](./small-agent-learning-lab) | 8-arm continual learning & tool-use harness (`frozen`, `retry`, `notes`, `retrieve_teach/judge`, `lora_teach/judge/balanced`) on RTX 3060 6 GB (`LFM2.5-1.2B-Instruct` & `Qwen3.5-0.8B`, `1.73–2.45 GiB` VRAM): unbalanced LoRA collapses abstention (`50% → 0%` on Qwen, `25–100%` overcall), while `lora_balanced` hits **`100%` abstain / `91.7–100%` probe / `100%` transfer** at `2.4×` fewer prompt tokens than retrieval. |
 | [Agent Skill Evaluation Lab](./agent-skill-eval-lab) | Pure Python stdlib mock-agent skill-evaluation harness (`48` stratified cases × `4` paired policies = `192` runs): shows how `stale_skill` matches `baseline`'s `50%` aggregate pass rate while masking `+12` v1 gains / `-12` v2 regressions (`v2=0%`), and how `verbose_skill` inflates ops `+83%` (`11.0` vs `6.0`) for identical `100%` pass rate, with `5/5` tests. |
+| [Beautiful Code Lab: An Invariant Is Stronger Than an Instruction](./beautiful-code-lab) | Pure Python + SQLite multi-tenant order-writer lab (`3` architectures × `18` checks = `54` runs): `scattered` leaks `5/15` invalid writes across `3` SQL sites vs `0/15` for `centralized` (`1` write boundary), plus direct SQLite `CHECK` fault-injection showing partial defense-in-depth (`3/5` blocked; tenant & boolean coercion unblocked) and `6/6` tests. |
 
 ### Model architectures and representation learning
 
@@ -307,6 +308,7 @@ Deep-Learning-Implementations/
 ├── asr_benchmark_lab/
 ├── attention-lab/
 ├── autoencoder-guided-lab/
+├── beautiful-code-lab/
 ├── benchmark_auditing_lab/
 ├── black_hole_bomb_lab/
 ├── bonsai-ternary-lab/

@@ -1,0 +1,29 @@
+{
+  "scattered": {
+    "cases": 18,
+    "passed": 13,
+    "valid_cases": 3,
+    "valid_written": 3,
+    "invalid_cases": 15,
+    "invalid_persisted": 5,
+    "insert_sites": 3
+  },
+  "centralized": {
+    "cases": 18,
+    "passed": 18,
+    "valid_cases": 3,
+    "valid_written": 3,
+    "invalid_cases": 15,
+    "invalid_persisted": 0,
+    "insert_sites": 1
+  },
+  "centralized_with_constraints": {
+    "cases": 18,
+    "passed": 18,
+    "valid_cases": 3,
+    "valid_written": 3,
+    "invalid_cases": 15,
+    "invalid_persisted": 0,
+    "insert_sites": 1
+  }
+}
