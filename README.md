@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-165-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-166-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -225,6 +225,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [World Models vs Pixel Prediction (JEPA)](./world-models-jepa-lab) | Latent-state transition learning, irreducible pixel entropy vs predictable dynamics, and action-conditioned planning without generative video decoders. |
 | [From Demonstrations to Deployment: Physical AI Lab](./physical_ai_deployment_lab) | 2D ridge behavioral cloning, actuator clamping, and closed-loop feedback recovery vs open-loop replay under mid-rollout perturbations. |
 | [Chronos-3 Text-Conditioned Forecasting Lab](./chronos-3-article-and-companion-lab) | 12-fold rolling restaurant demand forecasting under `no_note`, `correct_note`, and `wrong_note` calendar arms comparing OLS reference (`38.28 → 8.98` concert-day MAE) vs Amazon Chronos-3 Tiny (`35.67 → 10.50` MAE, `83.3%` coverage) with full article and saved artifacts. |
+| [LoopRL Feedback and Test-Time Scaling Lab](./looprl-feedback-lab) | Pure Python stdlib companion to *LoopRL* (`arXiv:2612.32382`): context-selection filter (`accuracy <= 0.5`, `1 < diversity <= 4`), 4-action group-relative policy update (`0.0` advantage on constant-reward groups vs `0.250 → 0.308` on mixed), 20k-trial `k=8` Monte Carlo comparing independent vs correlated errors (`89.8%` vs `68.1%` plurality, `98.3%` vs `75.7%` mixed groups), and `11/11` tests. |
 
 ### Physics, quantum systems, and scientific computing
 
@@ -384,6 +385,7 @@ Deep-Learning-Implementations/
 ├── local-llm-economics-lab/
 ├── local-rag-1000-lab/
 ├── looped-transformers-lab/
+├── looprl-feedback-lab/
 ├── lora_companion_lab/
 ├── lorenz_manifolds_lab/
 ├── maya_option_order_lab/

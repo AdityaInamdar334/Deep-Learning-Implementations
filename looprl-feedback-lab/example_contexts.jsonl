@@ -1,0 +1,11 @@
+{"problem_id": "A", "loop": 1, "target": "2", "answers": ["1", "1", "1", "2", "1", "2", "3", "1"]}
+{"problem_id": "A", "loop": 3, "target": "2", "answers": ["1", "2", "2", "3", "1", "2", "3", "1"]}
+{"problem_id": "A", "loop": 4, "target": "2", "answers": ["2", "2", "2", "2", "2", "2", "2", "2"]}
+{"problem_id": "B", "loop": 2, "target": "5", "answers": ["4", "4", "4", "4", "4", "4", "4", "4"]}
+{"problem_id": "B", "loop": 4, "target": "5", "answers": ["4", "6", "4", "6", "4", "6", "4", "6"]}
+{"problem_id": "C", "loop": 3, "target": "1/2", "answers": [".5", "1/2", "0.50", "1/2", "0.5", "0.5", "1/2", "0.50"]}
+{"problem_id": "C", "loop": 4, "target": "1/2", "answers": ["0.5", "0.5", "0.5", "0.5", "0.5", "0.5", "0.5", "0.5"]}
+{"problem_id": "D", "loop": 1, "target": "9", "answers": ["8", "9", "8", "10", "9", "8", "8", "10"]}
+{"problem_id": "D", "loop": 4, "target": "9", "answers": ["1", "2", "3", "4", "5", "6", "7", "8"]}
+{"problem_id": "E", "loop": 1, "target": "3", "answers": ["2", "2", "2", "2", "2", "2", "2", "2"]}
+{"problem_id": "E", "loop": 4, "target": "3", "answers": ["3", "3", "3", "3", "3", "2", "4", "2"]}

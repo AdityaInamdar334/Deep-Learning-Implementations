@@ -1,0 +1,4 @@
+mode,k,trials,seed,candidate_accuracy,oracle_pass_at_k,plurality_accuracy,mixed_reward_group_rate
+independent_one_wrong,8,20000,42,0.599425,0.9992,0.710275,0.98445
+independent_diverse,8,20000,42,0.59869375,0.9994,0.898025,0.98285
+correlated_diverse,8,20000,42,0.6000125,0.972,0.6809125,0.7573

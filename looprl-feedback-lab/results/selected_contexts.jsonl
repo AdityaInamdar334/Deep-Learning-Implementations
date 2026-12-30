@@ -1,0 +1,3 @@
+{"problem_id": "A", "loop": 3, "target": "2", "answers": ["1", "2", "2", "3", "1", "2", "3", "1"], "accuracy": 0.375, "diversity": 3}
+{"problem_id": "B", "loop": 4, "target": "5", "answers": ["4", "6", "4", "6", "4", "6", "4", "6"], "accuracy": 0.0, "diversity": 2}
+{"problem_id": "D", "loop": 1, "target": "9", "answers": ["8", "9", "8", "10", "9", "8", "8", "10"], "accuracy": 0.25, "diversity": 3}

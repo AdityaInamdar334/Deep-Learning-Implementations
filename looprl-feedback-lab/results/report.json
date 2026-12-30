@@ -1,0 +1,222 @@
+{
+  "contexts": 11,
+  "problems": 5,
+  "selected": [
+    {
+      "problem_id": "A",
+      "loop": 3,
+      "accuracy": 0.375,
+      "diversity": 3
+    },
+    {
+      "problem_id": "B",
+      "loop": 4,
+      "accuracy": 0.0,
+      "diversity": 2
+    },
+    {
+      "problem_id": "D",
+      "loop": 1,
+      "accuracy": 0.25,
+      "diversity": 3
+    }
+  ],
+  "toy_updates": {
+    "one_wrong_mode": {
+      "actions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rewards": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "correct_probability_before": 0.25,
+      "correct_probability_after": 0.25,
+      "logits_after": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "diverse_wrong": {
+      "actions": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "rewards": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "correct_probability_before": 0.25,
+      "correct_probability_after": 0.25,
+      "logits_after": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "mixed": {
+      "actions": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        2,
+        3
+      ],
+      "rewards": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "advantages": [
+        1.7320507675688783,
+        -0.5773502558562927,
+        -0.5773502558562927,
+        1.7320507675688783,
+        -0.5773502558562927,
+        -0.5773502558562927,
+        -0.5773502558562927,
+        -0.5773502558562927
+      ],
+      "correct_probability_before": 0.25,
+      "correct_probability_after": 0.307811413352605,
+      "logits_after": [
+        0.21650634594610976,
+        -0.1082531729730549,
+        -0.0721687819820366,
+        -0.0360843909910183
+      ]
+    },
+    "all_correct": {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rewards": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "correct_probability_before": 0.25,
+      "correct_probability_after": 0.25,
+      "logits_after": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "simulation": [
+    {
+      "mode": "independent_one_wrong",
+      "k": 8,
+      "trials": 20000,
+      "seed": 42,
+      "candidate_accuracy": 0.599425,
+      "oracle_pass_at_k": 0.9992,
+      "plurality_accuracy": 0.710275,
+      "mixed_reward_group_rate": 0.98445
+    },
+    {
+      "mode": "independent_diverse",
+      "k": 8,
+      "trials": 20000,
+      "seed": 42,
+      "candidate_accuracy": 0.59869375,
+      "oracle_pass_at_k": 0.9994,
+      "plurality_accuracy": 0.898025,
+      "mixed_reward_group_rate": 0.98285
+    },
+    {
+      "mode": "correlated_diverse",
+      "k": 8,
+      "trials": 20000,
+      "seed": 42,
+      "candidate_accuracy": 0.6000125,
+      "oracle_pass_at_k": 0.972,
+      "plurality_accuracy": 0.6809125,
+      "mixed_reward_group_rate": 0.7573
+    }
+  ],
+  "independent_theory": {
+    "pass_at_8": 0.99934464,
+    "mixed_group": 0.9825484800000001
+  }
+}
