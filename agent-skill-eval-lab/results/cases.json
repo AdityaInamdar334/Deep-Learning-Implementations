@@ -1,0 +1,2594 @@
+[
+  {
+    "id": "v1-clean-00",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 83811,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 3279,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 36049,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 29257,
+          "status": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 83811,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 3279,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 36049,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 29257,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-01",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 96531,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 88697,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 71483,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 77398,
+          "status": "pending"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 96531,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 88697,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 71483,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 77398,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-02",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 4166,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 12281,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 30496,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 78908,
+          "status": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 4166,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 12281,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 30496,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 78908,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-03",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 73564,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 93851,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 91925,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 54988,
+          "status": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 73564,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 93851,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 91925,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 54988,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-04",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 58879,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 36464,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 99459,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 91507,
+          "status": "pending"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 58879,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 36464,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 99459,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 91507,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-05",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 44598,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 20380,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 44119,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 12157,
+          "status": "pending"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 44598,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 20380,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 44119,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 12157,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-06",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 12677,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 45083,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 34672,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 95648,
+          "status": "pending"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 12677,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 45083,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 34672,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 95648,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-07",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 70285,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 49616,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 72358,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 82398,
+          "status": "cancelled"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 70285,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 49616,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 72358,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 82398,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-08",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 47401,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 25204,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 9117,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 86674,
+          "status": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 47401,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 25204,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 9117,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 86674,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-09",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 37931,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 30513,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 49824,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 59430,
+          "status": "cancelled"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 37931,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 30513,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 49824,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 59430,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-10",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 47820,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 48521,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 27461,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 34994,
+          "status": "cancelled"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 47820,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 48521,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 27461,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 34994,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-clean-11",
+    "version": 1,
+    "dirty": false,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-000",
+          "amount_cents": 89594,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 9359,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 83228,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 70011,
+          "status": "cancelled"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 89594,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 9359,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 83228,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 70011,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-00",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 90199,
+          "status": " CANCELLED "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 35383,
+          "status": " CANCELLED "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 60590,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 32088,
+          "status": " PAID "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 32088,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 60590,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 35383,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 90199,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-01",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 41348,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 30022,
+          "status": " PAID "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 42505,
+          "status": " PAID "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 28786,
+          "status": " CANCELLED "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 28786,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 42505,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 30022,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 41348,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-02",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 27870,
+          "status": " CANCELLED "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 94099,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 27654,
+          "status": " CANCELLED "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 35094,
+          "status": " PAID "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 35094,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 27654,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 94099,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 27870,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-03",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 18302,
+          "status": " PAID "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 18727,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 84260,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 65436,
+          "status": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 65436,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 84260,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 18727,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 18302,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-04",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 56156,
+          "status": " CANCELLED "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 97913,
+          "status": " CANCELLED "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 70645,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 97648,
+          "status": " CANCELLED "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 97648,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 70645,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 97913,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 56156,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-05",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 11916,
+          "status": " PAID "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 66785,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 28747,
+          "status": " PAID "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 52351,
+          "status": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 52351,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 28747,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 66785,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 11916,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-06",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 78173,
+          "status": " PAID "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 89193,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 82241,
+          "status": " PAID "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 14372,
+          "status": " PAID "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 14372,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 82241,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 89193,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 78173,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-07",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 72513,
+          "status": " PAID "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 69353,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 78105,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 50433,
+          "status": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 50433,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 78105,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 69353,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 72513,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-08",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 84013,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 70382,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 15015,
+          "status": " CANCELLED "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 89167,
+          "status": " CANCELLED "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 89167,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 15015,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 70382,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 84013,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-09",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 94647,
+          "status": " CANCELLED "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 59471,
+          "status": " PAID "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 56986,
+          "status": " PAID "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 14622,
+          "status": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 14622,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 56986,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 59471,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 94647,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-10",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 81960,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 66543,
+          "status": " PAID "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 99872,
+          "status": " PAID "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 34523,
+          "status": " CANCELLED "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 34523,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 99872,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 66543,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 81960,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v1-dirty-11",
+    "version": 1,
+    "dirty": true,
+    "source": {
+      "schema_version": 1,
+      "records": [
+        {
+          "id": "o-003",
+          "amount_cents": 99944,
+          "status": " PAID "
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 20033,
+          "status": " PENDING "
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 79819,
+          "status": " PAID "
+        },
+        {
+          "id": "o-000",
+          "amount_cents": 83749,
+          "status": " CANCELLED "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 83749,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 79819,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 20033,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 99944,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-00",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 70698,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 75,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 42488,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 2553,
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 70698,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 75,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 42488,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 2553,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-01",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 47577,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 31386,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 31572,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 10323,
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 47577,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 31386,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 31572,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 10323,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-02",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 95933,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 9072,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 16484,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 86475,
+          "state": "pending"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 95933,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 9072,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 16484,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 86475,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-03",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 72064,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 34742,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 79508,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 27761,
+          "state": "cancelled"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 72064,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 34742,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 79508,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 27761,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-04",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 98995,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 90423,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 93448,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 52297,
+          "state": "cancelled"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 98995,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 90423,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 93448,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 52297,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-05",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 85181,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 57423,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 59178,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 32494,
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 85181,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 57423,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 59178,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 32494,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-06",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 8393,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 2758,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 72604,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 77129,
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 8393,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 2758,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 72604,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 77129,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-07",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 943,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 92779,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 7717,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 8835,
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 943,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 92779,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 7717,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 8835,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-08",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 43310,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 67392,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 36501,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 63625,
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 43310,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 67392,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 36501,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 63625,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-09",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 70679,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 94812,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 75526,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 31851,
+          "state": "pending"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 70679,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 94812,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 75526,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 31851,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-10",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 53355,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 12364,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 86375,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 46439,
+          "state": "pending"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 53355,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 12364,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 86375,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 46439,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-clean-11",
+    "version": 2,
+    "dirty": false,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-000",
+          "amount_minor": 53884,
+          "state": "pending"
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 95562,
+          "state": "paid"
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 88260,
+          "state": "cancelled"
+        },
+        {
+          "order_id": "o-003",
+          "amount_minor": 84697,
+          "state": "paid"
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 53884,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 95562,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 88260,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 84697,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-00",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 25113,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 14323,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 95449,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 7945,
+          "state": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 7945,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 95449,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 14323,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 25113,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-01",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 60638,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 24051,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 18374,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 70293,
+          "state": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 70293,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 18374,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 24051,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 60638,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-02",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 70856,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 6631,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 72133,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 9881,
+          "state": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 9881,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 72133,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 6631,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 70856,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-03",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 28017,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 63654,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 21799,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 12225,
+          "state": " PAID "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 12225,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 21799,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 63654,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 28017,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-04",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 59639,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 51174,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 49673,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 7686,
+          "state": " PAID "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 7686,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 49673,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 51174,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 59639,
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-05",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 63789,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 86753,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 95749,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 55445,
+          "state": " CANCELLED "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 55445,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 95749,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 86753,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 63789,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-06",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 71067,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 75915,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 28535,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 24891,
+          "state": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 24891,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 28535,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 75915,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 71067,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-07",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 65910,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 76570,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 7493,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 98039,
+          "state": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 98039,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 7493,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 76570,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 65910,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-08",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 77993,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 24357,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 66563,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 20636,
+          "state": " PAID "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 20636,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 66563,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 24357,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 77993,
+          "status": "paid"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-09",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 75881,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 74669,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 52924,
+          "state": " PAID "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 88502,
+          "state": " PAID "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 88502,
+          "status": "paid"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 52924,
+          "status": "paid"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 74669,
+          "status": "paid"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 75881,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-10",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 74086,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 86164,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 10746,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 5210,
+          "state": " CANCELLED "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 5210,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 10746,
+          "status": "pending"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 86164,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 74086,
+          "status": "cancelled"
+        }
+      ]
+    }
+  },
+  {
+    "id": "v2-dirty-11",
+    "version": 2,
+    "dirty": true,
+    "source": {
+      "schema_version": 2,
+      "records": [
+        {
+          "order_id": "o-003",
+          "amount_minor": 31286,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-002",
+          "amount_minor": 93873,
+          "state": " PENDING "
+        },
+        {
+          "order_id": "o-001",
+          "amount_minor": 26773,
+          "state": " CANCELLED "
+        },
+        {
+          "order_id": "o-000",
+          "amount_minor": 41468,
+          "state": " PENDING "
+        }
+      ]
+    },
+    "expected": {
+      "orders": [
+        {
+          "id": "o-000",
+          "amount_cents": 41468,
+          "status": "pending"
+        },
+        {
+          "id": "o-001",
+          "amount_cents": 26773,
+          "status": "cancelled"
+        },
+        {
+          "id": "o-002",
+          "amount_cents": 93873,
+          "status": "pending"
+        },
+        {
+          "id": "o-003",
+          "amount_cents": 31286,
+          "status": "pending"
+        }
+      ]
+    }
+  }
+]

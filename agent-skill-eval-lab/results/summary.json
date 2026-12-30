@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "passed": 24,
+    "total": 48,
+    "pass_rate": 0.5,
+    "gains": 0,
+    "regressions": 0,
+    "net_delta_pp": 0.0,
+    "mean_operations": 4.0,
+    "mean_success_operations": 4.0,
+    "v1_pass_rate": 0.5,
+    "v2_pass_rate": 0.5
+  },
+  "stale_skill": {
+    "passed": 24,
+    "total": 48,
+    "pass_rate": 0.5,
+    "gains": 12,
+    "regressions": 12,
+    "net_delta_pp": 0.0,
+    "mean_operations": 3.5,
+    "mean_success_operations": 5.0,
+    "v1_pass_rate": 1.0,
+    "v2_pass_rate": 0.0
+  },
+  "version_aware": {
+    "passed": 48,
+    "total": 48,
+    "pass_rate": 1.0,
+    "gains": 24,
+    "regressions": 0,
+    "net_delta_pp": 50.0,
+    "mean_operations": 6.0,
+    "mean_success_operations": 6.0,
+    "v1_pass_rate": 1.0,
+    "v2_pass_rate": 1.0
+  },
+  "verbose_skill": {
+    "passed": 48,
+    "total": 48,
+    "pass_rate": 1.0,
+    "gains": 24,
+    "regressions": 0,
+    "net_delta_pp": 50.0,
+    "mean_operations": 11.0,
+    "mean_success_operations": 11.0,
+    "v1_pass_rate": 1.0,
+    "v2_pass_rate": 1.0
+  }
+}
