@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-173-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-174-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -220,6 +220,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Angle-Scheduled Muon: Scale-Invariant Optimization Lab](./angle-scheduled-muon-lab) | CPU NumPy companion to *Angle-Scheduled Muon* (`arXiv:2612.34357`, `27` runs: scales `1/4/16` × `3` rules × `3` seeds, exact thin-SVD polar direction): `fixed` degrades `9,209×` (`7.79e-5` → `0.7176`) while `asm` (`1.91e-4`) and `asm_decay` (`2.02e-5`) stay exactly scale-invariant across all scales, with `9/9` tests. |
 | [Looped ConvNet Teaching Lab](./looped-convnet-lab) | CPU NumPy companion to *Looped Vision Models* (`arXiv:2612.37755`, `3` seeds on 13×13 center-readout reach task): weight-tied `shared3` (`11` params, `3` passes) expands receptive field to hit `100.0%` acc (`0.0297` loss), matching unshared `independent3` (`29` params, `0.0298`) vs `50.0%` chance for `single` (`11` params), with `5/5` tests. |
 | [Slice-Aware MoE Expert Locality Lab](./moe-slice-lab) | Pure Python stdlib companion to *Efficient Serving of LLM Agents on MoE Models* (`arXiv:2612.44757`, `64` experts, `top_k=4`, `16`-expert cache, `3` seeds): at `0.9` locality, `slice_local` lifts cache hit rate `41.8% → 91.9%` and cuts offloaded reads `3.6–6.6×` (`1.53 → 0.31` reads/tok at batch `16`) vs flat `25%` on zero-locality control, with `6/6` tests. |
+| [Think Long, Read Once: Attention Dilution Lab](./think-long-read-once-lab) | CPU NumPy companion to Fang et al. (`arXiv:2612.46915`, `1,024` positions × `3,000` trials): softmax target mass plunges `89.45% → 3.14%` from `4` to `1,023` competitors while staying `96.27%` top-1, temperature sharpening (`β=8`) amplifies right winners (`99.97%`) and wrong winners (`0.03%`), plus 2D Q/K alignment, optional Ollama runner, and `8/8` tests. |
 
 ### Learning, memory, and forecasting
 
@@ -469,6 +470,7 @@ Deep-Learning-Implementations/
 ├── superfluid_helium_lab/
 ├── swift-qwen4-local-lab/
 ├── swiglu_from_scratch_lab/
+├── think-long-read-once-lab/
 ├── timesfm3_forecasting_lab/
 ├── tool_calling_benchmark_lab/
 ├── trapman-deception-lab/
