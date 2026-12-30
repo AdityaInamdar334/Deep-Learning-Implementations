@@ -1,0 +1,101 @@
+{
+  "identity": [
+    {
+      "seed": 42,
+      "tokens": 4096,
+      "layers": 8,
+      "packed_bytes": 262144,
+      "raw_uint8_bytes": 524288,
+      "logit_max_abs_error": 2.220446049250313e-15,
+      "output_max_abs_error": 8.881784197001252e-16,
+      "output_relative_l2_error": 1.3355438070903427e-15
+    },
+    {
+      "seed": 43,
+      "tokens": 4096,
+      "layers": 8,
+      "packed_bytes": 262144,
+      "raw_uint8_bytes": 524288,
+      "logit_max_abs_error": 2.220446049250313e-15,
+      "output_max_abs_error": 1.6653345369377348e-15,
+      "output_relative_l2_error": 1.3545337171177691e-15
+    },
+    {
+      "seed": 44,
+      "tokens": 4096,
+      "layers": 8,
+      "packed_bytes": 262144,
+      "raw_uint8_bytes": 524288,
+      "logit_max_abs_error": 1.7763568394002505e-15,
+      "output_max_abs_error": 9.992007221626409e-16,
+      "output_relative_l2_error": 1.0679591621663192e-15
+    }
+  ],
+  "pca": [
+    {
+      "seed": 42,
+      "correlated": {
+        "pca_relative_error": 0.02958181977803307,
+        "pca_int4_relative_error": 0.14273256421854116
+      },
+      "independent": {
+        "pca_relative_error": 0.9681242673623778,
+        "pca_int4_relative_error": 0.9695467188100652
+      }
+    },
+    {
+      "seed": 43,
+      "correlated": {
+        "pca_relative_error": 0.029265699212736026,
+        "pca_int4_relative_error": 0.142317775623585
+      },
+      "independent": {
+        "pca_relative_error": 0.9686105638395924,
+        "pca_int4_relative_error": 0.9699164316194457
+      }
+    },
+    {
+      "seed": 44,
+      "correlated": {
+        "pca_relative_error": 0.02917717916495581,
+        "pca_int4_relative_error": 0.14212135439377957
+      },
+      "independent": {
+        "pca_relative_error": 0.9689773604074993,
+        "pca_int4_relative_error": 0.9702171749572159
+      }
+    }
+  ],
+  "capacity": {
+    "Qwen3-0.6B": {
+      "bf16_bytes_per_token": 114688,
+      "packed_bytes_per_old_token": 2048,
+      "raw_compression": 56.0,
+      "full_bf16_32k_bytes": 3670016000,
+      "hybrid_32k_bytes": 80404480,
+      "hybrid_compression": 45.6444218033622,
+      "bf16_layer_read_bytes": 4096,
+      "sector_two_pass_read_bytes": 1536
+    },
+    "Qwen3-4B": {
+      "bf16_bytes_per_token": 147456,
+      "packed_bytes_per_old_token": 2048,
+      "raw_compression": 72.0,
+      "full_bf16_32k_bytes": 4718592000,
+      "hybrid_32k_bytes": 84729856,
+      "hybrid_compression": 55.689838538141736,
+      "bf16_layer_read_bytes": 4096,
+      "sector_two_pass_read_bytes": 1536
+    },
+    "Llama-3.1-8B-Instruct": {
+      "bf16_bytes_per_token": 131072,
+      "packed_bytes_per_old_token": 2048,
+      "raw_compression": 64.0,
+      "full_bf16_32k_bytes": 4194304000,
+      "hybrid_32k_bytes": 82567168,
+      "hybrid_compression": 50.79869034626451,
+      "bf16_layer_read_bytes": 4096,
+      "sector_two_pass_read_bytes": 1536
+    }
+  }
+}
