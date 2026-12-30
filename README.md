@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-166-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-167-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -212,6 +212,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [KV Quantization: Same Bits, Different Grouping](./kv-quantization-lab) | Groupwise 2/4/8-bit KV bit-packing & dequantization (`10` seeds, identical `48 KiB` 4-bit budget = `2.67×` vs FP16): asymmetric `K-channel / V-token` cuts relative attention-output L2 error `3.90×` (`52.60%` → `13.48%`, KL `0.0928` → `0.0084`, top-1 `57.8%` → `86.9%`) on structured outliers vs flat `10.8–11.3%` `iid` control, plus Qwen2.5-7B budget, optional CUDA harness, hero GIF, article, and `7/7` tests. |
 | [KV Cache Eviction: Which Tokens to Keep](./kv-eviction-lab) | StreamingLLM / H₂O / SnapKV-inspired attention-eviction lab (`2,048` → `128` budget, `10` seeds): `Sink + recent` cuts relative L2 error from `541.26%` to `0.091%` (`99.92%` mass retained), while `Observed + recent` hits `100%` recurrent-old top-1 retrieval vs `0.21%` unseen-old (blind-spot tradeoff), plus optional Qwen2.5 inspector, hero GIF, article, and `7/7` tests. |
 | [The 2 KB Token: Shared Cross-Layer KV Cache Lab](./two-kb-token-lab) | NumPy companion to *The 2KB Token* (`arXiv:2612.40502`): exact algebraic folding vs materialized attention over nibble-packed int4 codes (`1.07–1.35e-15` rel L2 across 3 seeds), cross-layer PCA control (`2.9%` correlated vs `96.8%` independent), 32K-token payload calculator (`45.6–55.7×` hybrid compression for Qwen3 / Llama-3.1-8B), and `5/5` tests. |
+| [Angle-Scheduled Muon: Scale-Invariant Optimization Lab](./angle-scheduled-muon-lab) | CPU NumPy companion to *Angle-Scheduled Muon* (`arXiv:2612.34357`, `27` runs: scales `1/4/16` × `3` rules × `3` seeds, exact thin-SVD polar direction): `fixed` degrades `9,209×` (`7.79e-5` → `0.7176`) while `asm` (`1.91e-4`) and `asm_decay` (`2.02e-5`) stay exactly scale-invariant across all scales, with `9/9` tests. |
 
 ### Learning, memory, and forecasting
 
@@ -303,6 +304,7 @@ Deep-Learning-Implementations/
 ├── ai-attractor-lab/
 ├── ai_pacing_oversight_lab/
 ├── amd-first-run/
+├── angle-scheduled-muon-lab/
 ├── apple-silicon-inference-lab/
 ├── applied-deep-learning-lab/
 ├── approximate-inference-lab/
