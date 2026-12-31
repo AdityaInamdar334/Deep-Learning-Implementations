@@ -1,0 +1,39 @@
+{
+  "assumptions": {
+    "seed": 42,
+    "budget": 8.0,
+    "weights": 15.3,
+    "overhead": 0.6,
+    "bandwidth": 12.0,
+    "out": "results"
+  },
+  "results": {
+    "all": {
+      "steps": 240,
+      "static_GiB": 3262.2313493894844,
+      "adaptive_GiB": 2564.534953943796,
+      "transfer_reduction_pct": 21.387091248947133,
+      "static_model_seconds": 280.05261244912367,
+      "adaptive_model_seconds": 221.911246161983,
+      "modeled_ratio": 1.2620027929756237
+    },
+    "light": {
+      "steps": 120,
+      "static_GiB": 1631.1156746947422,
+      "adaptive_GiB": 1120.5588703409705,
+      "transfer_reduction_pct": 31.3010789041262,
+      "static_model_seconds": 140.12630622456186,
+      "adaptive_model_seconds": 97.57990586174755,
+      "modeled_ratio": 1.4360160013178798
+    },
+    "busy": {
+      "steps": 120,
+      "static_GiB": 1631.1156746947422,
+      "adaptive_GiB": 1443.9760836028254,
+      "transfer_reduction_pct": 11.473103593768075,
+      "static_model_seconds": 139.92630622456184,
+      "adaptive_model_seconds": 124.33134030023544,
+      "modeled_ratio": 1.1254306909799867
+    }
+  }
+}
