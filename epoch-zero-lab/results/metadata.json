@@ -1,0 +1,18 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "pairs_per_seed_per_augmentation": 8000,
+  "probe_train": 2000,
+  "probe_test": 2000,
+  "embedding_width": 4,
+  "input_width": 8
+}
