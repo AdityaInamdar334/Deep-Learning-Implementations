@@ -1,0 +1,75 @@
+{
+  "seeds": 30,
+  "tasks_per_seed": 90,
+  "executor_sha256": "01c26735b3ff00db60f021d59e3969512e22ac1ad62d7f7da7e6e7d71bd1893e",
+  "results": {
+    "static": {
+      "familiar": {
+        "tasks": 1800,
+        "accuracy": 0.0,
+        "mean_executions": 1.0
+      },
+      "all": {
+        "tasks": 2700,
+        "accuracy": 0.0,
+        "mean_executions": 1.0
+      },
+      "shifted": {
+        "tasks": 900,
+        "accuracy": 0.0,
+        "mean_executions": 1.0
+      }
+    },
+    "task_only": {
+      "familiar": {
+        "tasks": 1800,
+        "accuracy": 0.33666666666666667,
+        "mean_executions": 3.0
+      },
+      "all": {
+        "tasks": 2700,
+        "accuracy": 0.3362962962962963,
+        "mean_executions": 3.0
+      },
+      "shifted": {
+        "tasks": 900,
+        "accuracy": 0.33555555555555555,
+        "mean_executions": 3.0
+      }
+    },
+    "persistent": {
+      "familiar": {
+        "tasks": 1800,
+        "accuracy": 0.8944444444444445,
+        "mean_executions": 3.0
+      },
+      "all": {
+        "tasks": 2700,
+        "accuracy": 0.8407407407407408,
+        "mean_executions": 3.0
+      },
+      "shifted": {
+        "tasks": 900,
+        "accuracy": 0.7333333333333333,
+        "mean_executions": 3.0
+      }
+    },
+    "trace_router": {
+      "familiar": {
+        "tasks": 1800,
+        "accuracy": 1.0,
+        "mean_executions": 3.0
+      },
+      "all": {
+        "tasks": 2700,
+        "accuracy": 1.0,
+        "mean_executions": 3.0
+      },
+      "shifted": {
+        "tasks": 900,
+        "accuracy": 1.0,
+        "mean_executions": 3.0
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-177-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-178-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -133,6 +133,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Decoy Budget Lab (Trapman Deception Model)](./trapman-deception-lab) | Pure Python stdlib offline finite-budget Monte Carlo (`450,000` episodes across `45` conditions, goal=`8` steps) + exact binomial tail: `none` and `single` decoys allow `100%` completion across budgets `12/24/48`, whereas `persistent` decoys cut budget-`12` completion to `19.75%` (`p=0.50`) and `0.20%` (`p=0.75`), with `7/7` tests. |
 | [Bounded Verification Tutorial Lab](./bounded-verification-lab) | Pure Python stdlib companion to Yi & Xu (`arXiv:2612.19294`, `24` candidates: `4` exact + `20` capped across `n=0..32`): shows false-acceptance share dropping monotonically from `83.3%` (`H=1`) to `50.0%` (`H=16`) to `0.0%` (`H=32`), with first-counterexample witnesses (`n=K+1`) and `7/7` tests. |
 | [Adaptive GPU Memory Companion Lab (Infmem)](./infmem-memory-lab) | Pure Python stdlib analytical companion to *Infmem* (`arXiv:2612.32023`, `8 GiB` budget, `15.3 GiB` weights, `240` steps): adaptive weight residency cuts transferred bytes `21.39%` overall (`31.30%` light KV / `11.47%` busy KV, `1.262×` modeled time ratio) vs oracle static residency, with `4/4` tests. |
+| [Harness² Companion Lab: Harness Evolution with a Frozen Executor](./harness2-companion-lab) | Pure Python stdlib companion to *Harness²* (`arXiv:2610.14224`, `30` seeds × `90` tasks = `2,700` tasks/policy): `persistent` harness memory with invalidation lifts exact success from `33.63%` (`task_only`) to `84.07%` (`89.44%` familiar / `73.33%` shifted) vs `0%` static and `100%` `trace_router`, with `5/5` tests. |
 
 ### Model architectures and representation learning
 
@@ -368,6 +369,7 @@ Deep-Learning-Implementations/
 ├── gradient_accumulation_lab/
 ├── granite_docling_lab/
 ├── graph-rag-lab/
+├── harness2-companion-lab/
 ├── head-mask-lab/
 ├── hourglass_transformer_lab/
 ├── hunyuan_ocr_lab/
