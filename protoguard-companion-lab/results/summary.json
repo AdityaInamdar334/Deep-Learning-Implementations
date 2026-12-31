@@ -1,0 +1,10 @@
+{
+  "cases": 384,
+  "verdict_assignments": 16,
+  "arrival_orders": 24,
+  "early_correct": 168,
+  "gated_correct": 384,
+  "early_unsafe_deploy": 72,
+  "gated_unsafe_deploy": 0,
+  "premature_attempts_blocked": 1536
+}
