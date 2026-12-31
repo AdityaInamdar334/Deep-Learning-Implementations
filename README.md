@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-174-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-175-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -250,6 +250,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Van der Pol Solution Operator with DeepONet](./neural_operator_vanderpol_lab) | Nonlinear Van der Pol limit-cycle dynamics ($\mu = 1$), branch-trunk DeepONet operator learning on 41 forcing sensors + initial states, and held-out trajectory generalization. |
 | [Post-Quantum Cryptography Research Lab](./pqc-research-lab) | OpenSSL 3.5+ ML-KEM-512/768/1024 (`768–1,568 B`), ML-DSA-44/65/87 (`2,420–4,627 B`), SLH-DSA (`7,856 B`) vs RSA-3072 (`384 B`), HKDF/AES-GCM implicit-rejection checks, and loopback TLS 1.3 `X25519MLKEM768` handshake verification. |
 | [Model 7 Math Demonstrations](./model7-lab) | Pure Python 3.10+ stdlib exact rational DP for the Deng & Wang (2026) graph coupon-collector counterexample (`3+3+3+3` vs `4+4+4` vs `12`) and log-space figure-eight Kashaev invariant convergence (`N=10 → 10,000`, `2.0384` toward `2.0299`). |
+| [Optical Transmission Calibration Lab (OpticsLab)](./opticslab-calibration-lab) | Pure Python stdlib companion to *OpticsLab* (`arXiv:2612.13082`, `1,000` tasks, `30`-read budget): dark+bright+sample `calibrated` cuts MAE `12.7×` (`0.0842 → 0.0066`) for `100%` accuracy / `94.9%` strict pass vs `5.7%` `raw` and `18.3%` `overconfident_calibrated`, with `6/6` tests. |
 
 **Where to begin?** For GPU benchmarking, start with the [OCR Master Leaderboard](./dots_ocr_lab), [ASR Leaderboard](./asr_benchmark_lab), or [Embedding & Reranker Leaderboard](./embedding_benchmark_lab). For architectures, try [Vision Transformers](./vit_patch_lab) or [gMLP](./gmlp_spatial_gating_lab). For agents, see [Small Agent Continual Learning](./small-agent-learning-lab) or [Agent Cost Optimization](./agent_cost_optimization_lab).
 
@@ -425,6 +426,7 @@ Deep-Learning-Implementations/
 ├── ocr_benchmark_lab/
 ├── offline-whisper-lab/
 ├── one-gpu-five-users-lab/
+├── opticslab-calibration-lab/
 ├── optimization-lab/
 ├── optimizer-debug-lab/
 ├── paged-attention-lab/
