@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-175-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-176-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -131,6 +131,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Voice Agent Scheduling Lab (LLaDA3.0-Live)](./llada_live_lab) | Pure Python stdlib duplex voice-agent scheduling simulator (`arXiv:2612.44721`, `4` interruption scenarios × `3` policies): `duplex_guarded` cuts worst-case ack latency `24×` (`3,600 → 150 ms` on `rapid_changes`) while suppressing all `4/4` stale tool completions (`0 ms` vs `2,000 ms` obsolete audio in `blocking` / `duplex_unguarded`), with `6/6` tests. |
 | [Engineering Judgment Companion Lab](./engineering-judgment-lab) | Pure Python stdlib companion to *Teaching Coding Agents Engineering Judgment* (`arXiv:2612.42393`, `10` seeds × `200` REINFORCE updates): `smoke_pass`-only training splits mass across unsafe/unverified patches (`32.2%` all-gates, `66.4%` tenant isolation) while `rubric_reward` concentrates `98.9%` on `scoped_verified` (`99.7%` isolation, `99.6%` truthful reporting, `0.991` reward), with `8/8` tests. |
 | [Decoy Budget Lab (Trapman Deception Model)](./trapman-deception-lab) | Pure Python stdlib offline finite-budget Monte Carlo (`450,000` episodes across `45` conditions, goal=`8` steps) + exact binomial tail: `none` and `single` decoys allow `100%` completion across budgets `12/24/48`, whereas `persistent` decoys cut budget-`12` completion to `19.75%` (`p=0.50`) and `0.20%` (`p=0.75`), with `7/7` tests. |
+| [Bounded Verification Tutorial Lab](./bounded-verification-lab) | Pure Python stdlib companion to Yi & Xu (`arXiv:2612.19294`, `24` candidates: `4` exact + `20` capped across `n=0..32`): shows false-acceptance share dropping monotonically from `83.3%` (`H=1`) to `50.0%` (`H=16`) to `0.0%` (`H=32`), with first-counterexample witnesses (`n=K+1`) and `7/7` tests. |
 
 ### Model architectures and representation learning
 
@@ -326,6 +327,7 @@ Deep-Learning-Implementations/
 ├── black_hole_bomb_lab/
 ├── bonsai-ternary-lab/
 ├── botpsy_offline_agent_lab/
+├── bounded-verification-lab/
 ├── byte_pair_tokenizer_lab/
 ├── c_xor_neural_network_lab/
 ├── causal_vit_lab/

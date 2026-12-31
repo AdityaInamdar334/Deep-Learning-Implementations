@@ -1,0 +1,7 @@
+horizon,total,accepted,incorrect_among_accepted,valid_accepted,incorrect_acceptance_pct
+1,24,24,20,4,83.33333333333333
+2,24,20,16,4,80.0
+4,24,16,12,4,75.0
+8,24,12,8,4,66.66666666666667
+16,24,8,4,4,50.0
+32,24,4,0,4,0.0
