@@ -1,0 +1,103 @@
+{
+  "summary": [
+    {
+      "mode": "delayed",
+      "schedule": "single",
+      "comparisons": 64,
+      "identical_tokens": 64,
+      "identical_all_states": 64,
+      "min_first_difference": null
+    },
+    {
+      "mode": "delayed",
+      "schedule": "three",
+      "comparisons": 64,
+      "identical_tokens": 0,
+      "identical_all_states": 0,
+      "min_first_difference": 9
+    },
+    {
+      "mode": "delayed",
+      "schedule": "four",
+      "comparisons": 64,
+      "identical_tokens": 64,
+      "identical_all_states": 64,
+      "min_first_difference": null
+    },
+    {
+      "mode": "delayed",
+      "schedule": "seven",
+      "comparisons": 64,
+      "identical_tokens": 0,
+      "identical_all_states": 0,
+      "min_first_difference": 9
+    },
+    {
+      "mode": "delayed",
+      "schedule": "mixed",
+      "comparisons": 64,
+      "identical_tokens": 0,
+      "identical_all_states": 0,
+      "min_first_difference": 9
+    },
+    {
+      "mode": "invariant",
+      "schedule": "single",
+      "comparisons": 64,
+      "identical_tokens": 64,
+      "identical_all_states": 64,
+      "min_first_difference": null
+    },
+    {
+      "mode": "invariant",
+      "schedule": "three",
+      "comparisons": 64,
+      "identical_tokens": 64,
+      "identical_all_states": 64,
+      "min_first_difference": null
+    },
+    {
+      "mode": "invariant",
+      "schedule": "four",
+      "comparisons": 64,
+      "identical_tokens": 64,
+      "identical_all_states": 64,
+      "min_first_difference": null
+    },
+    {
+      "mode": "invariant",
+      "schedule": "seven",
+      "comparisons": 64,
+      "identical_tokens": 64,
+      "identical_all_states": 64,
+      "min_first_difference": null
+    },
+    {
+      "mode": "invariant",
+      "schedule": "mixed",
+      "comparisons": 64,
+      "identical_tokens": 64,
+      "identical_all_states": 64,
+      "min_first_difference": null
+    }
+  ],
+  "rollback": {
+    "committed_token": 2,
+    "rejected_draft": 3,
+    "clean_state_hash": "d2dfc312920fc4d76ce0865726862d6957f09eab5be39cf74fa21d4ca7fd3947",
+    "commit_only_state_hash": "d2dfc312920fc4d76ce0865726862d6957f09eab5be39cf74fa21d4ca7fd3947",
+    "leaked_vote_state_hash": "15dc28c61c6a8420ce0bac1a94ad7a5bb38b9dd1e7d98528a64a6e26a20f83c5",
+    "commit_only_matches": true,
+    "leaked_vote_matches": false,
+    "clean_next_token": 54,
+    "leaked_vote_next_token": 83
+  },
+  "config": {
+    "seeds": 64,
+    "tokens": 96,
+    "refresh_interval": 8,
+    "keep_at_refresh": 6,
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  }
+}
