@@ -1,0 +1,16 @@
+{
+  "train_length": 128,
+  "train_per_type": 256,
+  "test_per_type_length": 200,
+  "fixed_alpha": 0.08,
+  "shared_alpha": 0.02,
+  "controller": {
+    "local": 0.84,
+    "remote": 0.0
+  },
+  "grid_min": 0.0,
+  "grid_max": 1.5,
+  "grid_step": 0.01,
+  "python": "3.12.16",
+  "numpy": "2.3.5"
+}
