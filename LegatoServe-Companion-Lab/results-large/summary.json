@@ -1,0 +1,42 @@
+{
+  "seconds_per_seed": 30,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "gpus": 8,
+  "ttfa_slo_ms": 200.0,
+  "highest_tested_passing": {
+    "shared small": {
+      "policy": "shared small",
+      "offered_rps": 48.0,
+      "n": 4434,
+      "passed": 4434,
+      "pass_fraction": 1.0,
+      "p99_ttfa_ms": 122.35812232507124,
+      "p99_stall_ms": 0.0,
+      "mean_batch": 4.937958124364325
+    },
+    "shared large": {
+      "policy": "shared large",
+      "offered_rps": 56.0,
+      "n": 5146,
+      "passed": 5146,
+      "pass_fraction": 1.0,
+      "p99_ttfa_ms": 171.60951669211863,
+      "p99_stall_ms": 0.0,
+      "mean_batch": 6.776588738887059
+    },
+    "split": {
+      "policy": "split",
+      "offered_rps": 56.0,
+      "n": 5146,
+      "passed": 5122,
+      "pass_fraction": 0.9953361834434512,
+      "p99_ttfa_ms": 112.7655621510844,
+      "p99_stall_ms": 0.9566799714048102,
+      "mean_batch": 7.038023382563533
+    }
+  }
+}
