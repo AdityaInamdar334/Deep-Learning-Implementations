@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-182-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-183-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -135,6 +135,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Adaptive GPU Memory Companion Lab (Infmem)](./infmem-memory-lab) | Pure Python stdlib analytical companion to *Infmem* (`arXiv:2612.32023`, `8 GiB` budget, `15.3 GiB` weights, `240` steps): adaptive weight residency cuts transferred bytes `21.39%` overall (`31.30%` light KV / `11.47%` busy KV, `1.262×` modeled time ratio) vs oracle static residency, with `4/4` tests. |
 | [Harness² Companion Lab: Harness Evolution with a Frozen Executor](./harness2-companion-lab) | Pure Python stdlib companion to *Harness²* (`arXiv:2610.14224`, `30` seeds × `90` tasks = `2,700` tasks/policy): `persistent` harness memory with invalidation lifts exact success from `33.63%` (`task_only`) to `84.07%` (`89.44%` familiar / `73.33%` shifted) vs `0%` static and `100%` `trace_router`, with `5/5` tests. |
 | [ProtoGuard-Inspired Release-Gate Companion Lab](./protoguard-companion-lab) | Pure Python stdlib exhaustive release-gate companion to *ProtoGuard* (`arXiv:2612.48936`, `16` verdict assignments × `24` arrival orders = `384` cases): deterministic `ReleaseGate` hits `384/384` (`100%`) correct and `0` unsafe `DEPLOY`s while blocking all `1,536` premature attempts vs `168/384` (`43.75%`) and `72` unsafe deploys for an early 2-vote baseline, with `6/6` tests. |
+| [llama.cpp v1.3.0 Prompt-Cache Benchmark Harness](./LlamaCPP-1.3.0-Companion-Lab) | Pure Python stdlib benchmark harness for `llama.cpp` v1.3.0 persistent disk prompt caching: alternates `disk-off` vs `disk-on` across cold, warm-RAM, and `SIGINT` post-restart requests, logging first-visible-text ms, `cache_n`, `prompt_ms`, decode `tok/s`, Prometheus `disk_load_delta`, and output hashes, verified with `3/3` mock-server protocol tests. |
 
 ### Model architectures and representation learning
 
@@ -400,6 +401,7 @@ Deep-Learning-Implementations/
 ├── linear-factor-lab/
 ├── linear_algebra_visual_lab/
 ├── llada_live_lab/
+├── LlamaCPP-1.3.0-Companion-Lab/
 ├── llm-batching-goodput-figures/
 ├── llm-persistent-resource-lab/
 ├── llm_steering_interpretability_lab/
