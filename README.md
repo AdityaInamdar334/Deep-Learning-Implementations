@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-189-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-190-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -235,6 +235,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [DreamDraw Vector Representation Companion Lab](./dreamdraw-vector-lab) | CPU NumPy/SciPy/Pillow companion to *DreamDraw v40* (`arXiv:2612.48847`, `1,600` train / `400` test contours): PCA contour codec rises from `0.8487` IoU (`2` comps) to `0.9928` (`16`) and `0.9995` (`64`), Hungarian bipartite matching cuts 15D token MSE `29.7%–51.4%` across `8–64` paths, plus permutation-invariant SVG (`674 B` / `265 B` gzip), optional official-model runner, and `5/5` tests. |
 | [PreMo-Inspired Toy Trajectory Codec Lab](./premo-trajectory-lab) | CPU NumPy companion to *PreMo* (`arXiv:2612.47921`, `3` seeds × `3` families × `100` trials × `6` budgets = `5,400` rows): clamped cubic B-spline + greedy quantized $C^2$ basis refinement cuts overall RMSE `87.8%` (`0.03273 → 0.00400`, `0.0` endpoint error) from budget `0` to `12` (`smooth` stops early at `1.80` updates, `detour` drops `-91.6%`, `fine` drops `-84.5%`), with `5/5` tests. |
 | [Optimizer Budget: Matching Effective Weight Decay](./Optimizer-Budget-Companion-Lab) | CPU NumPy companion to Ravi (`arXiv:2612.45397`, `2,400` steps × `5` paired seeds on `16×32` heteroscedastic regression, `0.01` MSE noise floor): matching per-step multiplicative shrinkage (`87.66%` retention) lets Muon-like updates hit `0.01060 ± 0.00015` MSE, whereas reusing the nominal decay coefficient collapses retention to `0.51%` and inflates MSE `1,602×` (`16.988 ± 7.464`), with `4/4` tests. |
+| [Platonic Alignment Lab](./platonic-alignment-lab) | CPU NumPy/Matplotlib representational-alignment diagnostics (`3` seeds): independent Gaussian matrices inflate raw linear CKA to `0.94159` at width `2,048` (`n=128`) vs `0.94146` permuted null (`+0.00014` diff), and Orthogonal Procrustes on private-detail clusters keeps `0.785` CKA & `100%` class accuracy while `k=5` NN overlap drops to `17.81%` and exact retrieval to `1.95%`, with plot, article, and `3/3` tests. |
 
 ### Learning, memory, and forecasting
 
@@ -457,6 +458,7 @@ Deep-Learning-Implementations/
 ├── paged-attention-lab/
 ├── partition-function-lab/
 ├── physical_ai_deployment_lab/
+├── platonic-alignment-lab/
 ├── platos-key-lab/
 ├── pocock_lab/
 ├── pqc-research-lab/

@@ -1,0 +1,8 @@
+test_procrustes (test_lab.Tests.test_procrustes) ... ok
+test_rotation (test_lab.Tests.test_rotation) ... ok
+test_shared_details (test_lab.Tests.test_shared_details) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.040s
+
+OK
