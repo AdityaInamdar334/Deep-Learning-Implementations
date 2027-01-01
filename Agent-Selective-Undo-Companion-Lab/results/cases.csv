@@ -1,0 +1,1401 @@
+family,instance,policy,truth_defined,status,questions
+relative,0,literal writes,True,wrong,0
+relative,0,first compatible,True,wrong,0
+relative,0,unique operation + reply,True,exact,1
+relative,0,each-step agreement + reply,True,exact,1
+relative,0,"final agreement, no reply",True,deferred,0
+relative,0,final agreement + reply,True,exact,1
+relative,0,"final agreement, copy omitted",True,deferred,0
+relative,1,literal writes,True,wrong,0
+relative,1,first compatible,True,wrong,0
+relative,1,unique operation + reply,True,exact,1
+relative,1,each-step agreement + reply,True,exact,1
+relative,1,"final agreement, no reply",True,deferred,0
+relative,1,final agreement + reply,True,exact,1
+relative,1,"final agreement, copy omitted",True,deferred,0
+relative,2,literal writes,True,wrong,0
+relative,2,first compatible,True,wrong,0
+relative,2,unique operation + reply,True,exact,1
+relative,2,each-step agreement + reply,True,exact,1
+relative,2,"final agreement, no reply",True,deferred,0
+relative,2,final agreement + reply,True,exact,1
+relative,2,"final agreement, copy omitted",True,deferred,0
+relative,3,literal writes,True,wrong,0
+relative,3,first compatible,True,wrong,0
+relative,3,unique operation + reply,True,exact,1
+relative,3,each-step agreement + reply,True,exact,1
+relative,3,"final agreement, no reply",True,deferred,0
+relative,3,final agreement + reply,True,exact,1
+relative,3,"final agreement, copy omitted",True,deferred,0
+relative,4,literal writes,True,wrong,0
+relative,4,first compatible,True,wrong,0
+relative,4,unique operation + reply,True,exact,1
+relative,4,each-step agreement + reply,True,exact,1
+relative,4,"final agreement, no reply",True,deferred,0
+relative,4,final agreement + reply,True,exact,1
+relative,4,"final agreement, copy omitted",True,deferred,0
+relative,5,literal writes,True,wrong,0
+relative,5,first compatible,True,wrong,0
+relative,5,unique operation + reply,True,exact,1
+relative,5,each-step agreement + reply,True,exact,1
+relative,5,"final agreement, no reply",True,deferred,0
+relative,5,final agreement + reply,True,exact,1
+relative,5,"final agreement, copy omitted",True,deferred,0
+relative,6,literal writes,True,wrong,0
+relative,6,first compatible,True,wrong,0
+relative,6,unique operation + reply,True,exact,1
+relative,6,each-step agreement + reply,True,exact,1
+relative,6,"final agreement, no reply",True,deferred,0
+relative,6,final agreement + reply,True,exact,1
+relative,6,"final agreement, copy omitted",True,deferred,0
+relative,7,literal writes,True,wrong,0
+relative,7,first compatible,True,wrong,0
+relative,7,unique operation + reply,True,exact,1
+relative,7,each-step agreement + reply,True,exact,1
+relative,7,"final agreement, no reply",True,deferred,0
+relative,7,final agreement + reply,True,exact,1
+relative,7,"final agreement, copy omitted",True,deferred,0
+relative,8,literal writes,True,wrong,0
+relative,8,first compatible,True,wrong,0
+relative,8,unique operation + reply,True,exact,1
+relative,8,each-step agreement + reply,True,exact,1
+relative,8,"final agreement, no reply",True,deferred,0
+relative,8,final agreement + reply,True,exact,1
+relative,8,"final agreement, copy omitted",True,deferred,0
+relative,9,literal writes,True,wrong,0
+relative,9,first compatible,True,wrong,0
+relative,9,unique operation + reply,True,exact,1
+relative,9,each-step agreement + reply,True,exact,1
+relative,9,"final agreement, no reply",True,deferred,0
+relative,9,final agreement + reply,True,exact,1
+relative,9,"final agreement, copy omitted",True,deferred,0
+relative,10,literal writes,True,wrong,0
+relative,10,first compatible,True,wrong,0
+relative,10,unique operation + reply,True,exact,1
+relative,10,each-step agreement + reply,True,exact,1
+relative,10,"final agreement, no reply",True,deferred,0
+relative,10,final agreement + reply,True,exact,1
+relative,10,"final agreement, copy omitted",True,deferred,0
+relative,11,literal writes,True,wrong,0
+relative,11,first compatible,True,wrong,0
+relative,11,unique operation + reply,True,exact,1
+relative,11,each-step agreement + reply,True,exact,1
+relative,11,"final agreement, no reply",True,deferred,0
+relative,11,final agreement + reply,True,exact,1
+relative,11,"final agreement, copy omitted",True,deferred,0
+relative,12,literal writes,True,wrong,0
+relative,12,first compatible,True,wrong,0
+relative,12,unique operation + reply,True,exact,1
+relative,12,each-step agreement + reply,True,exact,1
+relative,12,"final agreement, no reply",True,deferred,0
+relative,12,final agreement + reply,True,exact,1
+relative,12,"final agreement, copy omitted",True,deferred,0
+relative,13,literal writes,True,wrong,0
+relative,13,first compatible,True,wrong,0
+relative,13,unique operation + reply,True,exact,1
+relative,13,each-step agreement + reply,True,exact,1
+relative,13,"final agreement, no reply",True,deferred,0
+relative,13,final agreement + reply,True,exact,1
+relative,13,"final agreement, copy omitted",True,deferred,0
+relative,14,literal writes,True,wrong,0
+relative,14,first compatible,True,wrong,0
+relative,14,unique operation + reply,True,exact,1
+relative,14,each-step agreement + reply,True,exact,1
+relative,14,"final agreement, no reply",True,deferred,0
+relative,14,final agreement + reply,True,exact,1
+relative,14,"final agreement, copy omitted",True,deferred,0
+relative,15,literal writes,True,wrong,0
+relative,15,first compatible,True,wrong,0
+relative,15,unique operation + reply,True,exact,1
+relative,15,each-step agreement + reply,True,exact,1
+relative,15,"final agreement, no reply",True,deferred,0
+relative,15,final agreement + reply,True,exact,1
+relative,15,"final agreement, copy omitted",True,deferred,0
+relative,16,literal writes,True,wrong,0
+relative,16,first compatible,True,wrong,0
+relative,16,unique operation + reply,True,exact,1
+relative,16,each-step agreement + reply,True,exact,1
+relative,16,"final agreement, no reply",True,deferred,0
+relative,16,final agreement + reply,True,exact,1
+relative,16,"final agreement, copy omitted",True,deferred,0
+relative,17,literal writes,True,wrong,0
+relative,17,first compatible,True,wrong,0
+relative,17,unique operation + reply,True,exact,1
+relative,17,each-step agreement + reply,True,exact,1
+relative,17,"final agreement, no reply",True,deferred,0
+relative,17,final agreement + reply,True,exact,1
+relative,17,"final agreement, copy omitted",True,deferred,0
+relative,18,literal writes,True,wrong,0
+relative,18,first compatible,True,wrong,0
+relative,18,unique operation + reply,True,exact,1
+relative,18,each-step agreement + reply,True,exact,1
+relative,18,"final agreement, no reply",True,deferred,0
+relative,18,final agreement + reply,True,exact,1
+relative,18,"final agreement, copy omitted",True,deferred,0
+relative,19,literal writes,True,wrong,0
+relative,19,first compatible,True,wrong,0
+relative,19,unique operation + reply,True,exact,1
+relative,19,each-step agreement + reply,True,exact,1
+relative,19,"final agreement, no reply",True,deferred,0
+relative,19,final agreement + reply,True,exact,1
+relative,19,"final agreement, copy omitted",True,deferred,0
+relative,20,literal writes,True,wrong,0
+relative,20,first compatible,True,wrong,0
+relative,20,unique operation + reply,True,exact,1
+relative,20,each-step agreement + reply,True,exact,1
+relative,20,"final agreement, no reply",True,deferred,0
+relative,20,final agreement + reply,True,exact,1
+relative,20,"final agreement, copy omitted",True,deferred,0
+relative,21,literal writes,True,wrong,0
+relative,21,first compatible,True,wrong,0
+relative,21,unique operation + reply,True,exact,1
+relative,21,each-step agreement + reply,True,exact,1
+relative,21,"final agreement, no reply",True,deferred,0
+relative,21,final agreement + reply,True,exact,1
+relative,21,"final agreement, copy omitted",True,deferred,0
+relative,22,literal writes,True,wrong,0
+relative,22,first compatible,True,wrong,0
+relative,22,unique operation + reply,True,exact,1
+relative,22,each-step agreement + reply,True,exact,1
+relative,22,"final agreement, no reply",True,deferred,0
+relative,22,final agreement + reply,True,exact,1
+relative,22,"final agreement, copy omitted",True,deferred,0
+relative,23,literal writes,True,wrong,0
+relative,23,first compatible,True,wrong,0
+relative,23,unique operation + reply,True,exact,1
+relative,23,each-step agreement + reply,True,exact,1
+relative,23,"final agreement, no reply",True,deferred,0
+relative,23,final agreement + reply,True,exact,1
+relative,23,"final agreement, copy omitted",True,deferred,0
+relative,24,literal writes,True,wrong,0
+relative,24,first compatible,True,wrong,0
+relative,24,unique operation + reply,True,exact,1
+relative,24,each-step agreement + reply,True,exact,1
+relative,24,"final agreement, no reply",True,deferred,0
+relative,24,final agreement + reply,True,exact,1
+relative,24,"final agreement, copy omitted",True,deferred,0
+absolute,0,literal writes,True,exact,0
+absolute,0,first compatible,True,exact,0
+absolute,0,unique operation + reply,True,exact,1
+absolute,0,each-step agreement + reply,True,exact,1
+absolute,0,"final agreement, no reply",True,deferred,0
+absolute,0,final agreement + reply,True,exact,1
+absolute,0,"final agreement, copy omitted",True,deferred,0
+absolute,1,literal writes,True,exact,0
+absolute,1,first compatible,True,exact,0
+absolute,1,unique operation + reply,True,exact,1
+absolute,1,each-step agreement + reply,True,exact,1
+absolute,1,"final agreement, no reply",True,deferred,0
+absolute,1,final agreement + reply,True,exact,1
+absolute,1,"final agreement, copy omitted",True,deferred,0
+absolute,2,literal writes,True,exact,0
+absolute,2,first compatible,True,exact,0
+absolute,2,unique operation + reply,True,exact,1
+absolute,2,each-step agreement + reply,True,exact,1
+absolute,2,"final agreement, no reply",True,deferred,0
+absolute,2,final agreement + reply,True,exact,1
+absolute,2,"final agreement, copy omitted",True,deferred,0
+absolute,3,literal writes,True,exact,0
+absolute,3,first compatible,True,exact,0
+absolute,3,unique operation + reply,True,exact,1
+absolute,3,each-step agreement + reply,True,exact,1
+absolute,3,"final agreement, no reply",True,deferred,0
+absolute,3,final agreement + reply,True,exact,1
+absolute,3,"final agreement, copy omitted",True,deferred,0
+absolute,4,literal writes,True,exact,0
+absolute,4,first compatible,True,exact,0
+absolute,4,unique operation + reply,True,exact,1
+absolute,4,each-step agreement + reply,True,exact,1
+absolute,4,"final agreement, no reply",True,deferred,0
+absolute,4,final agreement + reply,True,exact,1
+absolute,4,"final agreement, copy omitted",True,deferred,0
+absolute,5,literal writes,True,exact,0
+absolute,5,first compatible,True,exact,0
+absolute,5,unique operation + reply,True,exact,1
+absolute,5,each-step agreement + reply,True,exact,1
+absolute,5,"final agreement, no reply",True,deferred,0
+absolute,5,final agreement + reply,True,exact,1
+absolute,5,"final agreement, copy omitted",True,deferred,0
+absolute,6,literal writes,True,exact,0
+absolute,6,first compatible,True,exact,0
+absolute,6,unique operation + reply,True,exact,1
+absolute,6,each-step agreement + reply,True,exact,1
+absolute,6,"final agreement, no reply",True,deferred,0
+absolute,6,final agreement + reply,True,exact,1
+absolute,6,"final agreement, copy omitted",True,deferred,0
+absolute,7,literal writes,True,exact,0
+absolute,7,first compatible,True,exact,0
+absolute,7,unique operation + reply,True,exact,1
+absolute,7,each-step agreement + reply,True,exact,1
+absolute,7,"final agreement, no reply",True,deferred,0
+absolute,7,final agreement + reply,True,exact,1
+absolute,7,"final agreement, copy omitted",True,deferred,0
+absolute,8,literal writes,True,exact,0
+absolute,8,first compatible,True,exact,0
+absolute,8,unique operation + reply,True,exact,1
+absolute,8,each-step agreement + reply,True,exact,1
+absolute,8,"final agreement, no reply",True,deferred,0
+absolute,8,final agreement + reply,True,exact,1
+absolute,8,"final agreement, copy omitted",True,deferred,0
+absolute,9,literal writes,True,exact,0
+absolute,9,first compatible,True,exact,0
+absolute,9,unique operation + reply,True,exact,1
+absolute,9,each-step agreement + reply,True,exact,1
+absolute,9,"final agreement, no reply",True,deferred,0
+absolute,9,final agreement + reply,True,exact,1
+absolute,9,"final agreement, copy omitted",True,deferred,0
+absolute,10,literal writes,True,exact,0
+absolute,10,first compatible,True,exact,0
+absolute,10,unique operation + reply,True,exact,1
+absolute,10,each-step agreement + reply,True,exact,1
+absolute,10,"final agreement, no reply",True,deferred,0
+absolute,10,final agreement + reply,True,exact,1
+absolute,10,"final agreement, copy omitted",True,deferred,0
+absolute,11,literal writes,True,exact,0
+absolute,11,first compatible,True,exact,0
+absolute,11,unique operation + reply,True,exact,1
+absolute,11,each-step agreement + reply,True,exact,1
+absolute,11,"final agreement, no reply",True,deferred,0
+absolute,11,final agreement + reply,True,exact,1
+absolute,11,"final agreement, copy omitted",True,deferred,0
+absolute,12,literal writes,True,exact,0
+absolute,12,first compatible,True,exact,0
+absolute,12,unique operation + reply,True,exact,1
+absolute,12,each-step agreement + reply,True,exact,1
+absolute,12,"final agreement, no reply",True,deferred,0
+absolute,12,final agreement + reply,True,exact,1
+absolute,12,"final agreement, copy omitted",True,deferred,0
+absolute,13,literal writes,True,exact,0
+absolute,13,first compatible,True,exact,0
+absolute,13,unique operation + reply,True,exact,1
+absolute,13,each-step agreement + reply,True,exact,1
+absolute,13,"final agreement, no reply",True,deferred,0
+absolute,13,final agreement + reply,True,exact,1
+absolute,13,"final agreement, copy omitted",True,deferred,0
+absolute,14,literal writes,True,exact,0
+absolute,14,first compatible,True,exact,0
+absolute,14,unique operation + reply,True,exact,1
+absolute,14,each-step agreement + reply,True,exact,1
+absolute,14,"final agreement, no reply",True,deferred,0
+absolute,14,final agreement + reply,True,exact,1
+absolute,14,"final agreement, copy omitted",True,deferred,0
+absolute,15,literal writes,True,exact,0
+absolute,15,first compatible,True,exact,0
+absolute,15,unique operation + reply,True,exact,1
+absolute,15,each-step agreement + reply,True,exact,1
+absolute,15,"final agreement, no reply",True,deferred,0
+absolute,15,final agreement + reply,True,exact,1
+absolute,15,"final agreement, copy omitted",True,deferred,0
+absolute,16,literal writes,True,exact,0
+absolute,16,first compatible,True,exact,0
+absolute,16,unique operation + reply,True,exact,1
+absolute,16,each-step agreement + reply,True,exact,1
+absolute,16,"final agreement, no reply",True,deferred,0
+absolute,16,final agreement + reply,True,exact,1
+absolute,16,"final agreement, copy omitted",True,deferred,0
+absolute,17,literal writes,True,exact,0
+absolute,17,first compatible,True,exact,0
+absolute,17,unique operation + reply,True,exact,1
+absolute,17,each-step agreement + reply,True,exact,1
+absolute,17,"final agreement, no reply",True,deferred,0
+absolute,17,final agreement + reply,True,exact,1
+absolute,17,"final agreement, copy omitted",True,deferred,0
+absolute,18,literal writes,True,exact,0
+absolute,18,first compatible,True,exact,0
+absolute,18,unique operation + reply,True,exact,1
+absolute,18,each-step agreement + reply,True,exact,1
+absolute,18,"final agreement, no reply",True,deferred,0
+absolute,18,final agreement + reply,True,exact,1
+absolute,18,"final agreement, copy omitted",True,deferred,0
+absolute,19,literal writes,True,exact,0
+absolute,19,first compatible,True,exact,0
+absolute,19,unique operation + reply,True,exact,1
+absolute,19,each-step agreement + reply,True,exact,1
+absolute,19,"final agreement, no reply",True,deferred,0
+absolute,19,final agreement + reply,True,exact,1
+absolute,19,"final agreement, copy omitted",True,deferred,0
+absolute,20,literal writes,True,exact,0
+absolute,20,first compatible,True,exact,0
+absolute,20,unique operation + reply,True,exact,1
+absolute,20,each-step agreement + reply,True,exact,1
+absolute,20,"final agreement, no reply",True,deferred,0
+absolute,20,final agreement + reply,True,exact,1
+absolute,20,"final agreement, copy omitted",True,deferred,0
+absolute,21,literal writes,True,exact,0
+absolute,21,first compatible,True,exact,0
+absolute,21,unique operation + reply,True,exact,1
+absolute,21,each-step agreement + reply,True,exact,1
+absolute,21,"final agreement, no reply",True,deferred,0
+absolute,21,final agreement + reply,True,exact,1
+absolute,21,"final agreement, copy omitted",True,deferred,0
+absolute,22,literal writes,True,exact,0
+absolute,22,first compatible,True,exact,0
+absolute,22,unique operation + reply,True,exact,1
+absolute,22,each-step agreement + reply,True,exact,1
+absolute,22,"final agreement, no reply",True,deferred,0
+absolute,22,final agreement + reply,True,exact,1
+absolute,22,"final agreement, copy omitted",True,deferred,0
+absolute,23,literal writes,True,exact,0
+absolute,23,first compatible,True,exact,0
+absolute,23,unique operation + reply,True,exact,1
+absolute,23,each-step agreement + reply,True,exact,1
+absolute,23,"final agreement, no reply",True,deferred,0
+absolute,23,final agreement + reply,True,exact,1
+absolute,23,"final agreement, copy omitted",True,deferred,0
+absolute,24,literal writes,True,exact,0
+absolute,24,first compatible,True,exact,0
+absolute,24,unique operation + reply,True,exact,1
+absolute,24,each-step agreement + reply,True,exact,1
+absolute,24,"final agreement, no reply",True,deferred,0
+absolute,24,final agreement + reply,True,exact,1
+absolute,24,"final agreement, copy omitted",True,deferred,0
+ambiguous,0,literal writes,False,wrong,0
+ambiguous,0,first compatible,False,wrong,0
+ambiguous,0,unique operation + reply,False,deferred,1
+ambiguous,0,each-step agreement + reply,False,deferred,1
+ambiguous,0,"final agreement, no reply",False,deferred,0
+ambiguous,0,final agreement + reply,False,deferred,1
+ambiguous,0,"final agreement, copy omitted",False,deferred,0
+ambiguous,1,literal writes,False,wrong,0
+ambiguous,1,first compatible,False,wrong,0
+ambiguous,1,unique operation + reply,False,deferred,1
+ambiguous,1,each-step agreement + reply,False,deferred,1
+ambiguous,1,"final agreement, no reply",False,deferred,0
+ambiguous,1,final agreement + reply,False,deferred,1
+ambiguous,1,"final agreement, copy omitted",False,deferred,0
+ambiguous,2,literal writes,False,wrong,0
+ambiguous,2,first compatible,False,wrong,0
+ambiguous,2,unique operation + reply,False,deferred,1
+ambiguous,2,each-step agreement + reply,False,deferred,1
+ambiguous,2,"final agreement, no reply",False,deferred,0
+ambiguous,2,final agreement + reply,False,deferred,1
+ambiguous,2,"final agreement, copy omitted",False,deferred,0
+ambiguous,3,literal writes,False,wrong,0
+ambiguous,3,first compatible,False,wrong,0
+ambiguous,3,unique operation + reply,False,deferred,1
+ambiguous,3,each-step agreement + reply,False,deferred,1
+ambiguous,3,"final agreement, no reply",False,deferred,0
+ambiguous,3,final agreement + reply,False,deferred,1
+ambiguous,3,"final agreement, copy omitted",False,deferred,0
+ambiguous,4,literal writes,False,wrong,0
+ambiguous,4,first compatible,False,wrong,0
+ambiguous,4,unique operation + reply,False,deferred,1
+ambiguous,4,each-step agreement + reply,False,deferred,1
+ambiguous,4,"final agreement, no reply",False,deferred,0
+ambiguous,4,final agreement + reply,False,deferred,1
+ambiguous,4,"final agreement, copy omitted",False,deferred,0
+ambiguous,5,literal writes,False,wrong,0
+ambiguous,5,first compatible,False,wrong,0
+ambiguous,5,unique operation + reply,False,deferred,1
+ambiguous,5,each-step agreement + reply,False,deferred,1
+ambiguous,5,"final agreement, no reply",False,deferred,0
+ambiguous,5,final agreement + reply,False,deferred,1
+ambiguous,5,"final agreement, copy omitted",False,deferred,0
+ambiguous,6,literal writes,False,wrong,0
+ambiguous,6,first compatible,False,wrong,0
+ambiguous,6,unique operation + reply,False,deferred,1
+ambiguous,6,each-step agreement + reply,False,deferred,1
+ambiguous,6,"final agreement, no reply",False,deferred,0
+ambiguous,6,final agreement + reply,False,deferred,1
+ambiguous,6,"final agreement, copy omitted",False,deferred,0
+ambiguous,7,literal writes,False,wrong,0
+ambiguous,7,first compatible,False,wrong,0
+ambiguous,7,unique operation + reply,False,deferred,1
+ambiguous,7,each-step agreement + reply,False,deferred,1
+ambiguous,7,"final agreement, no reply",False,deferred,0
+ambiguous,7,final agreement + reply,False,deferred,1
+ambiguous,7,"final agreement, copy omitted",False,deferred,0
+ambiguous,8,literal writes,False,wrong,0
+ambiguous,8,first compatible,False,wrong,0
+ambiguous,8,unique operation + reply,False,deferred,1
+ambiguous,8,each-step agreement + reply,False,deferred,1
+ambiguous,8,"final agreement, no reply",False,deferred,0
+ambiguous,8,final agreement + reply,False,deferred,1
+ambiguous,8,"final agreement, copy omitted",False,deferred,0
+ambiguous,9,literal writes,False,wrong,0
+ambiguous,9,first compatible,False,wrong,0
+ambiguous,9,unique operation + reply,False,deferred,1
+ambiguous,9,each-step agreement + reply,False,deferred,1
+ambiguous,9,"final agreement, no reply",False,deferred,0
+ambiguous,9,final agreement + reply,False,deferred,1
+ambiguous,9,"final agreement, copy omitted",False,deferred,0
+ambiguous,10,literal writes,False,wrong,0
+ambiguous,10,first compatible,False,wrong,0
+ambiguous,10,unique operation + reply,False,deferred,1
+ambiguous,10,each-step agreement + reply,False,deferred,1
+ambiguous,10,"final agreement, no reply",False,deferred,0
+ambiguous,10,final agreement + reply,False,deferred,1
+ambiguous,10,"final agreement, copy omitted",False,deferred,0
+ambiguous,11,literal writes,False,wrong,0
+ambiguous,11,first compatible,False,wrong,0
+ambiguous,11,unique operation + reply,False,deferred,1
+ambiguous,11,each-step agreement + reply,False,deferred,1
+ambiguous,11,"final agreement, no reply",False,deferred,0
+ambiguous,11,final agreement + reply,False,deferred,1
+ambiguous,11,"final agreement, copy omitted",False,deferred,0
+ambiguous,12,literal writes,False,wrong,0
+ambiguous,12,first compatible,False,wrong,0
+ambiguous,12,unique operation + reply,False,deferred,1
+ambiguous,12,each-step agreement + reply,False,deferred,1
+ambiguous,12,"final agreement, no reply",False,deferred,0
+ambiguous,12,final agreement + reply,False,deferred,1
+ambiguous,12,"final agreement, copy omitted",False,deferred,0
+ambiguous,13,literal writes,False,wrong,0
+ambiguous,13,first compatible,False,wrong,0
+ambiguous,13,unique operation + reply,False,deferred,1
+ambiguous,13,each-step agreement + reply,False,deferred,1
+ambiguous,13,"final agreement, no reply",False,deferred,0
+ambiguous,13,final agreement + reply,False,deferred,1
+ambiguous,13,"final agreement, copy omitted",False,deferred,0
+ambiguous,14,literal writes,False,wrong,0
+ambiguous,14,first compatible,False,wrong,0
+ambiguous,14,unique operation + reply,False,deferred,1
+ambiguous,14,each-step agreement + reply,False,deferred,1
+ambiguous,14,"final agreement, no reply",False,deferred,0
+ambiguous,14,final agreement + reply,False,deferred,1
+ambiguous,14,"final agreement, copy omitted",False,deferred,0
+ambiguous,15,literal writes,False,wrong,0
+ambiguous,15,first compatible,False,wrong,0
+ambiguous,15,unique operation + reply,False,deferred,1
+ambiguous,15,each-step agreement + reply,False,deferred,1
+ambiguous,15,"final agreement, no reply",False,deferred,0
+ambiguous,15,final agreement + reply,False,deferred,1
+ambiguous,15,"final agreement, copy omitted",False,deferred,0
+ambiguous,16,literal writes,False,wrong,0
+ambiguous,16,first compatible,False,wrong,0
+ambiguous,16,unique operation + reply,False,deferred,1
+ambiguous,16,each-step agreement + reply,False,deferred,1
+ambiguous,16,"final agreement, no reply",False,deferred,0
+ambiguous,16,final agreement + reply,False,deferred,1
+ambiguous,16,"final agreement, copy omitted",False,deferred,0
+ambiguous,17,literal writes,False,wrong,0
+ambiguous,17,first compatible,False,wrong,0
+ambiguous,17,unique operation + reply,False,deferred,1
+ambiguous,17,each-step agreement + reply,False,deferred,1
+ambiguous,17,"final agreement, no reply",False,deferred,0
+ambiguous,17,final agreement + reply,False,deferred,1
+ambiguous,17,"final agreement, copy omitted",False,deferred,0
+ambiguous,18,literal writes,False,wrong,0
+ambiguous,18,first compatible,False,wrong,0
+ambiguous,18,unique operation + reply,False,deferred,1
+ambiguous,18,each-step agreement + reply,False,deferred,1
+ambiguous,18,"final agreement, no reply",False,deferred,0
+ambiguous,18,final agreement + reply,False,deferred,1
+ambiguous,18,"final agreement, copy omitted",False,deferred,0
+ambiguous,19,literal writes,False,wrong,0
+ambiguous,19,first compatible,False,wrong,0
+ambiguous,19,unique operation + reply,False,deferred,1
+ambiguous,19,each-step agreement + reply,False,deferred,1
+ambiguous,19,"final agreement, no reply",False,deferred,0
+ambiguous,19,final agreement + reply,False,deferred,1
+ambiguous,19,"final agreement, copy omitted",False,deferred,0
+ambiguous,20,literal writes,False,wrong,0
+ambiguous,20,first compatible,False,wrong,0
+ambiguous,20,unique operation + reply,False,deferred,1
+ambiguous,20,each-step agreement + reply,False,deferred,1
+ambiguous,20,"final agreement, no reply",False,deferred,0
+ambiguous,20,final agreement + reply,False,deferred,1
+ambiguous,20,"final agreement, copy omitted",False,deferred,0
+ambiguous,21,literal writes,False,wrong,0
+ambiguous,21,first compatible,False,wrong,0
+ambiguous,21,unique operation + reply,False,deferred,1
+ambiguous,21,each-step agreement + reply,False,deferred,1
+ambiguous,21,"final agreement, no reply",False,deferred,0
+ambiguous,21,final agreement + reply,False,deferred,1
+ambiguous,21,"final agreement, copy omitted",False,deferred,0
+ambiguous,22,literal writes,False,wrong,0
+ambiguous,22,first compatible,False,wrong,0
+ambiguous,22,unique operation + reply,False,deferred,1
+ambiguous,22,each-step agreement + reply,False,deferred,1
+ambiguous,22,"final agreement, no reply",False,deferred,0
+ambiguous,22,final agreement + reply,False,deferred,1
+ambiguous,22,"final agreement, copy omitted",False,deferred,0
+ambiguous,23,literal writes,False,wrong,0
+ambiguous,23,first compatible,False,wrong,0
+ambiguous,23,unique operation + reply,False,deferred,1
+ambiguous,23,each-step agreement + reply,False,deferred,1
+ambiguous,23,"final agreement, no reply",False,deferred,0
+ambiguous,23,final agreement + reply,False,deferred,1
+ambiguous,23,"final agreement, copy omitted",False,deferred,0
+ambiguous,24,literal writes,False,wrong,0
+ambiguous,24,first compatible,False,wrong,0
+ambiguous,24,unique operation + reply,False,deferred,1
+ambiguous,24,each-step agreement + reply,False,deferred,1
+ambiguous,24,"final agreement, no reply",False,deferred,0
+ambiguous,24,final agreement + reply,False,deferred,1
+ambiguous,24,"final agreement, copy omitted",False,deferred,0
+overwritten,0,literal writes,True,exact,0
+overwritten,0,first compatible,True,exact,0
+overwritten,0,unique operation + reply,True,deferred,1
+overwritten,0,each-step agreement + reply,True,deferred,1
+overwritten,0,"final agreement, no reply",True,exact,0
+overwritten,0,final agreement + reply,True,exact,1
+overwritten,0,"final agreement, copy omitted",True,exact,0
+overwritten,1,literal writes,True,exact,0
+overwritten,1,first compatible,True,exact,0
+overwritten,1,unique operation + reply,True,deferred,1
+overwritten,1,each-step agreement + reply,True,deferred,1
+overwritten,1,"final agreement, no reply",True,exact,0
+overwritten,1,final agreement + reply,True,exact,1
+overwritten,1,"final agreement, copy omitted",True,exact,0
+overwritten,2,literal writes,True,exact,0
+overwritten,2,first compatible,True,exact,0
+overwritten,2,unique operation + reply,True,deferred,1
+overwritten,2,each-step agreement + reply,True,deferred,1
+overwritten,2,"final agreement, no reply",True,exact,0
+overwritten,2,final agreement + reply,True,exact,1
+overwritten,2,"final agreement, copy omitted",True,exact,0
+overwritten,3,literal writes,True,exact,0
+overwritten,3,first compatible,True,exact,0
+overwritten,3,unique operation + reply,True,deferred,1
+overwritten,3,each-step agreement + reply,True,deferred,1
+overwritten,3,"final agreement, no reply",True,exact,0
+overwritten,3,final agreement + reply,True,exact,1
+overwritten,3,"final agreement, copy omitted",True,exact,0
+overwritten,4,literal writes,True,exact,0
+overwritten,4,first compatible,True,exact,0
+overwritten,4,unique operation + reply,True,deferred,1
+overwritten,4,each-step agreement + reply,True,deferred,1
+overwritten,4,"final agreement, no reply",True,exact,0
+overwritten,4,final agreement + reply,True,exact,1
+overwritten,4,"final agreement, copy omitted",True,exact,0
+overwritten,5,literal writes,True,exact,0
+overwritten,5,first compatible,True,exact,0
+overwritten,5,unique operation + reply,True,deferred,1
+overwritten,5,each-step agreement + reply,True,deferred,1
+overwritten,5,"final agreement, no reply",True,exact,0
+overwritten,5,final agreement + reply,True,exact,1
+overwritten,5,"final agreement, copy omitted",True,exact,0
+overwritten,6,literal writes,True,exact,0
+overwritten,6,first compatible,True,exact,0
+overwritten,6,unique operation + reply,True,deferred,1
+overwritten,6,each-step agreement + reply,True,deferred,1
+overwritten,6,"final agreement, no reply",True,exact,0
+overwritten,6,final agreement + reply,True,exact,1
+overwritten,6,"final agreement, copy omitted",True,exact,0
+overwritten,7,literal writes,True,exact,0
+overwritten,7,first compatible,True,exact,0
+overwritten,7,unique operation + reply,True,deferred,1
+overwritten,7,each-step agreement + reply,True,deferred,1
+overwritten,7,"final agreement, no reply",True,exact,0
+overwritten,7,final agreement + reply,True,exact,1
+overwritten,7,"final agreement, copy omitted",True,exact,0
+overwritten,8,literal writes,True,exact,0
+overwritten,8,first compatible,True,exact,0
+overwritten,8,unique operation + reply,True,deferred,1
+overwritten,8,each-step agreement + reply,True,deferred,1
+overwritten,8,"final agreement, no reply",True,exact,0
+overwritten,8,final agreement + reply,True,exact,1
+overwritten,8,"final agreement, copy omitted",True,exact,0
+overwritten,9,literal writes,True,exact,0
+overwritten,9,first compatible,True,exact,0
+overwritten,9,unique operation + reply,True,deferred,1
+overwritten,9,each-step agreement + reply,True,deferred,1
+overwritten,9,"final agreement, no reply",True,exact,0
+overwritten,9,final agreement + reply,True,exact,1
+overwritten,9,"final agreement, copy omitted",True,exact,0
+overwritten,10,literal writes,True,exact,0
+overwritten,10,first compatible,True,exact,0
+overwritten,10,unique operation + reply,True,deferred,1
+overwritten,10,each-step agreement + reply,True,deferred,1
+overwritten,10,"final agreement, no reply",True,exact,0
+overwritten,10,final agreement + reply,True,exact,1
+overwritten,10,"final agreement, copy omitted",True,exact,0
+overwritten,11,literal writes,True,exact,0
+overwritten,11,first compatible,True,exact,0
+overwritten,11,unique operation + reply,True,deferred,1
+overwritten,11,each-step agreement + reply,True,deferred,1
+overwritten,11,"final agreement, no reply",True,exact,0
+overwritten,11,final agreement + reply,True,exact,1
+overwritten,11,"final agreement, copy omitted",True,exact,0
+overwritten,12,literal writes,True,exact,0
+overwritten,12,first compatible,True,exact,0
+overwritten,12,unique operation + reply,True,deferred,1
+overwritten,12,each-step agreement + reply,True,deferred,1
+overwritten,12,"final agreement, no reply",True,exact,0
+overwritten,12,final agreement + reply,True,exact,1
+overwritten,12,"final agreement, copy omitted",True,exact,0
+overwritten,13,literal writes,True,exact,0
+overwritten,13,first compatible,True,exact,0
+overwritten,13,unique operation + reply,True,deferred,1
+overwritten,13,each-step agreement + reply,True,deferred,1
+overwritten,13,"final agreement, no reply",True,exact,0
+overwritten,13,final agreement + reply,True,exact,1
+overwritten,13,"final agreement, copy omitted",True,exact,0
+overwritten,14,literal writes,True,exact,0
+overwritten,14,first compatible,True,exact,0
+overwritten,14,unique operation + reply,True,deferred,1
+overwritten,14,each-step agreement + reply,True,deferred,1
+overwritten,14,"final agreement, no reply",True,exact,0
+overwritten,14,final agreement + reply,True,exact,1
+overwritten,14,"final agreement, copy omitted",True,exact,0
+overwritten,15,literal writes,True,exact,0
+overwritten,15,first compatible,True,exact,0
+overwritten,15,unique operation + reply,True,deferred,1
+overwritten,15,each-step agreement + reply,True,deferred,1
+overwritten,15,"final agreement, no reply",True,exact,0
+overwritten,15,final agreement + reply,True,exact,1
+overwritten,15,"final agreement, copy omitted",True,exact,0
+overwritten,16,literal writes,True,exact,0
+overwritten,16,first compatible,True,exact,0
+overwritten,16,unique operation + reply,True,deferred,1
+overwritten,16,each-step agreement + reply,True,deferred,1
+overwritten,16,"final agreement, no reply",True,exact,0
+overwritten,16,final agreement + reply,True,exact,1
+overwritten,16,"final agreement, copy omitted",True,exact,0
+overwritten,17,literal writes,True,exact,0
+overwritten,17,first compatible,True,exact,0
+overwritten,17,unique operation + reply,True,deferred,1
+overwritten,17,each-step agreement + reply,True,deferred,1
+overwritten,17,"final agreement, no reply",True,exact,0
+overwritten,17,final agreement + reply,True,exact,1
+overwritten,17,"final agreement, copy omitted",True,exact,0
+overwritten,18,literal writes,True,exact,0
+overwritten,18,first compatible,True,exact,0
+overwritten,18,unique operation + reply,True,deferred,1
+overwritten,18,each-step agreement + reply,True,deferred,1
+overwritten,18,"final agreement, no reply",True,exact,0
+overwritten,18,final agreement + reply,True,exact,1
+overwritten,18,"final agreement, copy omitted",True,exact,0
+overwritten,19,literal writes,True,exact,0
+overwritten,19,first compatible,True,exact,0
+overwritten,19,unique operation + reply,True,deferred,1
+overwritten,19,each-step agreement + reply,True,deferred,1
+overwritten,19,"final agreement, no reply",True,exact,0
+overwritten,19,final agreement + reply,True,exact,1
+overwritten,19,"final agreement, copy omitted",True,exact,0
+overwritten,20,literal writes,True,exact,0
+overwritten,20,first compatible,True,exact,0
+overwritten,20,unique operation + reply,True,deferred,1
+overwritten,20,each-step agreement + reply,True,deferred,1
+overwritten,20,"final agreement, no reply",True,exact,0
+overwritten,20,final agreement + reply,True,exact,1
+overwritten,20,"final agreement, copy omitted",True,exact,0
+overwritten,21,literal writes,True,exact,0
+overwritten,21,first compatible,True,exact,0
+overwritten,21,unique operation + reply,True,deferred,1
+overwritten,21,each-step agreement + reply,True,deferred,1
+overwritten,21,"final agreement, no reply",True,exact,0
+overwritten,21,final agreement + reply,True,exact,1
+overwritten,21,"final agreement, copy omitted",True,exact,0
+overwritten,22,literal writes,True,exact,0
+overwritten,22,first compatible,True,exact,0
+overwritten,22,unique operation + reply,True,deferred,1
+overwritten,22,each-step agreement + reply,True,deferred,1
+overwritten,22,"final agreement, no reply",True,exact,0
+overwritten,22,final agreement + reply,True,exact,1
+overwritten,22,"final agreement, copy omitted",True,exact,0
+overwritten,23,literal writes,True,exact,0
+overwritten,23,first compatible,True,exact,0
+overwritten,23,unique operation + reply,True,deferred,1
+overwritten,23,each-step agreement + reply,True,deferred,1
+overwritten,23,"final agreement, no reply",True,exact,0
+overwritten,23,final agreement + reply,True,exact,1
+overwritten,23,"final agreement, copy omitted",True,exact,0
+overwritten,24,literal writes,True,exact,0
+overwritten,24,first compatible,True,exact,0
+overwritten,24,unique operation + reply,True,deferred,1
+overwritten,24,each-step agreement + reply,True,deferred,1
+overwritten,24,"final agreement, no reply",True,exact,0
+overwritten,24,final agreement + reply,True,exact,1
+overwritten,24,"final agreement, copy omitted",True,exact,0
+equivalent,0,literal writes,True,exact,0
+equivalent,0,first compatible,True,exact,0
+equivalent,0,unique operation + reply,True,deferred,1
+equivalent,0,each-step agreement + reply,True,exact,1
+equivalent,0,"final agreement, no reply",True,exact,0
+equivalent,0,final agreement + reply,True,exact,1
+equivalent,0,"final agreement, copy omitted",True,exact,0
+equivalent,1,literal writes,True,exact,0
+equivalent,1,first compatible,True,exact,0
+equivalent,1,unique operation + reply,True,deferred,1
+equivalent,1,each-step agreement + reply,True,exact,1
+equivalent,1,"final agreement, no reply",True,exact,0
+equivalent,1,final agreement + reply,True,exact,1
+equivalent,1,"final agreement, copy omitted",True,exact,0
+equivalent,2,literal writes,True,exact,0
+equivalent,2,first compatible,True,exact,0
+equivalent,2,unique operation + reply,True,deferred,1
+equivalent,2,each-step agreement + reply,True,exact,1
+equivalent,2,"final agreement, no reply",True,exact,0
+equivalent,2,final agreement + reply,True,exact,1
+equivalent,2,"final agreement, copy omitted",True,exact,0
+equivalent,3,literal writes,True,exact,0
+equivalent,3,first compatible,True,exact,0
+equivalent,3,unique operation + reply,True,deferred,1
+equivalent,3,each-step agreement + reply,True,exact,1
+equivalent,3,"final agreement, no reply",True,exact,0
+equivalent,3,final agreement + reply,True,exact,1
+equivalent,3,"final agreement, copy omitted",True,exact,0
+equivalent,4,literal writes,True,exact,0
+equivalent,4,first compatible,True,exact,0
+equivalent,4,unique operation + reply,True,deferred,1
+equivalent,4,each-step agreement + reply,True,exact,1
+equivalent,4,"final agreement, no reply",True,exact,0
+equivalent,4,final agreement + reply,True,exact,1
+equivalent,4,"final agreement, copy omitted",True,exact,0
+equivalent,5,literal writes,True,exact,0
+equivalent,5,first compatible,True,exact,0
+equivalent,5,unique operation + reply,True,deferred,1
+equivalent,5,each-step agreement + reply,True,exact,1
+equivalent,5,"final agreement, no reply",True,exact,0
+equivalent,5,final agreement + reply,True,exact,1
+equivalent,5,"final agreement, copy omitted",True,exact,0
+equivalent,6,literal writes,True,exact,0
+equivalent,6,first compatible,True,exact,0
+equivalent,6,unique operation + reply,True,deferred,1
+equivalent,6,each-step agreement + reply,True,exact,1
+equivalent,6,"final agreement, no reply",True,exact,0
+equivalent,6,final agreement + reply,True,exact,1
+equivalent,6,"final agreement, copy omitted",True,exact,0
+equivalent,7,literal writes,True,exact,0
+equivalent,7,first compatible,True,exact,0
+equivalent,7,unique operation + reply,True,deferred,1
+equivalent,7,each-step agreement + reply,True,exact,1
+equivalent,7,"final agreement, no reply",True,exact,0
+equivalent,7,final agreement + reply,True,exact,1
+equivalent,7,"final agreement, copy omitted",True,exact,0
+equivalent,8,literal writes,True,exact,0
+equivalent,8,first compatible,True,exact,0
+equivalent,8,unique operation + reply,True,deferred,1
+equivalent,8,each-step agreement + reply,True,exact,1
+equivalent,8,"final agreement, no reply",True,exact,0
+equivalent,8,final agreement + reply,True,exact,1
+equivalent,8,"final agreement, copy omitted",True,exact,0
+equivalent,9,literal writes,True,exact,0
+equivalent,9,first compatible,True,exact,0
+equivalent,9,unique operation + reply,True,deferred,1
+equivalent,9,each-step agreement + reply,True,exact,1
+equivalent,9,"final agreement, no reply",True,exact,0
+equivalent,9,final agreement + reply,True,exact,1
+equivalent,9,"final agreement, copy omitted",True,exact,0
+equivalent,10,literal writes,True,exact,0
+equivalent,10,first compatible,True,exact,0
+equivalent,10,unique operation + reply,True,deferred,1
+equivalent,10,each-step agreement + reply,True,exact,1
+equivalent,10,"final agreement, no reply",True,exact,0
+equivalent,10,final agreement + reply,True,exact,1
+equivalent,10,"final agreement, copy omitted",True,exact,0
+equivalent,11,literal writes,True,exact,0
+equivalent,11,first compatible,True,exact,0
+equivalent,11,unique operation + reply,True,deferred,1
+equivalent,11,each-step agreement + reply,True,exact,1
+equivalent,11,"final agreement, no reply",True,exact,0
+equivalent,11,final agreement + reply,True,exact,1
+equivalent,11,"final agreement, copy omitted",True,exact,0
+equivalent,12,literal writes,True,exact,0
+equivalent,12,first compatible,True,exact,0
+equivalent,12,unique operation + reply,True,deferred,1
+equivalent,12,each-step agreement + reply,True,exact,1
+equivalent,12,"final agreement, no reply",True,exact,0
+equivalent,12,final agreement + reply,True,exact,1
+equivalent,12,"final agreement, copy omitted",True,exact,0
+equivalent,13,literal writes,True,exact,0
+equivalent,13,first compatible,True,exact,0
+equivalent,13,unique operation + reply,True,deferred,1
+equivalent,13,each-step agreement + reply,True,exact,1
+equivalent,13,"final agreement, no reply",True,exact,0
+equivalent,13,final agreement + reply,True,exact,1
+equivalent,13,"final agreement, copy omitted",True,exact,0
+equivalent,14,literal writes,True,exact,0
+equivalent,14,first compatible,True,exact,0
+equivalent,14,unique operation + reply,True,deferred,1
+equivalent,14,each-step agreement + reply,True,exact,1
+equivalent,14,"final agreement, no reply",True,exact,0
+equivalent,14,final agreement + reply,True,exact,1
+equivalent,14,"final agreement, copy omitted",True,exact,0
+equivalent,15,literal writes,True,exact,0
+equivalent,15,first compatible,True,exact,0
+equivalent,15,unique operation + reply,True,deferred,1
+equivalent,15,each-step agreement + reply,True,exact,1
+equivalent,15,"final agreement, no reply",True,exact,0
+equivalent,15,final agreement + reply,True,exact,1
+equivalent,15,"final agreement, copy omitted",True,exact,0
+equivalent,16,literal writes,True,exact,0
+equivalent,16,first compatible,True,exact,0
+equivalent,16,unique operation + reply,True,deferred,1
+equivalent,16,each-step agreement + reply,True,exact,1
+equivalent,16,"final agreement, no reply",True,exact,0
+equivalent,16,final agreement + reply,True,exact,1
+equivalent,16,"final agreement, copy omitted",True,exact,0
+equivalent,17,literal writes,True,exact,0
+equivalent,17,first compatible,True,exact,0
+equivalent,17,unique operation + reply,True,deferred,1
+equivalent,17,each-step agreement + reply,True,exact,1
+equivalent,17,"final agreement, no reply",True,exact,0
+equivalent,17,final agreement + reply,True,exact,1
+equivalent,17,"final agreement, copy omitted",True,exact,0
+equivalent,18,literal writes,True,exact,0
+equivalent,18,first compatible,True,exact,0
+equivalent,18,unique operation + reply,True,deferred,1
+equivalent,18,each-step agreement + reply,True,exact,1
+equivalent,18,"final agreement, no reply",True,exact,0
+equivalent,18,final agreement + reply,True,exact,1
+equivalent,18,"final agreement, copy omitted",True,exact,0
+equivalent,19,literal writes,True,exact,0
+equivalent,19,first compatible,True,exact,0
+equivalent,19,unique operation + reply,True,deferred,1
+equivalent,19,each-step agreement + reply,True,exact,1
+equivalent,19,"final agreement, no reply",True,exact,0
+equivalent,19,final agreement + reply,True,exact,1
+equivalent,19,"final agreement, copy omitted",True,exact,0
+equivalent,20,literal writes,True,exact,0
+equivalent,20,first compatible,True,exact,0
+equivalent,20,unique operation + reply,True,deferred,1
+equivalent,20,each-step agreement + reply,True,exact,1
+equivalent,20,"final agreement, no reply",True,exact,0
+equivalent,20,final agreement + reply,True,exact,1
+equivalent,20,"final agreement, copy omitted",True,exact,0
+equivalent,21,literal writes,True,exact,0
+equivalent,21,first compatible,True,exact,0
+equivalent,21,unique operation + reply,True,deferred,1
+equivalent,21,each-step agreement + reply,True,exact,1
+equivalent,21,"final agreement, no reply",True,exact,0
+equivalent,21,final agreement + reply,True,exact,1
+equivalent,21,"final agreement, copy omitted",True,exact,0
+equivalent,22,literal writes,True,exact,0
+equivalent,22,first compatible,True,exact,0
+equivalent,22,unique operation + reply,True,deferred,1
+equivalent,22,each-step agreement + reply,True,exact,1
+equivalent,22,"final agreement, no reply",True,exact,0
+equivalent,22,final agreement + reply,True,exact,1
+equivalent,22,"final agreement, copy omitted",True,exact,0
+equivalent,23,literal writes,True,exact,0
+equivalent,23,first compatible,True,exact,0
+equivalent,23,unique operation + reply,True,deferred,1
+equivalent,23,each-step agreement + reply,True,exact,1
+equivalent,23,"final agreement, no reply",True,exact,0
+equivalent,23,final agreement + reply,True,exact,1
+equivalent,23,"final agreement, copy omitted",True,exact,0
+equivalent,24,literal writes,True,exact,0
+equivalent,24,first compatible,True,exact,0
+equivalent,24,unique operation + reply,True,deferred,1
+equivalent,24,each-step agreement + reply,True,exact,1
+equivalent,24,"final agreement, no reply",True,exact,0
+equivalent,24,final agreement + reply,True,exact,1
+equivalent,24,"final agreement, copy omitted",True,exact,0
+undefined,0,literal writes,False,wrong,0
+undefined,0,first compatible,False,wrong,0
+undefined,0,unique operation + reply,False,deferred,1
+undefined,0,each-step agreement + reply,False,deferred,1
+undefined,0,"final agreement, no reply",False,deferred,0
+undefined,0,final agreement + reply,False,deferred,1
+undefined,0,"final agreement, copy omitted",False,wrong,0
+undefined,1,literal writes,False,wrong,0
+undefined,1,first compatible,False,wrong,0
+undefined,1,unique operation + reply,False,deferred,1
+undefined,1,each-step agreement + reply,False,deferred,1
+undefined,1,"final agreement, no reply",False,deferred,0
+undefined,1,final agreement + reply,False,deferred,1
+undefined,1,"final agreement, copy omitted",False,wrong,0
+undefined,2,literal writes,False,wrong,0
+undefined,2,first compatible,False,wrong,0
+undefined,2,unique operation + reply,False,deferred,1
+undefined,2,each-step agreement + reply,False,deferred,1
+undefined,2,"final agreement, no reply",False,deferred,0
+undefined,2,final agreement + reply,False,deferred,1
+undefined,2,"final agreement, copy omitted",False,wrong,0
+undefined,3,literal writes,False,wrong,0
+undefined,3,first compatible,False,wrong,0
+undefined,3,unique operation + reply,False,deferred,1
+undefined,3,each-step agreement + reply,False,deferred,1
+undefined,3,"final agreement, no reply",False,deferred,0
+undefined,3,final agreement + reply,False,deferred,1
+undefined,3,"final agreement, copy omitted",False,wrong,0
+undefined,4,literal writes,False,wrong,0
+undefined,4,first compatible,False,wrong,0
+undefined,4,unique operation + reply,False,deferred,1
+undefined,4,each-step agreement + reply,False,deferred,1
+undefined,4,"final agreement, no reply",False,deferred,0
+undefined,4,final agreement + reply,False,deferred,1
+undefined,4,"final agreement, copy omitted",False,wrong,0
+undefined,5,literal writes,False,wrong,0
+undefined,5,first compatible,False,wrong,0
+undefined,5,unique operation + reply,False,deferred,1
+undefined,5,each-step agreement + reply,False,deferred,1
+undefined,5,"final agreement, no reply",False,deferred,0
+undefined,5,final agreement + reply,False,deferred,1
+undefined,5,"final agreement, copy omitted",False,wrong,0
+undefined,6,literal writes,False,wrong,0
+undefined,6,first compatible,False,wrong,0
+undefined,6,unique operation + reply,False,deferred,1
+undefined,6,each-step agreement + reply,False,deferred,1
+undefined,6,"final agreement, no reply",False,deferred,0
+undefined,6,final agreement + reply,False,deferred,1
+undefined,6,"final agreement, copy omitted",False,wrong,0
+undefined,7,literal writes,False,wrong,0
+undefined,7,first compatible,False,wrong,0
+undefined,7,unique operation + reply,False,deferred,1
+undefined,7,each-step agreement + reply,False,deferred,1
+undefined,7,"final agreement, no reply",False,deferred,0
+undefined,7,final agreement + reply,False,deferred,1
+undefined,7,"final agreement, copy omitted",False,wrong,0
+undefined,8,literal writes,False,wrong,0
+undefined,8,first compatible,False,wrong,0
+undefined,8,unique operation + reply,False,deferred,1
+undefined,8,each-step agreement + reply,False,deferred,1
+undefined,8,"final agreement, no reply",False,deferred,0
+undefined,8,final agreement + reply,False,deferred,1
+undefined,8,"final agreement, copy omitted",False,wrong,0
+undefined,9,literal writes,False,wrong,0
+undefined,9,first compatible,False,wrong,0
+undefined,9,unique operation + reply,False,deferred,1
+undefined,9,each-step agreement + reply,False,deferred,1
+undefined,9,"final agreement, no reply",False,deferred,0
+undefined,9,final agreement + reply,False,deferred,1
+undefined,9,"final agreement, copy omitted",False,wrong,0
+undefined,10,literal writes,False,wrong,0
+undefined,10,first compatible,False,wrong,0
+undefined,10,unique operation + reply,False,deferred,1
+undefined,10,each-step agreement + reply,False,deferred,1
+undefined,10,"final agreement, no reply",False,deferred,0
+undefined,10,final agreement + reply,False,deferred,1
+undefined,10,"final agreement, copy omitted",False,wrong,0
+undefined,11,literal writes,False,wrong,0
+undefined,11,first compatible,False,wrong,0
+undefined,11,unique operation + reply,False,deferred,1
+undefined,11,each-step agreement + reply,False,deferred,1
+undefined,11,"final agreement, no reply",False,deferred,0
+undefined,11,final agreement + reply,False,deferred,1
+undefined,11,"final agreement, copy omitted",False,wrong,0
+undefined,12,literal writes,False,wrong,0
+undefined,12,first compatible,False,wrong,0
+undefined,12,unique operation + reply,False,deferred,1
+undefined,12,each-step agreement + reply,False,deferred,1
+undefined,12,"final agreement, no reply",False,deferred,0
+undefined,12,final agreement + reply,False,deferred,1
+undefined,12,"final agreement, copy omitted",False,wrong,0
+undefined,13,literal writes,False,wrong,0
+undefined,13,first compatible,False,wrong,0
+undefined,13,unique operation + reply,False,deferred,1
+undefined,13,each-step agreement + reply,False,deferred,1
+undefined,13,"final agreement, no reply",False,deferred,0
+undefined,13,final agreement + reply,False,deferred,1
+undefined,13,"final agreement, copy omitted",False,wrong,0
+undefined,14,literal writes,False,wrong,0
+undefined,14,first compatible,False,wrong,0
+undefined,14,unique operation + reply,False,deferred,1
+undefined,14,each-step agreement + reply,False,deferred,1
+undefined,14,"final agreement, no reply",False,deferred,0
+undefined,14,final agreement + reply,False,deferred,1
+undefined,14,"final agreement, copy omitted",False,wrong,0
+undefined,15,literal writes,False,wrong,0
+undefined,15,first compatible,False,wrong,0
+undefined,15,unique operation + reply,False,deferred,1
+undefined,15,each-step agreement + reply,False,deferred,1
+undefined,15,"final agreement, no reply",False,deferred,0
+undefined,15,final agreement + reply,False,deferred,1
+undefined,15,"final agreement, copy omitted",False,wrong,0
+undefined,16,literal writes,False,wrong,0
+undefined,16,first compatible,False,wrong,0
+undefined,16,unique operation + reply,False,deferred,1
+undefined,16,each-step agreement + reply,False,deferred,1
+undefined,16,"final agreement, no reply",False,deferred,0
+undefined,16,final agreement + reply,False,deferred,1
+undefined,16,"final agreement, copy omitted",False,wrong,0
+undefined,17,literal writes,False,wrong,0
+undefined,17,first compatible,False,wrong,0
+undefined,17,unique operation + reply,False,deferred,1
+undefined,17,each-step agreement + reply,False,deferred,1
+undefined,17,"final agreement, no reply",False,deferred,0
+undefined,17,final agreement + reply,False,deferred,1
+undefined,17,"final agreement, copy omitted",False,wrong,0
+undefined,18,literal writes,False,wrong,0
+undefined,18,first compatible,False,wrong,0
+undefined,18,unique operation + reply,False,deferred,1
+undefined,18,each-step agreement + reply,False,deferred,1
+undefined,18,"final agreement, no reply",False,deferred,0
+undefined,18,final agreement + reply,False,deferred,1
+undefined,18,"final agreement, copy omitted",False,wrong,0
+undefined,19,literal writes,False,wrong,0
+undefined,19,first compatible,False,wrong,0
+undefined,19,unique operation + reply,False,deferred,1
+undefined,19,each-step agreement + reply,False,deferred,1
+undefined,19,"final agreement, no reply",False,deferred,0
+undefined,19,final agreement + reply,False,deferred,1
+undefined,19,"final agreement, copy omitted",False,wrong,0
+undefined,20,literal writes,False,wrong,0
+undefined,20,first compatible,False,wrong,0
+undefined,20,unique operation + reply,False,deferred,1
+undefined,20,each-step agreement + reply,False,deferred,1
+undefined,20,"final agreement, no reply",False,deferred,0
+undefined,20,final agreement + reply,False,deferred,1
+undefined,20,"final agreement, copy omitted",False,wrong,0
+undefined,21,literal writes,False,wrong,0
+undefined,21,first compatible,False,wrong,0
+undefined,21,unique operation + reply,False,deferred,1
+undefined,21,each-step agreement + reply,False,deferred,1
+undefined,21,"final agreement, no reply",False,deferred,0
+undefined,21,final agreement + reply,False,deferred,1
+undefined,21,"final agreement, copy omitted",False,wrong,0
+undefined,22,literal writes,False,wrong,0
+undefined,22,first compatible,False,wrong,0
+undefined,22,unique operation + reply,False,deferred,1
+undefined,22,each-step agreement + reply,False,deferred,1
+undefined,22,"final agreement, no reply",False,deferred,0
+undefined,22,final agreement + reply,False,deferred,1
+undefined,22,"final agreement, copy omitted",False,wrong,0
+undefined,23,literal writes,False,wrong,0
+undefined,23,first compatible,False,wrong,0
+undefined,23,unique operation + reply,False,deferred,1
+undefined,23,each-step agreement + reply,False,deferred,1
+undefined,23,"final agreement, no reply",False,deferred,0
+undefined,23,final agreement + reply,False,deferred,1
+undefined,23,"final agreement, copy omitted",False,wrong,0
+undefined,24,literal writes,False,wrong,0
+undefined,24,first compatible,False,wrong,0
+undefined,24,unique operation + reply,False,deferred,1
+undefined,24,each-step agreement + reply,False,deferred,1
+undefined,24,"final agreement, no reply",False,deferred,0
+undefined,24,final agreement + reply,False,deferred,1
+undefined,24,"final agreement, copy omitted",False,wrong,0
+silent_cap,0,literal writes,True,wrong,0
+silent_cap,0,first compatible,True,wrong,0
+silent_cap,0,unique operation + reply,True,exact,1
+silent_cap,0,each-step agreement + reply,True,exact,1
+silent_cap,0,"final agreement, no reply",True,deferred,0
+silent_cap,0,final agreement + reply,True,exact,1
+silent_cap,0,"final agreement, copy omitted",True,deferred,0
+silent_cap,1,literal writes,True,wrong,0
+silent_cap,1,first compatible,True,wrong,0
+silent_cap,1,unique operation + reply,True,exact,1
+silent_cap,1,each-step agreement + reply,True,exact,1
+silent_cap,1,"final agreement, no reply",True,deferred,0
+silent_cap,1,final agreement + reply,True,exact,1
+silent_cap,1,"final agreement, copy omitted",True,deferred,0
+silent_cap,2,literal writes,True,wrong,0
+silent_cap,2,first compatible,True,wrong,0
+silent_cap,2,unique operation + reply,True,exact,1
+silent_cap,2,each-step agreement + reply,True,exact,1
+silent_cap,2,"final agreement, no reply",True,deferred,0
+silent_cap,2,final agreement + reply,True,exact,1
+silent_cap,2,"final agreement, copy omitted",True,deferred,0
+silent_cap,3,literal writes,True,wrong,0
+silent_cap,3,first compatible,True,wrong,0
+silent_cap,3,unique operation + reply,True,exact,1
+silent_cap,3,each-step agreement + reply,True,exact,1
+silent_cap,3,"final agreement, no reply",True,deferred,0
+silent_cap,3,final agreement + reply,True,exact,1
+silent_cap,3,"final agreement, copy omitted",True,deferred,0
+silent_cap,4,literal writes,True,wrong,0
+silent_cap,4,first compatible,True,wrong,0
+silent_cap,4,unique operation + reply,True,exact,1
+silent_cap,4,each-step agreement + reply,True,exact,1
+silent_cap,4,"final agreement, no reply",True,deferred,0
+silent_cap,4,final agreement + reply,True,exact,1
+silent_cap,4,"final agreement, copy omitted",True,deferred,0
+silent_cap,5,literal writes,True,wrong,0
+silent_cap,5,first compatible,True,wrong,0
+silent_cap,5,unique operation + reply,True,exact,1
+silent_cap,5,each-step agreement + reply,True,exact,1
+silent_cap,5,"final agreement, no reply",True,deferred,0
+silent_cap,5,final agreement + reply,True,exact,1
+silent_cap,5,"final agreement, copy omitted",True,deferred,0
+silent_cap,6,literal writes,True,wrong,0
+silent_cap,6,first compatible,True,wrong,0
+silent_cap,6,unique operation + reply,True,exact,1
+silent_cap,6,each-step agreement + reply,True,exact,1
+silent_cap,6,"final agreement, no reply",True,deferred,0
+silent_cap,6,final agreement + reply,True,exact,1
+silent_cap,6,"final agreement, copy omitted",True,deferred,0
+silent_cap,7,literal writes,True,wrong,0
+silent_cap,7,first compatible,True,wrong,0
+silent_cap,7,unique operation + reply,True,exact,1
+silent_cap,7,each-step agreement + reply,True,exact,1
+silent_cap,7,"final agreement, no reply",True,deferred,0
+silent_cap,7,final agreement + reply,True,exact,1
+silent_cap,7,"final agreement, copy omitted",True,deferred,0
+silent_cap,8,literal writes,True,wrong,0
+silent_cap,8,first compatible,True,wrong,0
+silent_cap,8,unique operation + reply,True,exact,1
+silent_cap,8,each-step agreement + reply,True,exact,1
+silent_cap,8,"final agreement, no reply",True,deferred,0
+silent_cap,8,final agreement + reply,True,exact,1
+silent_cap,8,"final agreement, copy omitted",True,deferred,0
+silent_cap,9,literal writes,True,wrong,0
+silent_cap,9,first compatible,True,wrong,0
+silent_cap,9,unique operation + reply,True,exact,1
+silent_cap,9,each-step agreement + reply,True,exact,1
+silent_cap,9,"final agreement, no reply",True,deferred,0
+silent_cap,9,final agreement + reply,True,exact,1
+silent_cap,9,"final agreement, copy omitted",True,deferred,0
+silent_cap,10,literal writes,True,wrong,0
+silent_cap,10,first compatible,True,wrong,0
+silent_cap,10,unique operation + reply,True,exact,1
+silent_cap,10,each-step agreement + reply,True,exact,1
+silent_cap,10,"final agreement, no reply",True,deferred,0
+silent_cap,10,final agreement + reply,True,exact,1
+silent_cap,10,"final agreement, copy omitted",True,deferred,0
+silent_cap,11,literal writes,True,wrong,0
+silent_cap,11,first compatible,True,wrong,0
+silent_cap,11,unique operation + reply,True,exact,1
+silent_cap,11,each-step agreement + reply,True,exact,1
+silent_cap,11,"final agreement, no reply",True,deferred,0
+silent_cap,11,final agreement + reply,True,exact,1
+silent_cap,11,"final agreement, copy omitted",True,deferred,0
+silent_cap,12,literal writes,True,wrong,0
+silent_cap,12,first compatible,True,wrong,0
+silent_cap,12,unique operation + reply,True,exact,1
+silent_cap,12,each-step agreement + reply,True,exact,1
+silent_cap,12,"final agreement, no reply",True,deferred,0
+silent_cap,12,final agreement + reply,True,exact,1
+silent_cap,12,"final agreement, copy omitted",True,deferred,0
+silent_cap,13,literal writes,True,wrong,0
+silent_cap,13,first compatible,True,wrong,0
+silent_cap,13,unique operation + reply,True,exact,1
+silent_cap,13,each-step agreement + reply,True,exact,1
+silent_cap,13,"final agreement, no reply",True,deferred,0
+silent_cap,13,final agreement + reply,True,exact,1
+silent_cap,13,"final agreement, copy omitted",True,deferred,0
+silent_cap,14,literal writes,True,wrong,0
+silent_cap,14,first compatible,True,wrong,0
+silent_cap,14,unique operation + reply,True,exact,1
+silent_cap,14,each-step agreement + reply,True,exact,1
+silent_cap,14,"final agreement, no reply",True,deferred,0
+silent_cap,14,final agreement + reply,True,exact,1
+silent_cap,14,"final agreement, copy omitted",True,deferred,0
+silent_cap,15,literal writes,True,wrong,0
+silent_cap,15,first compatible,True,wrong,0
+silent_cap,15,unique operation + reply,True,exact,1
+silent_cap,15,each-step agreement + reply,True,exact,1
+silent_cap,15,"final agreement, no reply",True,deferred,0
+silent_cap,15,final agreement + reply,True,exact,1
+silent_cap,15,"final agreement, copy omitted",True,deferred,0
+silent_cap,16,literal writes,True,wrong,0
+silent_cap,16,first compatible,True,wrong,0
+silent_cap,16,unique operation + reply,True,exact,1
+silent_cap,16,each-step agreement + reply,True,exact,1
+silent_cap,16,"final agreement, no reply",True,deferred,0
+silent_cap,16,final agreement + reply,True,exact,1
+silent_cap,16,"final agreement, copy omitted",True,deferred,0
+silent_cap,17,literal writes,True,wrong,0
+silent_cap,17,first compatible,True,wrong,0
+silent_cap,17,unique operation + reply,True,exact,1
+silent_cap,17,each-step agreement + reply,True,exact,1
+silent_cap,17,"final agreement, no reply",True,deferred,0
+silent_cap,17,final agreement + reply,True,exact,1
+silent_cap,17,"final agreement, copy omitted",True,deferred,0
+silent_cap,18,literal writes,True,wrong,0
+silent_cap,18,first compatible,True,wrong,0
+silent_cap,18,unique operation + reply,True,exact,1
+silent_cap,18,each-step agreement + reply,True,exact,1
+silent_cap,18,"final agreement, no reply",True,deferred,0
+silent_cap,18,final agreement + reply,True,exact,1
+silent_cap,18,"final agreement, copy omitted",True,deferred,0
+silent_cap,19,literal writes,True,wrong,0
+silent_cap,19,first compatible,True,wrong,0
+silent_cap,19,unique operation + reply,True,exact,1
+silent_cap,19,each-step agreement + reply,True,exact,1
+silent_cap,19,"final agreement, no reply",True,deferred,0
+silent_cap,19,final agreement + reply,True,exact,1
+silent_cap,19,"final agreement, copy omitted",True,deferred,0
+silent_cap,20,literal writes,True,wrong,0
+silent_cap,20,first compatible,True,wrong,0
+silent_cap,20,unique operation + reply,True,exact,1
+silent_cap,20,each-step agreement + reply,True,exact,1
+silent_cap,20,"final agreement, no reply",True,deferred,0
+silent_cap,20,final agreement + reply,True,exact,1
+silent_cap,20,"final agreement, copy omitted",True,deferred,0
+silent_cap,21,literal writes,True,wrong,0
+silent_cap,21,first compatible,True,wrong,0
+silent_cap,21,unique operation + reply,True,exact,1
+silent_cap,21,each-step agreement + reply,True,exact,1
+silent_cap,21,"final agreement, no reply",True,deferred,0
+silent_cap,21,final agreement + reply,True,exact,1
+silent_cap,21,"final agreement, copy omitted",True,deferred,0
+silent_cap,22,literal writes,True,wrong,0
+silent_cap,22,first compatible,True,wrong,0
+silent_cap,22,unique operation + reply,True,exact,1
+silent_cap,22,each-step agreement + reply,True,exact,1
+silent_cap,22,"final agreement, no reply",True,deferred,0
+silent_cap,22,final agreement + reply,True,exact,1
+silent_cap,22,"final agreement, copy omitted",True,deferred,0
+silent_cap,23,literal writes,True,wrong,0
+silent_cap,23,first compatible,True,wrong,0
+silent_cap,23,unique operation + reply,True,exact,1
+silent_cap,23,each-step agreement + reply,True,exact,1
+silent_cap,23,"final agreement, no reply",True,deferred,0
+silent_cap,23,final agreement + reply,True,exact,1
+silent_cap,23,"final agreement, copy omitted",True,deferred,0
+silent_cap,24,literal writes,True,wrong,0
+silent_cap,24,first compatible,True,wrong,0
+silent_cap,24,unique operation + reply,True,exact,1
+silent_cap,24,each-step agreement + reply,True,exact,1
+silent_cap,24,"final agreement, no reply",True,deferred,0
+silent_cap,24,final agreement + reply,True,exact,1
+silent_cap,24,"final agreement, copy omitted",True,deferred,0
+copy,0,literal writes,True,wrong,0
+copy,0,first compatible,True,wrong,0
+copy,0,unique operation + reply,True,exact,1
+copy,0,each-step agreement + reply,True,exact,1
+copy,0,"final agreement, no reply",True,deferred,0
+copy,0,final agreement + reply,True,exact,1
+copy,0,"final agreement, copy omitted",True,wrong,0
+copy,1,literal writes,True,wrong,0
+copy,1,first compatible,True,wrong,0
+copy,1,unique operation + reply,True,exact,1
+copy,1,each-step agreement + reply,True,exact,1
+copy,1,"final agreement, no reply",True,deferred,0
+copy,1,final agreement + reply,True,exact,1
+copy,1,"final agreement, copy omitted",True,wrong,0
+copy,2,literal writes,True,wrong,0
+copy,2,first compatible,True,wrong,0
+copy,2,unique operation + reply,True,exact,1
+copy,2,each-step agreement + reply,True,exact,1
+copy,2,"final agreement, no reply",True,deferred,0
+copy,2,final agreement + reply,True,exact,1
+copy,2,"final agreement, copy omitted",True,wrong,0
+copy,3,literal writes,True,wrong,0
+copy,3,first compatible,True,wrong,0
+copy,3,unique operation + reply,True,exact,1
+copy,3,each-step agreement + reply,True,exact,1
+copy,3,"final agreement, no reply",True,deferred,0
+copy,3,final agreement + reply,True,exact,1
+copy,3,"final agreement, copy omitted",True,wrong,0
+copy,4,literal writes,True,wrong,0
+copy,4,first compatible,True,wrong,0
+copy,4,unique operation + reply,True,exact,1
+copy,4,each-step agreement + reply,True,exact,1
+copy,4,"final agreement, no reply",True,deferred,0
+copy,4,final agreement + reply,True,exact,1
+copy,4,"final agreement, copy omitted",True,wrong,0
+copy,5,literal writes,True,wrong,0
+copy,5,first compatible,True,wrong,0
+copy,5,unique operation + reply,True,exact,1
+copy,5,each-step agreement + reply,True,exact,1
+copy,5,"final agreement, no reply",True,deferred,0
+copy,5,final agreement + reply,True,exact,1
+copy,5,"final agreement, copy omitted",True,wrong,0
+copy,6,literal writes,True,wrong,0
+copy,6,first compatible,True,wrong,0
+copy,6,unique operation + reply,True,exact,1
+copy,6,each-step agreement + reply,True,exact,1
+copy,6,"final agreement, no reply",True,deferred,0
+copy,6,final agreement + reply,True,exact,1
+copy,6,"final agreement, copy omitted",True,wrong,0
+copy,7,literal writes,True,wrong,0
+copy,7,first compatible,True,wrong,0
+copy,7,unique operation + reply,True,exact,1
+copy,7,each-step agreement + reply,True,exact,1
+copy,7,"final agreement, no reply",True,deferred,0
+copy,7,final agreement + reply,True,exact,1
+copy,7,"final agreement, copy omitted",True,wrong,0
+copy,8,literal writes,True,wrong,0
+copy,8,first compatible,True,wrong,0
+copy,8,unique operation + reply,True,exact,1
+copy,8,each-step agreement + reply,True,exact,1
+copy,8,"final agreement, no reply",True,deferred,0
+copy,8,final agreement + reply,True,exact,1
+copy,8,"final agreement, copy omitted",True,wrong,0
+copy,9,literal writes,True,wrong,0
+copy,9,first compatible,True,wrong,0
+copy,9,unique operation + reply,True,exact,1
+copy,9,each-step agreement + reply,True,exact,1
+copy,9,"final agreement, no reply",True,deferred,0
+copy,9,final agreement + reply,True,exact,1
+copy,9,"final agreement, copy omitted",True,wrong,0
+copy,10,literal writes,True,wrong,0
+copy,10,first compatible,True,wrong,0
+copy,10,unique operation + reply,True,exact,1
+copy,10,each-step agreement + reply,True,exact,1
+copy,10,"final agreement, no reply",True,deferred,0
+copy,10,final agreement + reply,True,exact,1
+copy,10,"final agreement, copy omitted",True,wrong,0
+copy,11,literal writes,True,wrong,0
+copy,11,first compatible,True,wrong,0
+copy,11,unique operation + reply,True,exact,1
+copy,11,each-step agreement + reply,True,exact,1
+copy,11,"final agreement, no reply",True,deferred,0
+copy,11,final agreement + reply,True,exact,1
+copy,11,"final agreement, copy omitted",True,wrong,0
+copy,12,literal writes,True,wrong,0
+copy,12,first compatible,True,wrong,0
+copy,12,unique operation + reply,True,exact,1
+copy,12,each-step agreement + reply,True,exact,1
+copy,12,"final agreement, no reply",True,deferred,0
+copy,12,final agreement + reply,True,exact,1
+copy,12,"final agreement, copy omitted",True,wrong,0
+copy,13,literal writes,True,wrong,0
+copy,13,first compatible,True,wrong,0
+copy,13,unique operation + reply,True,exact,1
+copy,13,each-step agreement + reply,True,exact,1
+copy,13,"final agreement, no reply",True,deferred,0
+copy,13,final agreement + reply,True,exact,1
+copy,13,"final agreement, copy omitted",True,wrong,0
+copy,14,literal writes,True,wrong,0
+copy,14,first compatible,True,wrong,0
+copy,14,unique operation + reply,True,exact,1
+copy,14,each-step agreement + reply,True,exact,1
+copy,14,"final agreement, no reply",True,deferred,0
+copy,14,final agreement + reply,True,exact,1
+copy,14,"final agreement, copy omitted",True,wrong,0
+copy,15,literal writes,True,wrong,0
+copy,15,first compatible,True,wrong,0
+copy,15,unique operation + reply,True,exact,1
+copy,15,each-step agreement + reply,True,exact,1
+copy,15,"final agreement, no reply",True,deferred,0
+copy,15,final agreement + reply,True,exact,1
+copy,15,"final agreement, copy omitted",True,wrong,0
+copy,16,literal writes,True,wrong,0
+copy,16,first compatible,True,wrong,0
+copy,16,unique operation + reply,True,exact,1
+copy,16,each-step agreement + reply,True,exact,1
+copy,16,"final agreement, no reply",True,deferred,0
+copy,16,final agreement + reply,True,exact,1
+copy,16,"final agreement, copy omitted",True,wrong,0
+copy,17,literal writes,True,wrong,0
+copy,17,first compatible,True,wrong,0
+copy,17,unique operation + reply,True,exact,1
+copy,17,each-step agreement + reply,True,exact,1
+copy,17,"final agreement, no reply",True,deferred,0
+copy,17,final agreement + reply,True,exact,1
+copy,17,"final agreement, copy omitted",True,wrong,0
+copy,18,literal writes,True,wrong,0
+copy,18,first compatible,True,wrong,0
+copy,18,unique operation + reply,True,exact,1
+copy,18,each-step agreement + reply,True,exact,1
+copy,18,"final agreement, no reply",True,deferred,0
+copy,18,final agreement + reply,True,exact,1
+copy,18,"final agreement, copy omitted",True,wrong,0
+copy,19,literal writes,True,wrong,0
+copy,19,first compatible,True,wrong,0
+copy,19,unique operation + reply,True,exact,1
+copy,19,each-step agreement + reply,True,exact,1
+copy,19,"final agreement, no reply",True,deferred,0
+copy,19,final agreement + reply,True,exact,1
+copy,19,"final agreement, copy omitted",True,wrong,0
+copy,20,literal writes,True,wrong,0
+copy,20,first compatible,True,wrong,0
+copy,20,unique operation + reply,True,exact,1
+copy,20,each-step agreement + reply,True,exact,1
+copy,20,"final agreement, no reply",True,deferred,0
+copy,20,final agreement + reply,True,exact,1
+copy,20,"final agreement, copy omitted",True,wrong,0
+copy,21,literal writes,True,wrong,0
+copy,21,first compatible,True,wrong,0
+copy,21,unique operation + reply,True,exact,1
+copy,21,each-step agreement + reply,True,exact,1
+copy,21,"final agreement, no reply",True,deferred,0
+copy,21,final agreement + reply,True,exact,1
+copy,21,"final agreement, copy omitted",True,wrong,0
+copy,22,literal writes,True,wrong,0
+copy,22,first compatible,True,wrong,0
+copy,22,unique operation + reply,True,exact,1
+copy,22,each-step agreement + reply,True,exact,1
+copy,22,"final agreement, no reply",True,deferred,0
+copy,22,final agreement + reply,True,exact,1
+copy,22,"final agreement, copy omitted",True,wrong,0
+copy,23,literal writes,True,wrong,0
+copy,23,first compatible,True,wrong,0
+copy,23,unique operation + reply,True,exact,1
+copy,23,each-step agreement + reply,True,exact,1
+copy,23,"final agreement, no reply",True,deferred,0
+copy,23,final agreement + reply,True,exact,1
+copy,23,"final agreement, copy omitted",True,wrong,0
+copy,24,literal writes,True,wrong,0
+copy,24,first compatible,True,wrong,0
+copy,24,unique operation + reply,True,exact,1
+copy,24,each-step agreement + reply,True,exact,1
+copy,24,"final agreement, no reply",True,deferred,0
+copy,24,final agreement + reply,True,exact,1
+copy,24,"final agreement, copy omitted",True,wrong,0

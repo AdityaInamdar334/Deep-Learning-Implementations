@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-187-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-188-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -137,6 +137,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [ProtoGuard-Inspired Release-Gate Companion Lab](./protoguard-companion-lab) | Pure Python stdlib exhaustive release-gate companion to *ProtoGuard* (`arXiv:2612.48936`, `16` verdict assignments × `24` arrival orders = `384` cases): deterministic `ReleaseGate` hits `384/384` (`100%`) correct and `0` unsafe `DEPLOY`s while blocking all `1,536` premature attempts vs `168/384` (`43.75%`) and `72` unsafe deploys for an early 2-vote baseline, with `6/6` tests. |
 | [llama.cpp v1.3.0 Prompt-Cache Benchmark Harness](./LlamaCPP-1.3.0-Companion-Lab) | Pure Python stdlib benchmark harness for `llama.cpp` v1.3.0 persistent disk prompt caching: alternates `disk-off` vs `disk-on` across cold, warm-RAM, and `SIGINT` post-restart requests, logging first-visible-text ms, `cache_n`, `prompt_ms`, decode `tok/s`, Prometheus `disk_load_delta`, and output hashes, verified with `3/3` mock-server protocol tests. |
 | [Budget-Aware Agent Planning (DECAF-Inspired Lab)](./decaf-budget-lab) | Pure Python stdlib companion to *DECAF* (`arXiv:2612.47551`, `36,000` episodes: `1,000` tasks × `3` caps `[30,45,65]` × `2` noise levels × `6` policies, `0` cap violations): `adaptive_priced_gated` hits `87.9%` at `32.84` credits (`37.36`/succ) under cap `45` clean (`84.2%` noisy) vs `75.6%` (`fixed_2`) and `10.8%` (`fixed_4_repair_all`), and `95.3%` at `35.10` credits under cap `65`, with `5/5` tests. |
+| [Agent Selective Undo Companion Lab](./Agent-Selective-Undo-Companion-Lab) | Pure Python stdlib counterfactual-replay companion to Huang et al. (`arXiv:2612.48887`, `8` families × `25` instances = `200` histories, `150` uniquely defined): matched-evidence policies resolve `100` (`unique op`), `125` (`each-step`), and `150/150` (`final agreement`) with `0` wrong commits vs `125` wrong for `literal`/`first compatible`, while omitting copy candidates causes `50` wrong commits, with `10/10` tests. |
 
 ### Model architectures and representation learning
 
@@ -320,6 +321,7 @@ Deep-Learning-Implementations/
 ├── .gitignore
 ├── articles/
 ├── agent-engine-lab/
+├── Agent-Selective-Undo-Companion-Lab/
 ├── agent-skill-eval-lab/
 ├── agent_cost_optimization_lab/
 ├── ai-attractor-lab/

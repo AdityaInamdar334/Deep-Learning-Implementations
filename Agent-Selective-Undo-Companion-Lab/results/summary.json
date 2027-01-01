@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "histories": 200,
+  "policies": {
+    "literal writes": {
+      "wrong": 125,
+      "questions": 0,
+      "exact": 75
+    },
+    "first compatible": {
+      "wrong": 125,
+      "questions": 0,
+      "exact": 75
+    },
+    "unique operation + reply": {
+      "exact": 100,
+      "questions": 200,
+      "deferred": 100
+    },
+    "each-step agreement + reply": {
+      "exact": 125,
+      "questions": 200,
+      "deferred": 75
+    },
+    "final agreement, no reply": {
+      "deferred": 150,
+      "questions": 0,
+      "exact": 50
+    },
+    "final agreement + reply": {
+      "exact": 150,
+      "questions": 200,
+      "deferred": 50
+    },
+    "final agreement, copy omitted": {
+      "deferred": 100,
+      "questions": 0,
+      "exact": 50,
+      "wrong": 50
+    }
+  }
+}
