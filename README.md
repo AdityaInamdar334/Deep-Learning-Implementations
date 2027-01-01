@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-185-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-186-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -231,6 +231,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [InvariKV-Inspired Schedule Invariance Companion Lab](./invarikv-companion-lab) | Pure Python stdlib companion to *InvariKV* (`arXiv:2612.48839`, `64` seeds × `96` tokens, refresh interval `8`, keep `6`): position-aligned `invariant` scheduling matches the `[1]` reference `64/64` across all 5 schedules (`[1],[3],[4],[7],[2,7,1,5,3]`), while `delayed` diverges `0/64` at pos `9` on unaligned steps (`[3],[7],mixed`), plus speculative draft-vote rollback isolation (`54` vs leaked `83`) and `5/5` tests. |
 | [QDecay-Inspired Query-Conditioned Attention Decay Lab](./qdecay-companion-lab) | CPU NumPy companion to *QDecay* (`arXiv:2612.49109`, trained @ `128`, tested @ `128–8,192`, `200` examples/cell): `fit_query` (`α_local=0.84`, `α_remote=0.0`) hits `100.0%` top-1 accuracy on both local (`75.6–77.1%` mass) and remote retrieval up to `8,192`, whereas `nope` fails local (`0%`), `fixed` (`0.08`) fails remote (`0%`, NLL `481.8`), and `fit_shared` (`0.02`) fails local (`0%`) and collapses remote at `512+` (`100% → 0%`), with `6/6` tests. |
 | [DreamDraw Vector Representation Companion Lab](./dreamdraw-vector-lab) | CPU NumPy/SciPy/Pillow companion to *DreamDraw v40* (`arXiv:2612.48847`, `1,600` train / `400` test contours): PCA contour codec rises from `0.8487` IoU (`2` comps) to `0.9928` (`16`) and `0.9995` (`64`), Hungarian bipartite matching cuts 15D token MSE `29.7%–51.4%` across `8–64` paths, plus permutation-invariant SVG (`674 B` / `265 B` gzip), optional official-model runner, and `5/5` tests. |
+| [PreMo-Inspired Toy Trajectory Codec Lab](./premo-trajectory-lab) | CPU NumPy companion to *PreMo* (`arXiv:2612.47921`, `3` seeds × `3` families × `100` trials × `6` budgets = `5,400` rows): clamped cubic B-spline + greedy quantized $C^2$ basis refinement cuts overall RMSE `87.8%` (`0.03273 → 0.00400`, `0.0` endpoint error) from budget `0` to `12` (`smooth` stops early at `1.80` updates, `detour` drops `-91.6%`, `fine` drops `-84.5%`), with `5/5` tests. |
 
 ### Learning, memory, and forecasting
 
@@ -454,6 +455,7 @@ Deep-Learning-Implementations/
 ├── pocock_lab/
 ├── pqc-research-lab/
 ├── prefix-cache-lab/
+├── premo-trajectory-lab/
 ├── primer_ez_transformer_lab/
 ├── probability_information_lab/
 ├── protoguard-companion-lab/

@@ -1,0 +1,12 @@
+{
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "trials_per_family_per_seed": 100,
+  "timesteps": 101,
+  "basis_count": 41,
+  "quantization_step": 0.002,
+  "stop_max_point_error": 0.005
+}
