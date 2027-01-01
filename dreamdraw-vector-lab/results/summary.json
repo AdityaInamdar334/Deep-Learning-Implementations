@@ -1,0 +1,67 @@
+{
+  "training_contours": 1600,
+  "test_contours": 400,
+  "codec_all": [
+    {
+      "components": 2,
+      "kind": "all",
+      "rmse": 0.0710153526275478,
+      "mean_iou": 0.8487174483809696
+    },
+    {
+      "components": 4,
+      "kind": "all",
+      "rmse": 0.04735410639293202,
+      "mean_iou": 0.9093094886046279
+    },
+    {
+      "components": 8,
+      "kind": "all",
+      "rmse": 0.022964974592800128,
+      "mean_iou": 0.9581794748882231
+    },
+    {
+      "components": 16,
+      "kind": "all",
+      "rmse": 0.0031771952597836922,
+      "mean_iou": 0.9927877010779983
+    },
+    {
+      "components": 32,
+      "kind": "all",
+      "rmse": 0.0010160119360949783,
+      "mean_iou": 0.9980894082394365
+    },
+    {
+      "components": 64,
+      "kind": "all",
+      "rmse": 0.00023761558812791637,
+      "mean_iou": 0.9995305142226407
+    }
+  ],
+  "matching": [
+    {
+      "paths": 8,
+      "random_mse": 2.0862151284963453,
+      "matched_mse": 1.4660155915327144
+    },
+    {
+      "paths": 16,
+      "random_mse": 2.053646972061726,
+      "matched_mse": 1.277221163331192
+    },
+    {
+      "paths": 32,
+      "random_mse": 2.062155905115066,
+      "matched_mse": 1.1266512011128946
+    },
+    {
+      "paths": 64,
+      "random_mse": 2.055789458964304,
+      "matched_mse": 0.9989175749123913
+    }
+  ],
+  "shuffled_svg_identical": true,
+  "svg_bytes": 674,
+  "gzip_bytes": 265
+}
