@@ -1,0 +1,5 @@
+{
+  "n": 16777216, "repeats": 15, "max_abs_error": 0,
+  "baseline_ms": 8.537045, "fused_ms": 4.664465, "copy_ms": 5.060382,
+  "speedup": 1.830230, "baseline_logical_GBps": 31.443603, "fused_logical_GBps": 28.774517, "copy_logical_GBps": 26.523240
+}

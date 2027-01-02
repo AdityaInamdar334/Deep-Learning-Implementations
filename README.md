@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-191-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-192-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -139,6 +139,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Budget-Aware Agent Planning (DECAF-Inspired Lab)](./decaf-budget-lab) | Pure Python stdlib companion to *DECAF* (`arXiv:2612.47551`, `36,000` episodes: `1,000` tasks × `3` caps `[30,45,65]` × `2` noise levels × `6` policies, `0` cap violations): `adaptive_priced_gated` hits `87.9%` at `32.84` credits (`37.36`/succ) under cap `45` clean (`84.2%` noisy) vs `75.6%` (`fixed_2`) and `10.8%` (`fixed_4_repair_all`), and `95.3%` at `35.10` credits under cap `65`, with `5/5` tests. |
 | [Agent Selective Undo Companion Lab](./Agent-Selective-Undo-Companion-Lab) | Pure Python stdlib counterfactual-replay companion to Huang et al. (`arXiv:2612.48887`, `8` families × `25` instances = `200` histories, `150` uniquely defined): matched-evidence policies resolve `100` (`unique op`), `125` (`each-step`), and `150/150` (`final agreement`) with `0` wrong commits vs `125` wrong for `literal`/`first compatible`, while omitting copy candidates causes `50` wrong commits, with `10/10` tests. |
 | [LegatoServe-Inspired Streaming TTS Scheduling Lab](./LegatoServe-Companion-Lab) | Pure Python stdlib discrete-event simulator inspired by *LegatoServe* (`arXiv:2612.46294`, 3 Poisson traces × 4 GPU/SLO configs @ `≥99%` SLO): `split` (1 init + N−1 continuation) loses at 2 GPUs (`6` vs `14 req/s` @ `200 ms`) but delivers `1.75×` shared throughput at 8 GPUs under tight `120 ms` TTFA (`56` vs `32 req/s`, `mean batch 7.04` vs `2.41`), with `9/9` tests. |
+| [Memory-Traffic Lab: Two Passes vs Kernel Fusion](./grok5-performance-lab) | Zero-dependency C++17 CPU microbenchmark (`N=16,777,216` floats = `64 MiB`/array, `15` alternating repeats, `-ffp-contract=off`, `max_abs_error=0`): eliminating an intermediate array cuts runtime **`1.83×`** in included `results.json` (`8.537 → 4.664 ms`, `31.4 / 28.8 GB/s`) and **`1.90×`** live on Apple M5 Pro (`2.378 → 1.249 ms`, `112.9 / 107.4 GB/s` vs `1.195 ms` copy). |
 
 ### Model architectures and representation learning
 
@@ -387,6 +388,7 @@ Deep-Learning-Implementations/
 ├── gradient_accumulation_lab/
 ├── granite_docling_lab/
 ├── graph-rag-lab/
+├── grok5-performance-lab/
 ├── harness2-companion-lab/
 ├── head-mask-lab/
 ├── hourglass_transformer_lab/
