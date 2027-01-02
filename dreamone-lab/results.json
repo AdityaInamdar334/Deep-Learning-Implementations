@@ -1,0 +1,102 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "candidates_per_goal": 50,
+  "mean": {
+    "baseline": {
+      "success_rate": 0.03475,
+      "mean_endpoint_error": 0.5992795576508112
+    },
+    "random": {
+      "success_rate": 0.15625,
+      "mean_endpoint_error": 0.4226594276089357
+    },
+    "filtered": {
+      "success_rate": 0.9974166666666665,
+      "mean_endpoint_error": 0.08769036702689438
+    }
+  },
+  "mean_acceptance": 0.25516666666666665,
+  "runs": [
+    {
+      "baseline": {
+        "success_rate": 0.009166666666666667,
+        "mean_endpoint_error": 0.5537981285155806
+      },
+      "random": {
+        "success_rate": 0.07541666666666667,
+        "mean_endpoint_error": 0.42307392349221495
+      },
+      "filtered": {
+        "success_rate": 0.9991666666666666,
+        "mean_endpoint_error": 0.09089366781215069
+      },
+      "accepted_fraction": 0.25666666666666665
+    },
+    {
+      "baseline": {
+        "success_rate": 0.042083333333333334,
+        "mean_endpoint_error": 0.6007369962556118
+      },
+      "random": {
+        "success_rate": 0.11125,
+        "mean_endpoint_error": 0.44569107739889813
+      },
+      "filtered": {
+        "success_rate": 1.0,
+        "mean_endpoint_error": 0.07660131636299133
+      },
+      "accepted_fraction": 0.2508333333333333
+    },
+    {
+      "baseline": {
+        "success_rate": 0.04666666666666667,
+        "mean_endpoint_error": 0.6301964228799597
+      },
+      "random": {
+        "success_rate": 0.2941666666666667,
+        "mean_endpoint_error": 0.40340190233369794
+      },
+      "filtered": {
+        "success_rate": 0.9904166666666666,
+        "mean_endpoint_error": 0.09135263977949938
+      },
+      "accepted_fraction": 0.2525
+    },
+    {
+      "baseline": {
+        "success_rate": 0.07125,
+        "mean_endpoint_error": 0.579128715612902
+      },
+      "random": {
+        "success_rate": 0.22083333333333333,
+        "mean_endpoint_error": 0.3829090085184906
+      },
+      "filtered": {
+        "success_rate": 0.9991666666666666,
+        "mean_endpoint_error": 0.0887531174364837
+      },
+      "accepted_fraction": 0.2783333333333333
+    },
+    {
+      "baseline": {
+        "success_rate": 0.004583333333333333,
+        "mean_endpoint_error": 0.6325375249900013
+      },
+      "random": {
+        "success_rate": 0.07958333333333334,
+        "mean_endpoint_error": 0.4582212263013768
+      },
+      "filtered": {
+        "success_rate": 0.9983333333333333,
+        "mean_endpoint_error": 0.09085109374334682
+      },
+      "accepted_fraction": 0.23749999999999996
+    }
+  ]
+}
