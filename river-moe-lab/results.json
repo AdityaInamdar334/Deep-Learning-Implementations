@@ -1,0 +1,41 @@
+{
+  "tokens": 512,
+  "experts": 64,
+  "topk": 2,
+  "d": 64,
+  "hidden": 128,
+  "dense_expert_token_pairs": 32768,
+  "sparse_expert_token_pairs": 1024,
+  "median_ms": {
+    "dense": 18.101110999964476,
+    "sparse": 2.237961999981053
+  },
+  "speedup": 8.088211953606775,
+  "max_abs_error": 3.5762786865234375e-07,
+  "occupancy_uniform_model": [
+    {
+      "batch_tokens": 1,
+      "expected_distinct_experts": 15.999999999999943
+    },
+    {
+      "batch_tokens": 16,
+      "expected_distinct_experts": 236.94011581048574
+    },
+    {
+      "batch_tokens": 64,
+      "expected_distinct_experts": 750.1438800291183
+    },
+    {
+      "batch_tokens": 256,
+      "expected_distinct_experts": 1430.755717538578
+    },
+    {
+      "batch_tokens": 512,
+      "expected_distinct_experts": 1528.7888287820185
+    },
+    {
+      "batch_tokens": 1024,
+      "expected_distinct_experts": 1535.966145188584
+    }
+  ]
+}

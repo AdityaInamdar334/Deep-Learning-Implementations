@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
-[![Labs](https://img.shields.io/badge/Research%20Labs-192-238636.svg)](#research-labs)
+[![Labs](https://img.shields.io/badge/Research%20Labs-193-238636.svg)](#research-labs)
 [![Hardware](https://img.shields.io/badge/Measured%20on-RTX%203060%206%20GB-76B900.svg)](#flagship-rtx-3060-6-gb-benchmarks)
 
 This monorepo collects runnable companion code for technical writing on **deep learning foundations, local GPU benchmarking, AI agents, and applied research**. Each lab tests a concrete hypothesis with a clean implementation, controlled baselines, saved machine-readable artifacts, and an honest discussion of failure modes.
@@ -238,6 +238,7 @@ Each starter lab runs with Python 3.10+ and the standard library only. Companion
 | [Optimizer Budget: Matching Effective Weight Decay](./Optimizer-Budget-Companion-Lab) | CPU NumPy companion to Ravi (`arXiv:2612.45397`, `2,400` steps × `5` paired seeds on `16×32` heteroscedastic regression, `0.01` MSE noise floor): matching per-step multiplicative shrinkage (`87.66%` retention) lets Muon-like updates hit `0.01060 ± 0.00015` MSE, whereas reusing the nominal decay coefficient collapses retention to `0.51%` and inflates MSE `1,602×` (`16.988 ± 7.464`), with `4/4` tests. |
 | [Platonic Alignment Lab](./platonic-alignment-lab) | CPU NumPy/Matplotlib representational-alignment diagnostics (`3` seeds): independent Gaussian matrices inflate raw linear CKA to `0.94159` at width `2,048` (`n=128`) vs `0.94146` permuted null (`+0.00014` diff), and Orthogonal Procrustes on private-detail clusters keeps `0.785` CKA & `100%` class accuracy while `k=5` NN overlap drops to `17.81%` and exact retrieval to `1.95%`, with plot, article, and `3/3` tests. |
 | [DreamOne-Inspired Endpoint Learning Lab](./dreamone-lab) | CPU NumPy companion to *DreamOne* (`arXiv:2612.51192`, `5` seeds × `24` goals × `100` rollouts = `12,000` rollouts/arm): with a frozen linear inverse-dynamics decoder and `50` candidates/goal (`25.52%` acceptance), goal-filtered visual supervision reaches `99.74%` success (`0.0877` mean error) vs `15.63%` (`0.4227`) for matched-budget random selection and `3.48%` (`0.5993`) for the biased prior. |
+| [River-1-Base Inspired MoE Routing & Occupancy Lab](./river-moe-lab) | CPU NumPy conditional-expert dispatch & occupancy lab (`512` tokens, `64` experts, `top_k=2`, `32,768 → 1,024` active pairs): grouped sparse dispatch matches dense output within `float32` (`≤3.58e-7`) at **`8.09×`** speedup in included `results.json` (`18.10 → 2.24 ms`) and **`3.35×`** on Apple M5 Pro (`3.25 → 0.97 ms`), plus `E=1,536 / k=16` batch occupancy (`16 → 1,536` distinct experts across batch `1–1,024`). |
 
 ### Learning, memory, and forecasting
 
@@ -488,6 +489,7 @@ Deep-Learning-Implementations/
 ├── representation_learning_lab/
 ├── research-generalization-lab/
 ├── research_agent_lab/
+├── river-moe-lab/
 ├── roast_room_decision_lab/
 ├── rsi_evaluation_lab/
 ├── self_rewriting_weights_lab/
